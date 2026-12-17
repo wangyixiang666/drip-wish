@@ -1,0 +1,15 @@
+Drip Mix Studio music credits
+
+Cherry / Rosewater
+Sand / The Last Waltz
+Denim / Maré
+
+All three arrangements and the reveal sounds use the Salamander Grand Piano v3 recordings by
+Alexander Holm, from the SfzInstruments distribution remapped by kinwie.
+https://github.com/sfzinstruments/SalamanderGrandPiano
+Original sample license: Creative Commons Attribution 3.0 Unported
+https://creativecommons.org/licenses/by/3.0/
+
+Samples were transposed, filtered and mixed into original instrumental cues.
+Bass, plucked strings, percussion and non-piano interface sounds are synthesized.
+No endorsement is implied.
