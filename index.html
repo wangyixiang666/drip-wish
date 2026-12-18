@@ -2114,6 +2114,79 @@ svg{flex-shrink:0}
 .s-waivers .s-free-tile:not(.picked) i{color:var(--s-wine);border-color:var(--s-foil)}
 .wish-mode .l-ticket-scene{touch-action:none;user-select:none}
 </style>
+  <style>
+/* Ink, gold thread and a separate count. No opaque panel over the fabric. */
+.wish-mode .with-call{
+  --call-deep:#610724;--call-mid:#9b1e3b;--call-ridge:#b16936;--call-light:#fff7d8;
+  --call-shade:#85321b54;
+}
+.wish-mode[data-theme=mena] .with-call{
+  --call-deep:#371f13;--call-mid:#7c4218;--call-ridge:#9a5926;--call-light:#fff4c7;
+  --call-shade:#5c331748;
+}
+.wish-mode[data-theme=brazil] .with-call{
+  --call-deep:#0b245d;--call-mid:#244cae;--call-ridge:#4263ad;--call-light:#fcfcff;
+  --call-shade:#163e8a4f;
+}
+.wish-mode .draw-info.fusion-call{
+  display:block;width:var(--call-width,min(74cqw,63cqh));margin:var(--call-gap,1.8cqh) auto 0;
+  padding:0;border:none;line-height:1;touch-action:manipulation;outline-offset:2px;
+}
+.fusion-call>svg,.fusion-call>span{display:none}
+.fusion-call #clubIntro{display:block;pointer-events:none}
+.fusion-call .fusion-inscription{display:block;width:100%;height:auto;overflow:visible;pointer-events:none}
+.fusion-lettering{
+  font:700 22.9px var(--editorial);letter-spacing:1.5px;
+  fill:url(#fusion-ink);paint-order:stroke fill;stroke:#fff4dc8c;stroke-width:.85px;
+  text-shadow:0 1px 0 #fff8ec,0 2.3px 3px var(--call-shade);
+}
+.fusion-counter{
+  fill:var(--call-deep);font:600 16.6px var(--editorial);letter-spacing:1.4px;
+  text-shadow:0 1px 0 #ffffffe0;
+}
+.fusion-digit{font:italic 700 25px/1 Georgia,var(--serif);letter-spacing:.3px;fill:var(--call-mid)}
+.compact-arc .fusion-counter{font-size:18.4px;letter-spacing:.6px}
+.compact-arc .fusion-digit{font-size:26px}
+.compact-arc .fusion-lettering{font-size:23.5px;letter-spacing:1.12px}
+.fusion-flash{
+  fill:var(--call-ridge);stroke:var(--call-light);stroke-width:1px;paint-order:stroke fill;
+  filter:drop-shadow(0 1px 2px var(--call-shade));transform-origin:0 0;
+}
+.fusion-lustre{stroke-dasharray:13 135;stroke-dashoffset:18}
+@media(prefers-reduced-motion:no-preference){
+ .fusion-lustre{animation:threadShine 3.6s ease-in-out infinite}
+ .fusion-flash{animation:threadStar 3.6s ease-in-out infinite}
+ .fusion-crowns g+g .fusion-flash{animation-delay:-1.8s}
+ @keyframes threadShine{0%,7%{stroke-dashoffset:18}51%,100%{stroke-dashoffset:-108}}
+ @keyframes threadStar{0%,55%,100%{transform:scale(.75);opacity:.66}23%{transform:scale(1.16);opacity:1}35%{transform:scale(.92);opacity:.96}}
+}
+@container (height < 380px){
+ .wish-mode .campaign.with-call{top:2.6cqh}
+ .wish-mode .with-call .headline{font-size:min(13cqw,11.4cqh)}
+}
+@container (height < 300px){
+ .wish-mode .campaign.with-call{top:2.1cqh}
+ .wish-mode .with-call .headline{font-size:min(12.6cqw,10.9cqh)}
+}
+/* Keep both reward cues legible when the shop sits beside the bag. */
+.wish-mode #w-home{container-type:inline-size}
+@container (width < 325px){
+ #w-home .g-book,#w-home.goldSpotlight .g-book{flex-direction:column;gap:0;width:48px}
+ #w-home .g-book .g-papers{width:45px;height:31px;margin-right:0}
+ #w-home .g-home,#w-home.goldSpotlight .g-home{min-height:56px;padding:5px 8px 5px 6px;gap:6px}
+ #w-home .g-home .g-mini,#w-home.goldSpotlight .g-home .g-mini{width:53px;height:39px}
+ #w-home .g-home .g-copy b,#w-home.goldSpotlight .g-home .g-copy b{font-size:15px;line-height:1.27}
+ #w-home .g-home .g-copy span{font-size:11.5px;text-wrap:balance;line-height:1.36}
+ #w-home .g-home>strong{display:none}
+}
+@container (width < 250px){
+ #w-home .g-home,#w-home.goldSpotlight .g-home{gap:3px;padding:5px 7px 5px 4px}
+ #w-home .g-home .g-mini,#w-home.goldSpotlight .g-home .g-mini{width:42px;height:32px}
+ #w-home .g-home .g-copy b,#w-home.goldSpotlight .g-home .g-copy b{font-size:13px;text-wrap:balance}
+ #w-home .g-home .g-copy span{font-size:11px}
+ #w-home .g-home>svg{display:none}
+}
+</style>
 <style>
 /* Presenter controls live only on the browser preview. */
 #resetSaveBtn{
@@ -5461,6 +5534,124 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
 })();
 
 ;
+// One curved invitation between the campaign wordmark and the actual bag mouth.
+(() => {
+  'use strict';
+  const phrase='融合物品以抽取折扣卷！';
+  const get=id=>document.getElementById(id);
+  function mount(bag){
+    const stage=get('cauldronStage'),caption=get('clubIntro'),button=caption.closest('.draw-info');
+    const heading=stage.querySelector('.headline'),campaign=heading.parentElement;
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+    let count=null,frame=0,mode='',face,curve,gem,lower;
+    const svg=`<svg class="fusion-inscription" viewBox="0 0 320 78" aria-hidden="true" focusable="false" fill="none">
+      <defs>
+        <path id="fusion-curve" d="M8 61Q160 -10 312 61"/>
+        <linearGradient id="fusion-ink" x1=".02" y1="0" x2=".98" y2=".1">
+          <stop stop-color="var(--call-deep)"/>
+          <stop offset=".34" stop-color="var(--call-mid)"/>
+          <stop offset=".53" stop-color="var(--call-deep)"/>
+          <stop offset=".77" stop-color="var(--call-mid)"/>
+          <stop offset="1" stop-color="var(--call-deep)"/>
+        </linearGradient>
+        <linearGradient id="fusion-gilt" x1="0" y1=".32" x2="1" y2=".59">
+          <stop stop-color="var(--call-ridge)" stop-opacity=".08"/>
+          <stop offset=".38" stop-color="var(--call-ridge)"/>
+          <stop offset=".68" stop-color="var(--call-light)"/>
+          <stop offset="1" stop-color="var(--call-ridge)"/>
+        </linearGradient>
+        <path id="fusion-brilliance" d="M0 -10C1.2 -2 2 -1 8 0C2 1 1.2 2 0 10C-1 2 -2 1 -8 0C-2 -1 -1 -2 0 -10Z"/>
+        <g id="fusion-flank">
+          <path d="M41 3Q78 -7 108 0Q80 -4 41 3Z" fill="url(#fusion-gilt)"/>
+          <path class="fusion-lustre" d="M44 2Q78 -5 106 0" pathLength="100" stroke="var(--call-light)" stroke-width="1.25" stroke-linecap="round"/>
+          <path d="M105 0L111 -4 117 0 111 4Z" fill="var(--call-ridge)" stroke="var(--call-light)" stroke-width=".8"/>
+          <path d="M106 0L111 -3 111 0Z" fill="#fff8cf"/>
+          <path d="M116 0L111 3 111 0Z" fill="var(--call-deep)"/>
+        </g>
+      </defs>
+      <g class="fusion-crowns">
+        <g transform="translate(15 42)"><use href="#fusion-brilliance" class="fusion-flash"/></g>
+        <g transform="translate(305 42)"><use href="#fusion-brilliance" class="fusion-flash"/></g>
+      </g>
+      <text class="fusion-lettering" text-anchor="middle"><textPath href="#fusion-curve" xlink:href="#fusion-curve" startOffset="51.2%">${phrase}</textPath></text>
+      <g class="fusion-allowance" transform="translate(0 61)">
+        <use href="#fusion-flank"/><use href="#fusion-flank" transform="translate(320 0) scale(-1 1)"/>
+        <text class="fusion-counter" x="160" y="7" text-anchor="middle">剩余<tspan class="fusion-digit" dx="5" dy="1">3</tspan><tspan dx="5" dy="-1">次</tspan></text>
+      </g>
+    </svg>`;
+    function layout(){
+      frame=0;
+      const purse=bag();
+      if(!purse?.cfg||!purse.size)return;
+      const mouth=purse.mouth(),zip=get('zip-guide');
+      if(zip){
+        zip.style.top=mouth+'px';
+        zip.style.width=Math.min(208,purse.size*.71)+'px';
+      }
+      if(!face)return;
+      // The mouth moves when the bag changes material, orientation or available height.
+      const head=heading.getBoundingClientRect().bottom-stage.getBoundingClientRect().top;
+      const room=mouth-head-Math.min(purse.size*.122,42);
+      const small=room<59,h=small?63:78,margin=small?4:8;
+      const width=Math.min(stage.clientWidth*.785,416,Math.max(191,(room-margin)*320/h));
+      const gap=Math.max(2,(room-width*h/320)*.62);
+      button.style.setProperty('--call-width',width.toFixed(1)+'px');
+      button.style.setProperty('--call-gap',gap.toFixed(1)+'px');
+      const style=small?'short':'tall';
+      if(style!==mode){
+        mode=style;
+        face.classList.toggle('compact-arc',small);
+        face.setAttribute('viewBox','0 0 320 '+h);
+        curve.setAttribute('d',small?'M8 44Q160 0 312 44':'M8 61Q160 -10 312 61');
+        gem.setAttribute('transform',small?'translate(0 -14)':'translate(0 0)');
+        lower.setAttribute('transform','translate(0 '+(small?51:61)+')');
+      }
+    }
+    function schedule(){
+      if(!frame)frame=requestAnimationFrame(layout);
+    }
+    new ResizeObserver(schedule).observe(stage);
+    new MutationObserver(schedule).observe(stage,{attributes:true,attributeFilter:['data-scene']});
+    document.fonts.ready.then(schedule);
+    function update(remaining,message){
+      button.dataset.remaining=String(remaining);
+      if(message){
+        if(face||caption.textContent!==message){
+          caption.textContent=message;
+          face=null;mode='';count=null;
+          button.classList.remove('fusion-call');
+          campaign.classList.remove('with-call');
+          button.removeAttribute('aria-label');
+        }
+        return;
+      }
+      if(!face){
+        caption.innerHTML=svg;
+        face=caption.querySelector('.fusion-inscription');
+        curve=get('fusion-curve');gem=face.querySelector('.fusion-crowns');
+        lower=face.querySelector('.fusion-allowance');
+        button.classList.add('fusion-call');
+        campaign.classList.add('with-call');
+        layout();
+      }
+      if(count!==remaining){
+        count=remaining;
+        button.setAttribute('aria-label',phrase+' 剩余 '+count+' 次，查看活动规则');
+        face.querySelector('.fusion-digit').textContent=String(count);
+      }
+    }
+    function appear(){
+      schedule();
+      if(!face||reduce.matches)return;
+      face.animate([{transform:'translateY(-3px)',opacity:.65},{transform:'none',opacity:1}],
+        {duration:520,easing:'cubic-bezier(.17,.74,.32,1)'});
+    }
+    return {update,appear};
+  }
+  window.FusionGuide={mount};
+})();
+
+;
 // Wish List. The same pricing and entitlement rules power the local server and Pages preview.
 (() => {
   'use strict';
@@ -5662,7 +5853,7 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     layer.close();
     document.documentElement.classList.remove('wish-layer');
     root.innerHTML='';syncView();
-    if(api?.phase()==='ready'&&!hinted)startGuide();
+    if(api?.phase()==='ready'&&needsGuide())startGuide();
   }
   function back(){
     const next=pile.pop();
@@ -5771,15 +5962,17 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     animate(layer,[{opacity:1},{opacity:0}],290,90);
     setTimeout(launchPair,motion.matches?0:370);
   }
+  let fusionGuide;
+  const needsGuide=()=>!hinted||once()>0;
   // The line sits directly over the mouth, independent of the canvas pixel ratio.
   function stopHint(){
     clearTimeout(hintTimer);$('#zip-guide')?.remove();
   }
   function startGuide(delay=230){
     stopHint();
-    if(hinted||view||!api)return;
+    if(!needsGuide()||view||!api)return;
     hintTimer=setTimeout(()=>{
-      if(view||hinted||api.phase()!=='ready')return;
+      if(view||!needsGuide()||api.phase()!=='ready')return;
       const bag=api.bag();if(!bag?.cfg){startGuide(130);return}
       const guide=document.createElement('div');
       guide.id='zip-guide';
@@ -5787,6 +5980,7 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
       guide.innerHTML=Radiance.zipper();
       guide.style.top=bag.mouth()+'px';guide.style.width=Math.min(bag.size*.71,208)+'px';
       $('#cauldronStage').append(guide);
+      fusionGuide?.appear();
     },delay);
   }
 
@@ -5921,6 +6115,7 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     $('.result-panel').prepend($('#prizeBanner'));
     $('#openPrizeBtn').insertAdjacentHTML('beforeend','<span class="g-backlight"></span><span class="g-cta-orb">'+icon('forward',24)+'</span><svg class="g-fine" width="100%" height="100%" aria-hidden="true"><rect x="1" y="1" width="99.3%" height="98%" rx="16" pathLength="100"/></svg><span class="g-flecks">'+sparkles(7)+'</span>');
     $('#revealNewStamp').insertAdjacentHTML('beforeend',act('album','','g-reveal-book','id="g-reveal-book" aria-label="查看画报集"'));
+    fusionGuide=FusionGuide.mount(api.bag);
     $('.draw-info').title='礼盒与活动规则';
     $('.draw-info').onclick=()=>pending?resumePending():waitingCard()?selectCard(waitingCard().key):giftKey()?openFree():show('rules');
     for(const id of ['btnOdds','prizeOddsLink'])$('#'+id).addEventListener('click',e=>{e.stopImmediatePropagation();show(id==='btnOdds'?'rules':'cart')},{capture:true});
@@ -5933,7 +6128,7 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
       wrap.insertAdjacentHTML('beforeend',launch('product',basket.includes(it.id)?'查看心愿袋':'加入心愿袋'));
       wrap.lastElementChild.dataset.id=it.id;
     };
-    const reset=()=>{if(!view&&!hinted&&api.phase()==='ready')startGuide(90)};
+    const reset=()=>{if(!view&&needsGuide()&&api.phase()==='ready')startGuide(90)};
     window.addEventListener('resize',reset);
     stage.addEventListener('pointerdown',e=>{if(e.target===stage)stopHint()},{capture:true});
     stage.addEventListener('pointerup',()=>setTimeout(reset,325));
@@ -5955,8 +6150,9 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     if(!api||!$('#w-home'))return;
     $('#w-home').classList.toggle('goldSpotlight',state.cards.length===M.maxDraws&&(!state.gold||!state.diamond));
     const rem=once(),grant=giftKey(),loose=waitingCard();
-    $('#clubIntro').textContent=pending?'取回上次结果':loose?'有一张'+discount(loose.rate)+'卡待使用':grant?'已集 '+state.prints.length+'/'+M.maxDraws+' · 有礼盒待开':
-      rem?(state.prints.length?'再集一张新画报，再开一盒':'集一张画报，免费开一盒'):inUse()?(activeFree()?'下一单，抽一件免单':'下一单'+prizeRate(inUse().rate)+' · 已生效'):'免费礼盒已开完 · 继续混搭';
+    const status=pending?'取回上次结果':loose?discount(loose.rate)+'卡待使用'+(rem?' · 剩余 '+rem+' 次':''):grant?'画报已收集，去开盒 · 剩余 '+rem+' 次':
+      rem?'':inUse()?(activeFree()?'下一单，任选一件免单':'下一单'+prizeRate(inUse().rate)+' · 已生效'):M.maxDraws+' 次抽奖已完成 · 继续混搭';
+    fusionGuide.update(rem,status);
     $('#w-bag-count').textContent=basket.length||'';$('#w-bag-count').hidden=!basket.length;
     const s=bookRail();
     if(railKey!==s){$('#w-home').innerHTML=s;railKey=s}
@@ -6689,7 +6885,7 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
   window.Wish={
     wire(a){api=a},
     catalog(items){return wishes.length?[...wishes.map(k=>product[k]),...items.filter(it=>!wishes.includes(it.id))]:items},
-    slots(a,b){if(a&&b&&!hinted)startGuide();else stopHint()},
+    slots(a,b){if(a&&b&&needsGuide())startGuide();else stopHint()},
     stopHint(){stopHint();hinted=true;write('hinted',true)},
     revealed:reveal,resetRound(){activeReveal++;latestArt=null;hot='';stopHint()},
     get onTop(){return !!view}
