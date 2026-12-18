@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Drip · 黑五心愿礼盒</title>
+  <title>Drip · 黑五心愿金礼盒</title>
   <link rel="preload" as="image" href="assets/atelier/velours.webp" fetchpriority="high" />
   <link rel="preload" as="image" href="assets/atelier/coffret.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/atelier/gold-box.webp" />
   <meta name="theme-color" content="#58051d" />
   <link rel="icon" href="data:," />
   <script>
@@ -20,7 +21,7 @@
       document.documentElement.dataset.theme=theme;
     })();
   </script>
-  <meta name="description" content="挑两件单品，轻划拉链炼出新款。收集 630 种混搭，保存你的时尚画报。">
+  <meta name="description" content="挑选三件心愿好物，集画报免费开两盒。单笔实付满 20 美元，下一单抽免单、半价或六折。">
   <style>
 /* Drip campaign and shop. Scenes change the textile, wordmark, light and accent. */
 :root{
@@ -900,31 +901,11 @@ svg{flex-shrink:0}
 .wish-mode .brand-lockup span{display:none}
 .w-bag{display:grid;place-items:center;position:relative;width:39px;height:42px;color:var(--accent)}
 #w-bag-count{position:absolute;right:1px;top:4px;line-height:14px;min-width:14px;font-size:10px;font-weight:bold;color:white;background:var(--accent);border-radius:14px;font-style:normal;font-family:Arial}
-#w-home{padding:6px 3.5%;display:flex;align-items:center;justify-content:space-between;gap:4px;color:var(--accent);background:linear-gradient(110deg,var(--hi),white);border-bottom:1px solid color-mix(in srgb,var(--accent) 11%,transparent);flex-shrink:0}
-#w-home button{display:flex;align-items:center;justify-content:center;font-size:14px;gap:5px;font-weight:600;min-height:38px}
-#w-home .w-home-cards{font-size:13px;background:var(--accent);color:#fff7e2;border-radius:44px;padding:4px 12px;min-height:34px;position:relative;overflow:hidden}
-#w-home .w-home-cards.ready:after{content:'';position:absolute;inset:0;background:linear-gradient(116deg,transparent 32%,#fff0cb7a 50%,transparent 68%);animation:wSheen 2.8s infinite both}
-#w-home-img{display:flex;align-items:center;padding-left:6px}
-#w-home-img img{width:29px;height:29px;border:1px solid var(--paper);background:var(--hi);object-fit:contain;border-radius:50%;margin-left:-6px;box-shadow:0 1px 4px #35041e24}
-#w-home :is(.w-home-price,.w-home-wish){font-size:13px}
-#w-home-total{font-size:16px;display:block;line-height:1.25;letter-spacing:-.025em}
-#w-home-cut{font-size:11px;font-weight:500}
-.w-home-price{text-align:right}
-#w-album{display:flex;gap:7px;margin:10px 0 12px}
-#w-album button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;color:var(--accent);background:var(--hi);min-height:46px;border-radius:12px}
-#w-album button:first-child{flex:1.2}
 #product .w-main-cta{margin-top:15px}
 @media(max-width:760px){.wish-mode .hdr-grimoire{padding-inline:4px}.wish-mode .hdr-icon-btn{width:26px}.wish-mode .w-bag{width:32px;margin-inline:1px}.wish-mode .hdr-grimoire svg{width:17px}.wish-mode .theme-btn{padding:5px}.wish-mode .theme-btn i{width:17px}}
 @media(max-width:368px){#w-home button{gap:3px;font-size:12px}#w-home .w-home-cards{font-size:12px;padding-inline:8px}#w-home-img img{width:25px;height:25px}.wish-mode .hdr-icon-btn{width:25px}.wish-mode #grimoireCount{display:none}}
 @media(max-height:700px){#w-home{padding-block:3px}#w-home button{min-height:34px}#w-home .w-home-cards{min-height:31px}.wish-mode .tray-section .cat-tab{height:35px}}
 #zip-guide{position:absolute;z-index:3;left:50%;translate:-50% -58%;pointer-events:none;color:#fff2cf;text-align:center;display:grid;justify-items:center;filter:drop-shadow(0 1px 4px #4a092895);animation:wHintIn .42s backwards}
-#zip-guide span{position:absolute;bottom:112%;white-space:nowrap;line-height:1.5;font-size:14px;font-weight:600;letter-spacing:.08em;padding:6px 16px;border:1px solid #ffdfa595;background:linear-gradient(115deg,var(--button),var(--ridge));border-radius:99px;animation:wHover 2s ease-in-out infinite alternate}
-#zip-guide>svg{width:100%;fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:visible;filter:drop-shadow(0 0 4px #ffbb5c)}
-.w-trail{stroke:#fff3ce;stroke-width:2.3}
-.w-sweep{stroke:white;stroke-width:3.4;stroke-dasharray:.28 .72;animation:wTrail 1.75s infinite ease-in-out}
-#zip-guide i{position:absolute;left:86%;top:13%;display:flex;filter:drop-shadow(0 0 4px #ffce8d);color:white;animation:wZip 1.75s ease-in-out infinite}
-@keyframes wTrail{0%{stroke-dashoffset:.28}80%,100%{stroke-dashoffset:-1}}
-@keyframes wZip{0%{opacity:0;transform:translate(-50%,15%) scale(.4)}18%{opacity:1}39%{top:-11%}80%,100%{left:9%;opacity:0;transform:translate(-50%,20%) scale(1.23) rotate(82deg)}}
 @keyframes wHintIn{from{opacity:0;transform:translateY(-10px)}}
 @keyframes wHover{to{transform:translateY(-5px)}}
 .wish-mode #prizeBanner{--pack:clamp(65px,8.6dvh,83px);padding:0 15px;position:relative;overflow:visible;border-radius:15px;color:#ffefd5;box-shadow:0 8px 15px -7px #4b0a2563;background:var(--button)}
@@ -943,34 +924,8 @@ svg{flex-shrink:0}
 @media(max-height:720px) and (orientation:portrait){.wish-mode .reveal-card-perspective{width:40dvh}.wish-mode .reveal-wrap{gap:8px}.wish-mode .result-panel{gap:9px}.wish-mode #prizeBanner{--pack:60px}.wish-mode .creation-lore{font-size:13px}}
 @media(max-width:358px){.wish-mode #prizeOddsLink{padding-left:6px;font-size:12px}#w-prize-hint{font-size:11px}}
 .w-main-cta:disabled{opacity:.78}
-.w-comparison{padding:15px 0 0}
-.w-compare-top{display:flex;align-items:center;gap:6px;color:var(--bordeaux);margin-bottom:9px}
-.w-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.w-variant{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff4ef;border-radius:12px;box-shadow:inset 0 0 0 1px #eddad4;padding:6px 1px 8px;gap:3px;font-size:clamp(12px,3.15cqw,14px);line-height:1.35}
-.w-variant img{width:80%;height:clamp(43px,12cqw,64px);object-fit:contain}
-.w-variant b{color:var(--bordeaux);font-size:clamp(12px,3.43cqw,15px)}
-.w-variant i{display:none}.w-variant[aria-pressed=true] i{position:absolute;right:5px;top:5px;display:grid;place-items:center;color:white;background:var(--bordeaux);border-radius:100%;width:17px;height:17px}
-.w-variant[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--ruby);background:#fae8e9}
-.w-theatre:has(.charging) .w-rub{opacity:0}
-.w-theatre:has(.charging) .w-aux{visibility:hidden}
 .w-win-top .w-rim,.w-sky .w-rim{margin-inline:7% 4%}
 .w-win-top .w-rim b,.w-sky .w-rim b{font-size:30px}
-.w-win-top .w-rim{height:45px}
-.w-win-top .w-ticket{margin-block:0 5%;width:min(83%,41dvh);height:min(94%,455px)}
-.w-win-top .w-ticket .w-award-rate{font-size:clamp(34px,min(12.3cqw,6.65dvh),61px);white-space:nowrap;letter-spacing:-.035em}
-.w-award-rate.w-long{white-space:nowrap}
-.w-shell:has(.w-theatre) .w-float-set{height:41%}
-
-/* A line of light follows the zipper; on small stages place the cue on the bag. */
-.w-under{stroke:#6e0b34;stroke-opacity:.88;stroke-width:6}
-#zip-guide i em{position:absolute;display:block;left:50%;top:50%;translate:-50% -50%;width:28px;height:28px;border-radius:50%;border:1.8px solid #fff5d9;box-shadow:0 0 0 4px #7a192d55,inset 0 0 6px #780c23;background:#720c3269;z-index:-1}
-#zip-guide>svg{filter:drop-shadow(0 0 3px #ffb959)}
-@container (max-height:380px){
- #zip-guide span{bottom:auto;top:calc(100% + 19px);padding:5px 13px;line-height:1.35;font-size:13px}
-}
-@container (max-height:300px){
- #zip-guide span{top:calc(100% + 13px)}
-}
 .w-film-tag{display:flex;gap:3px;align-items:center;position:absolute;bottom:6px;right:6px;font-size:12px;font-weight:600;color:#ffe8bf;background:#78122c;padding:4px 8px;border:1px solid #ffdaa3cc;z-index:2;border-radius:12px}
 .w-shell .w-rim>.w-icon,.w-rim>.w-skip{text-shadow:0 2px 4px #310311a6}
 .w-rim>.w-icon{border-radius:50%;background:#41030d7a}
@@ -1007,32 +962,8 @@ svg{flex-shrink:0}
 .w-toggle[aria-pressed=true],.w-all[aria-pressed=true] svg{background:var(--bordeaux);color:white;border-color:var(--bordeaux)!important}
 .w-all svg{padding:2px;width:20px;height:20px}
 .w-rmv{width:30px;color:var(--faint);height:40px;position:relative}
-.w-pricing{font-weight:bold;font-size:18px;color:var(--bordeaux)}
-.w-pricing s,.w-right s{font-size:13px;font-weight:400;color:var(--faint);margin-left:8px}
-.w-more{display:flex;overflow:auto;overscroll-behavior-x:contain;gap:9px;scroll-snap-type:x proximity;padding-top:4px;scrollbar-width:none}
-.w-more button{width:29%;min-width:98px;flex:none;display:block;text-align:left;scroll-snap-align:start}
-.w-more img{display:block;width:100%;aspect-ratio:1.05;background:#f7eaea;border-radius:13px;object-fit:contain;padding:5px}
-.w-more b{display:block;font-size:13px;font-weight:500;margin:5px 0 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.w-more span{font-size:15px;color:var(--bordeaux);display:flex;align-items:center;justify-content:space-between;font-weight:bold}
 .w-total{width:34%;flex:none;color:#80686f;text-align:left;font-size:13px;line-height:1.3}
 .w-total strong{display:block;color:var(--bordeaux);font-size:clamp(19px,5.7cqw,26px);letter-spacing:-.03em}
-.w-combo{padding:19px 5%;margin-bottom:12px}
-.w-combo h3{font:700 22px/1.44 var(--editorial)}
-.w-combo p{font-size:13px;margin:4px 0 13px;color:#fff3e0}
-.w-gloss-pair{gap:17px;justify-content:center;margin:2px 0 18px}
-.w-gloss-pair .w-mini{rotate:-7deg;width:26%}
-.w-gloss-pair .w-mini:last-child{rotate:7deg}
-.w-offers{display:flex;gap:9px}
-.w-offers button{display:grid;justify-items:center;grid-template-rows:auto 1fr auto;flex:1;gap:3px;background:#fff6e7;border-radius:10px;color:var(--bordeaux);padding:7px 4px}
-.w-offers img{width:78px;height:68px;object-fit:contain}
-.w-offers b{font-size:13px;align-self:center}
-.w-offers span{font-weight:600;font-size:17px}
-.w-voucher{display:flex;gap:18px;margin:10px 0 17px;align-items:center;position:relative}
-.w-voucher.used{opacity:.66}
-.w-voucher h3{font-size:24px;color:var(--bordeaux);line-height:1.3}
-.w-voucher p{font-size:14px;line-height:1.4;margin-top:3px}
-.w-pair-actions{gap:16px;margin-top:4px}
-.w-pair-actions button{color:var(--ruby);font-size:13px;text-decoration:underline;text-underline-offset:4px;height:34px}
 .w-empty{text-align:center;padding:6dvh 0 3dvh;color:var(--bordeaux)}
 .w-empty .w-idle{width:58%;margin:-3% auto 8%;animation:wBoxFloat 3.75s ease-in-out infinite}
 .w-empty h3{font-size:20px}
@@ -1053,140 +984,629 @@ svg{flex-shrink:0}
 .w-credit{color:var(--bordeaux);margin-right:16px;display:inline-block;line-height:35px;text-underline-offset:4px}
 @media(max-width:359px){.w-voucher{gap:12px}.w-voucher .w-mini{width:79px}.w-voucher p{font-size:13px}.w-itemline{gap:7px}.w-rmv{width:28px}.w-pricing s{font-size:12px}.w-total{width:35%}.w-pricing{font-size:16px}.w-grow>b{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.wish-mode :is(#wish-layer,#zip-guide,#w-home,#prizeBanner) *,.wish-mode #zip-guide{animation:none!important;transition:none!important}}
-
-/* The lid, satin bow, illuminated cavity and front lip have separate transforms. */
-.w-theatre{display:flex;height:100%;flex-direction:column;align-items:stretch;padding-top:var(--top);min-height:0;overflow:hidden;background-position:center}
-.w-theatre-top{color:#fff4d4;margin-top:clamp(6px,4dvh,38px);text-align:center;position:relative;z-index:3;pointer-events:none}
-.w-theatre-top h2{font:700 clamp(30px,min(10cqw,5.2dvh),52px)/1.36 var(--editorial);margin:9px 0;letter-spacing:.035em}
-.w-theatre-top p{font-size:clamp(13px,3.8cqw,18px);color:#ffe7d3}
-.w-theatre-actions{position:relative;z-index:3;text-align:center;padding:0 8% max(var(--safe),3.5dvh)}
-.w-rub{margin-bottom:17px;font-size:14px;letter-spacing:.06em;display:flex;align-items:center;justify-content:center;gap:9px;color:#fff7de;animation:wHover 1.6s ease-in-out alternate infinite}
-.w-rub svg{color:#ffdd96}
-.w-aux{font-size:13px;color:#ffddc4;margin-top:15px;letter-spacing:.04em}
-.w-centre{display:block;position:relative;z-index:2;flex:1;width:100%;min-height:0;container-type:size;touch-action:none!important;isolation:isolate;perspective:970px}
-.w-centre:active{scale:1!important}
-.w-fall{position:absolute;bottom:10%;left:50%;translate:-50%;width:min(72cqw,85cqh);aspect-ratio:1;z-index:3;pointer-events:none;animation:wBoxFloat 3.75s ease-in-out infinite}
-.w-fall:after{content:'';z-index:-1;position:absolute;inset:92% -5% -8%;background:radial-gradient(ellipse,#280209b5,transparent 64%);animation:wTwinkle 1.9s alternate infinite}
-.w-fall .w-case{animation:wTurnIn .7s cubic-bezier(.14,.76,.26,1) both}
 @keyframes wBoxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3.7%) rotate(-1deg)}}
 @keyframes wTurnIn{from{opacity:.2;transform:perspective(940px) rotateY(-22deg) rotateZ(6deg) scale(.53)}to{opacity:1;transform:none}}
-.w-float-set{position:absolute;inset:4% 6% auto;height:40%;display:flex;justify-content:center;align-items:center;gap:clamp(6px,2.7cqw,19px);z-index:2;pointer-events:none}
-.w-float-set>img{width:44%;height:94%;object-fit:contain;filter:drop-shadow(0 13px 8px #37051489);rotate:-11deg;animation:wDrift 3.2s ease-in-out infinite alternate}
-.w-float-set>img+img{rotate:13deg;animation-delay:-2.2s}
 @keyframes wDrift{to{transform:translateY(-6%) rotate(-6deg)}}
-.w-rays{position:absolute;inset:0;mask-image:radial-gradient(ellipse,#000 8%,transparent 65%);background:repeating-conic-gradient(from 240deg at 50% 51%,transparent 0deg,#ffe8ba40 14deg,transparent 22deg,transparent 35deg,#ffc06733 38deg,transparent 44deg);animation:wRotor 35s linear infinite;filter:blur(3px);opacity:.57;pointer-events:none}
 @keyframes wRotor{to{transform:rotate(360deg)}}
-.w-ray-point{position:absolute;color:#fff6ce;top:51.4%;left:49%;translate:-50% -50%;animation:wGlint 2.8s cubic-bezier(.27,.33,.42,1) infinite;filter:drop-shadow(0 0 3px #fffeb9)}
 @keyframes wGlint{0%,85%,100%{opacity:.03;transform:scale(.07) rotate(0)}22%{opacity:1;transform:scale(1) rotate(19deg)}48%{opacity:.07;transform:scale(.4) rotate(49deg)}}
 @keyframes wTwinkle{from{opacity:.4}to{opacity:1}}
-.w-centre .w-lid{transition:transform .26s ease;transform:translate3d(.5%,calc(31.5% - 11% * var(--pull,0)),0) scaleX(1.04) rotate(calc(3deg * var(--pull,0)))}
-.w-centre.touching .w-lid{transition:none}
-.w-centre.touching .w-fall{animation-play-state:paused}
-.w-centre.touching .w-twinkle{filter:brightness(1.8)}
-.w-theatre.gold .w-lid,.w-theatre.gold .w-base,.w-theatre.gold .w-front{filter:sepia(.65) saturate(1.55) brightness(1.23)}
-.w-theatre.gold .w-rays{opacity:1}
-.w-theatre.gold .w-float-set{top:0;height:40%;gap:3.1cqw}
-.w-mini{width:97px;aspect-ratio:4/5;border-radius:9px;display:grid;place-items:center;position:relative;flex:none;background:#f7e0dd var(--scene) center/cover;isolation:isolate;overflow:hidden;color:var(--accent);container-type:inline-size;box-shadow:0 4px 13px #35041521,inset 0 0 0 1.5px #ffdd95;letter-spacing:0}
-.w-mini>b{position:absolute;top:2%;font:italic bold 35cqw/1 var(--serif);letter-spacing:-.08em;left:48%;translate:-50%}
-.w-mini img{position:absolute;width:90%;height:66%;object-fit:contain;top:17%;filter:drop-shadow(0 3px 3px #25111f28)}
-.w-mini strong{position:absolute;bottom:0;left:0;right:0;text-align:center;font:700 14cqw/1.65 var(--sans);background:var(--accent);color:#fff9ed}
-.w-float-set .w-mini{width:min(30%,26cqh);rotate:-12deg;animation:wDrift 3s infinite alternate}
-.w-float-set .w-mini+.w-mini{rotate:9deg;animation-delay:-1.6s}
-.w-centre.charging .w-float-set>*{animation:wEnterBox .46s cubic-bezier(.5,-.36,.54,.94) both}
-.w-centre.charging .w-float-set>*+*{animation-delay:85ms}
-@keyframes wEnterBox{to{transform:translateY(105%) rotate(31deg) scale(.4);opacity:.13}}
-.w-centre.charging .w-fall{animation:wTension .28s infinite alternate ease-in-out}
 @keyframes wTension{0%{transform:scale(1.02,.95) rotateZ(-.8deg)}100%{transform:scale(.98,1.04) rotateZ(1.1deg)}}
-.w-centre.charging .w-ray-point{animation:none;opacity:0}
-.w-centre.unboxed .w-fall{animation:wLift .91s ease both}
 @keyframes wLift{0%{transform:scale(.99) translateY(2%)}38%{transform:scale(1.09) translateY(10%)}100%{transform:scale(.92) translateY(22%)}}
-.w-centre.unboxed .w-lid{animation:wFlyLid .89s cubic-bezier(.19,.65,.27,.98) both;transition:none}
 @keyframes wFlyLid{0%{transform:translate3d(.5%,31.5%,0) scaleX(1.04)}17%{transform:translateY(28%) scale(1.07)}68%{opacity:.98}100%{transform:translate3d(22%,-91%,0) rotate(24deg) perspective(720px) rotateX(45deg);opacity:0}}
-.w-dust{position:absolute;left:50%;top:64%;pointer-events:none;z-index:5}
-.w-scatter{position:absolute;transform-origin:center;display:block;opacity:0;color:#ffe7ac;filter:drop-shadow(0 1px 3px #ffcc45)}
-.w-scatter.small{width:6px;height:9px;background:linear-gradient(135deg,#bf7a30,#fff4a7 43%,#ffab55);border-radius:1px}
-.w-unveil-burst{pointer-events:none;position:absolute;inset:-40%;background:radial-gradient(closest-side at 50% 59%,#fffee9 8%,#ffe69acf 25%,#ffc97570 46%,transparent 93%);opacity:0;z-index:4}
-.w-centre.unboxed .w-unveil-burst{animation:wSunrise .81s .12s cubic-bezier(.2,.62,.55,1) both}
 @keyframes wSunrise{0%{opacity:0;transform:scale(.15)}53%{opacity:.84;transform:scale(.8)}100%{opacity:.86;transform:scale(2.5)}}
-.w-award{display:flex;height:100%;flex-direction:column;overflow:auto;background:#fffbf8}
-.w-win-top{flex:1 0 345px;display:grid;grid-template-rows:auto minmax(0,1fr);padding:var(--top) 0 0;min-height:0}
-.w-ticket{width:min(83%,40dvh);height:min(100%,450px);min-width:244px;align-self:center;justify-self:center;position:relative;isolation:isolate;margin-bottom:6.5%;padding:6% 4% 4%;text-align:center;color:#71152e;display:flex;flex-direction:column;align-items:center;border-radius:19px;background:radial-gradient(ellipse at 34% 39%,#fffdf8,#fff1d8 67%,#f6c48a);box-shadow:inset 0 0 0 1px #fff9cf,inset 0 0 0 5px #f7dfac,inset 0 0 0 6px #9d632187,0 18px 32px #38020f81;overflow:hidden;animation:wGoldenIn .58s cubic-bezier(.16,.85,.2,1) both;z-index:2}
-.w-ticket:after{content:"";inset:-10%;background:linear-gradient(104deg,transparent 31%,#fffffc8c 48%,transparent 62%);position:absolute;animation:wSheen 3.8s infinite both;pointer-events:none}
-.w-ticket .w-kicker{color:#865522}
-.w-award-rate{font:italic 700 clamp(38px,6.6dvh,70px)/1.28 var(--serif);letter-spacing:-.05em;color:#811437;margin-top:1.2dvh}
-.w-ticket-cap{font-size:clamp(12px,3.25cqw,16px);line-height:1.4}
-.w-ticket-art{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;margin:2% 0;width:100%;isolation:isolate}
-.w-ticket-art img{width:0%;height:100%;flex:1;min-width:0;object-fit:contain;filter:drop-shadow(0 8px 6px #54142b22);rotate:-8deg}
-.w-ticket-art img:nth-child(2){rotate:7deg}
-.w-ticket-art img:nth-child(3){rotate:12deg}
-.w-ticket-art.active{gap:7px;max-height:210px;margin-block:auto}
-.w-pivot{display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;position:relative;height:91%;width:49%;border-radius:12px;transition:background-color .23s}
-.w-pivot[aria-pressed=true]{background:#f7d8aa59;box-shadow:inset 0 0 0 1px #b46d3a7a}
-.w-pivot i{position:absolute;display:none;place-items:center;right:5px;top:5px;width:18px;height:18px;border-radius:50%;background:#771030;color:#fff8db}
-.w-pivot[aria-pressed=true] i{display:grid}
-.w-ticket-art .w-pivot img{height:0;flex:1;min-height:0;width:89%;rotate:0deg;object-fit:contain}
-.w-pivot strong{font-size:17px;line-height:1.5;margin-bottom:4px}
-.w-ticket-art.active+.w-ticket-line{margin-top:3%}
-.w-ticket-line{border-top:1px dashed #8d552b78;width:100%;margin-bottom:11px}
-.w-stamp{font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
-@keyframes wGoldenIn{0%{transform:perspective(900px) translateY(34%) rotateY(72deg) rotate(11deg) scale(.43);opacity:.3}73%{transform:perspective(900px) translateY(-2%) rotateY(-6deg) rotate(-1deg) scale(1.025)}100%{transform:none;opacity:1}}
-.w-end-wrap{background:#fffbf8;padding:23px 6% max(22px,var(--safe));z-index:3;position:relative;flex:none}
 .w-result-strip,.w-subtotal{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.w-win-reduction{display:flex;flex-direction:column;text-align:right;color:var(--ruby);font-size:17px}
-.w-win-reduction span{font-size:13px;line-height:1.5;color:#81575f}
-.w-beam{inset:0;position:absolute;opacity:0;mix-blend-mode:screen;pointer-events:none;transition:opacity .29s ease-out}
-.w-ticket{transition:transform .35s cubic-bezier(.17,.66,.25,1);touch-action:pan-y;animation-fill-mode:backwards}
-.w-ticket:active{transition:transform .09s ease-out}
-.w-jackpot .w-ticket{box-shadow:0 0 65px #ffb74199,inset 0 0 0 1px #fff7c9,inset 0 0 0 5px #f0ca7f,inset 0 0 0 6px #84521a}
-.w-jackpot .w-win-top{overflow:hidden}
-.w-shower{z-index:5;pointer-events:none}
-.w-bonus-rack{padding:17px 0 12px;border-bottom:1px solid var(--stitch)}
-.w-bonus-rack h3{color:var(--bordeaux);font-size:18px}
-.w-bonus-rack p{color:#70545b;font-size:13px;margin:4px 0 9px}
-.w-bonus-rack .w-more button{min-width:113px}
-.w-bonus-rack .w-more span{font-size:14px}
-.w-history-link{color:var(--bordeaux);display:flex;gap:3px;align-items:center;min-height:45px;font-size:14px}
-#w-rolling{font:italic bold clamp(33px,9.5cqw,45px)/1.24 var(--serif);color:var(--bordeaux);letter-spacing:-.045em}
-.w-award-info{margin:4px 0 15px}
-.w-end-wrap .w-main-cta+.w-main-cta{margin-top:9px}
-@media(max-height:720px){.w-theatre-top{margin-top:6px}.w-theatre-top h2{margin:4px 0}.w-rub{margin-bottom:9px}.w-aux{margin-top:8px}.w-win-top{flex-basis:294px}.w-ticket{padding-top:4.6%}.w-end-wrap{padding:14px 5% var(--safe)}.w-award-info{margin-bottom:9px}.w-stamp{font-size:12px}.w-award-rate{margin-top:0}.w-ticket-line{margin-bottom:5px}}
 .w-main-cta.w-soft{color:var(--bordeaux);background:#f8e9ec;box-shadow:none}
 .w-main-cta.w-champagne{background:linear-gradient(115deg,#e9ba7b,#fff2ce 30%,#f9dda5 68%,#eeb67d);color:#56121d;box-shadow:inset 0 1px 2px #ffffffe6,0 4px 14px #2902073b}
 @media(max-height:700px){.w-hero-text{margin-top:-19px}.w-hero-text h1{margin-block:0}.w-rim{height:43px}.w-hero-text p{font-size:12px}.w-bottom{padding-top:9px}.w-kicker{font-size:10px}.w-thumb{aspect-ratio:1.25}.w-picks{gap:10px 8px}}
 @media(min-width:620px) and (min-height:640px){.w-shell{max-width:min(95vw,500px);height:min(96dvh,960px);border-radius:27px;box-shadow:0 24px 80px #1e020c40}}
 
+/* The two card slots travel with the album. The third award always has a separate, gold silhouette. */
+.wish-mode{--champagne:#f4d49f;--night:#320a10;--foil:url("assets/atelier/gold-box.webp");--curtain:url("assets/atelier/limelight.webp")}
+.lux{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:1}
+.lux-spray{z-index:10}
+.w-fixture .lux{z-index:0}
+.w-showpiece{z-index:2}
+.w-window{transform:translateY(1%)}
+.w-window .w-favorites{isolation:isolate}
+.w-sky .w-rim{margin-inline:8% 5%}
+.w-hero-text h1{letter-spacing:.01em;padding:0}
+.w-hero-text h1 span{font:italic 700 1.1em/.89 Georgia,serif;display:inline-block;padding-right:3px}
+.w-hero-text p{letter-spacing:.11em}
+.w-sky .w-kicker{opacity:.95}
+.w-sky .w-spool{clip-path:inset(76% 4% 5%)}
+.wish-mode button{touch-action:manipulation}
+.w-case.gilt,.g-final .w-case{--gift:var(--foil)}
+.w-mode{font-variant-numeric:tabular-nums}
+.g-mini,.g-mini .w-case{position:relative;display:block;flex:none;pointer-events:none}
+.g-mini{width:57px;height:45px;align-self:center;margin-right:2px}
+.g-mini .w-case{position:absolute;bottom:2%;left:0;animation:gSway 3.6s ease-in-out infinite;filter:drop-shadow(1px 4px 4px #26040438)}
+.g-mini i,.g-flash{display:flex;position:absolute;left:48.9%;top:40.5%;translate:-50% -50%;color:#fff9db;animation:wGlint 2.5s infinite;filter:drop-shadow(0 0 4px #ffe178);pointer-events:none}
+@keyframes gSway{0%,100%{transform:rotate(-4deg) translateY(1%)}50%{transform:rotate(2deg) translateY(-3%)}}
+.g-ribbon,.g-spent{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-width:0;isolation:isolate;text-align:left}
+.g-ribbon{background:radial-gradient(ellipse at 10% 140%,#aa3f1f,transparent 62%),linear-gradient(115deg,#561021,#310714 80%,#4f091c);padding:5px 12px;color:#fff2d7;border-radius:16px;box-shadow:inset 0 0 0 1px #ffe5a557,0 4px 15px -10px #27040b6b;overflow:hidden}
+.g-ribbon:before,.g-ribbon:after{content:"";position:absolute;pointer-events:none}
+.g-ribbon:before{inset:3px;border:1px solid #ffe1af38;border-radius:inherit;z-index:-1}
+.g-ribbon:after{inset:0;background:linear-gradient(113deg,transparent 32%,#ffe09b12 46%,#fffac13d 50%,transparent 61%);animation:wSheen 5.3s 1.34s infinite both}
+.g-copy{display:flex;flex-direction:column;flex:1;min-width:0;font-size:13px;line-height:1.4}
+.g-copy b{font-size:16px;font-weight:650;letter-spacing:.018em;color:#ffda96}
+.g-ribbon>strong{font-weight:550;font-size:13px;white-space:nowrap;color:#ffe0ab}
+.g-ribbon.g-ready{box-shadow:0 0 15px #e7a6446b,inset 0 0 0 1.5px #e6b870}
+.g-ribbon.g-ready:after{animation-duration:2.35s}
+.g-spent{padding:13px;background:#fcf2eb;color:#762b21;font-size:13px;border-radius:12px}
+.g-spent span{margin-left:auto}
+#w-pick-gold{display:flex;position:relative;flex-shrink:0}
+#w-pick-gold .g-ribbon,#w-pick-gold .g-spent{border-radius:0;min-height:47px;justify-content:center;padding-block:1px;padding-inline:11px;gap:8px;background:linear-gradient(109deg,#f2d5aa,#fff2d5 48%,#f0d2aa);color:#7e2e1d;box-shadow:none}
+#w-pick-gold .g-mini{width:47px;height:38px}
+#w-pick-gold .g-copy{flex:0 1 auto;align-items:center}
+#w-pick-gold .g-copy b,#w-pick-gold .g-ribbon>strong{font-size:14px;color:#701726;letter-spacing:.025em}
+#w-pick-gold .g-ribbon:before{border-color:#8b321912}
+#w-pick-gold .g-copy span,#w-pick-gold .g-spent span{display:none}
+.w-invite{grid-template-rows:clamp(208px,calc(38dvh + var(--top)*.53),410px) minmax(0,1fr)}
+.w-scroller{height:clamp(40px,5.75dvh,54px)}
+.w-picks{gap:10px 10px}
+.w-thumb{aspect-ratio:1.15}
+.w-peg.occupied{animation:wHeart .42s both}
+.w-pick-cta:not(.go){color:#791735;background:#f8e8e8}
+.w-peg{background-color:#fff8f4!important}
+.w-pegs .w-peg.occupied{box-shadow:inset 0 0 0 1px #dfb87f;border-color:#fcdfb8!important}
+.w-hero-text .w-kicker{font-size:11px}
+.w-sky .w-hero-text{margin-top:-18px}
+.w-sky .w-popitem.p1{height:57%;bottom:24%}
+.w-sky .w-popitem.p0{rotate:-14deg}
+.w-sky .w-popitem.p2{rotate:14deg}
+.w-tile[aria-pressed=true] .w-thumb:before{content:'';position:absolute;inset:0;background:linear-gradient(106deg,transparent 34%,#fff8dc88 50%,transparent 66%);z-index:1;animation:wSheen 1s ease-out 1 both}
+#w-home{display:flex;justify-content:space-between;gap:9px;align-items:center;flex-shrink:0;padding:6px 3%;background:#fffdfc;border-bottom:1px solid #efdee0}
+.g-book{display:flex;align-items:center;gap:4px;flex-shrink:0;color:var(--accent);padding:3px 2px}
+.g-book>b{font-size:13px;letter-spacing:.015em;font-weight:600}
+.g-papers{position:relative;display:flex;align-items:center;justify-content:center;flex:none;height:42px;width:58px}
+.g-stamp{position:relative;display:grid;place-items:center;flex:none;aspect-ratio:4/5;rotate:-10deg;translate:1px -1px;width:49%;background:#f8e9e5;color:#a86c5e;border:1px dashed #c69583;border-radius:5px}
+.g-stamp+.g-stamp{rotate:8deg;translate:-2px 1px}
+.g-stamp i{display:flex}
+.g-stamp.filled{background:var(--scene) center/cover;border:1px solid #ecc182;box-shadow:0 4px 7px #410b1327}
+.g-stamp img{width:95%;height:95%;position:absolute;object-fit:contain}
+.g-stamp b{position:absolute;top:-4px;right:-4px;display:grid;place-items:center;width:13px;height:13px;border-radius:50%;background:var(--bordeaux);color:white}
+.g-home{padding:2px 10px 2px 8px;border-radius:11px;gap:6px;min-height:51px}
+.g-home .g-copy b{font-size:14px}
+.g-home .g-copy span{font-size:12px}
+.g-home .g-mini{width:49px;height:40px}
+.g-home:before{inset:2px;border-radius:10px}
+.g-home>strong{display:none}
+.wish-mode #prizeBanner{--pack:clamp(66px,8.7dvh,86px);isolation:isolate}
+.wish-mode #openPrizeBtn{padding:0 18% 0 20%}
+.wish-mode #prizeOddsLink{border-left:0;padding:0;position:absolute;right:10px;top:50%;translate:0 -50%;color:var(--accent)}
+#prizeOddsLink .g-stamp{background:#fff3eb2b;color:#ffedb0;border-color:#fbd39a91}
+#prizeOddsLink .g-stamp.filled{background:var(--scene) center/cover;border:1px solid #f5dcac}
+#prizeOddsLink .g-stamp b{background:#ffedbd;color:var(--bordeaux)}
+#prizeBanner.g-final #openPrizeBtn{background:radial-gradient(ellipse at 19% 100%,#ac481f,transparent 54%),linear-gradient(117deg,#4c0913,#350213)}
+#prizeBanner.g-final .prize-claim-text{color:#ffdc90}
+#g-prize-count{font-size:12px}
+#w-prize-hint{letter-spacing:.01em}
+.wish-mode #w-reveal-box{width:min(23%,calc(var(--pack)*1.14));left:2.5%}
+.wish-mode .prize-claim-text{font-size:clamp(16px,4vw,20px)}
+.g-album-head{display:flex;align-items:center;gap:11px;width:100%;background:#fff3ec;padding:10px 12px;margin-block:6px 10px;border-radius:13px;color:var(--bordeaux)}
+.g-album-head p{font-size:12px;color:#8a525b}
+.g-small-act{font-size:13px;padding:11px 14px;margin-left:auto;border-radius:99px;color:white;background:var(--button);white-space:nowrap}
+#w-album{margin-bottom:12px}
+.g-postcard{pointer-events:none;width:76px;height:96px;border-radius:9px;background:var(--scene) center/cover;box-shadow:0 5px 12px #2f051337,inset 0 0 0 2px #fbd499;position:fixed;top:0;left:0;z-index:38;overflow:hidden;text-align:center}
+.g-postcard b{display:block;font:italic 700 30px/1.28 var(--serif);letter-spacing:-.09em;color:var(--accent)}
+.g-postcard img{object-fit:contain;position:absolute;inset:22% 4% 6%;width:92%;height:72%;filter:drop-shadow(0 4px 6px #3703103b)}
+#zip-guide{translate:-50% -51%;filter:drop-shadow(0 1px 3px #4b011dc4);z-index:2}
+#zip-guide>svg{width:100%;height:auto;display:block;overflow:visible}
+.g-tracker{stroke-dasharray:45 130;stroke-dashoffset:51;animation:gFlow 2s cubic-bezier(.5,.07,.34,.96) infinite;filter:drop-shadow(0 0 4px #ffba47)}
+.g-handle{transform:translate(180px,24px);filter:drop-shadow(0 0 6px #ffecb6);animation:gTrace 2s linear infinite}
+@keyframes gFlow{0%,8%{stroke-dashoffset:48}79%,100%{stroke-dashoffset:-165}}
+@keyframes gTrace{
+ 0%{opacity:0;transform:translate(181px,25px) scale(.66)}
+ 12%{opacity:1;transform:translate(180px,25px) scale(1)}
+ 22%{transform:translate(170px,22px) scale(1)}
+ 33%{transform:translate(143px,17px) scale(.97)}
+ 46%{transform:translate(100px,14px) scale(.97)}
+ 58%{transform:translate(57px,17px) scale(.96)}
+ 68%{transform:translate(28px,22px) scale(1)}
+ 78%{opacity:1;transform:translate(17px,25px) scale(1)}
+ 95%,100%{opacity:0;transform:translate(17px,25px) scale(1.28)}
+}
+.wish-mode .action-strip .mix-note{min-width:82px;height:39px;padding-inline:12px;font-weight:650;letter-spacing:.13em}
+.wish-mode .action-strip .mix-note:before{content:'✦';font:15px Georgia;margin-right:6px}
+.wish-mode .action-strip .chaos-btn{padding-inline:10px}
+.wish-mode .action-strip .chaos-btn span{text-decoration:none}
+.wish-mode .action-strip{gap:11px}
+.wish-mode .top-bar{padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right))}
+.g-actual{text-align:right;font-variant-numeric:tabular-nums}
+.g-actual b{display:block;font-size:17px;color:var(--bordeaux)}
+.g-actual s{font-size:13px;color:var(--faint)}
+.g-cart-body .w-itemline{gap:9px}
+.g-cart-body .w-grow b{font-size:15px}
+.g-cart-body .w-rmv{width:20px}
+.g-cart-body .w-bag-pic{height:min(17.5cqw,74px)}
+.g-cart,.g-review{min-height:84px;gap:12px;padding-inline:4.5%}
+.g-cart .g-mini,.g-review .g-mini{width:74px;height:60px}
+.g-cart .g-copy b,.g-review .g-copy b{font-size:18px}
+.g-cart .g-copy span,.g-review .g-copy span{font-size:13px;margin-top:4px}
+.g-actual,.w-total strong{letter-spacing:-.02em}
+.w-head button{font-size:14px}
+.w-head button svg{vertical-align:middle}
+.w-cartlink{font-weight:600}
+.g-shelf,.g-upsell{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}
+.g-scroll-items{display:flex;gap:10px;overflow:auto;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain}
+.g-scroll-items .w-store-tile{width:calc((100% - 18px)/3);min-width:100px;flex:none;scroll-snap-align:start}
+.w-store-tile{position:relative;min-width:0;text-align:left}
+.w-store-tile>div{background:radial-gradient(ellipse at 47% 30%,#fffaf7,#f7e9e7 86%);position:relative;border-radius:13px;aspect-ratio:1.06;display:grid;place-items:center;overflow:hidden}
+.w-store-tile img{width:91%;height:91%;object-fit:contain;position:absolute;filter:drop-shadow(0 4px 4px #330a1023)}
+.w-store-tile i{display:grid;place-items:center;position:absolute;bottom:4px;right:4px;width:24px;height:24px;background:#fffdfaee;color:#75122c;border:1px solid #ebd3d1;border-radius:100%}
+.w-store-tile[aria-pressed=true] i{color:white;background:var(--bordeaux);border-color:var(--bordeaux)}
+.w-store-tile[aria-pressed=true]>div{box-shadow:inset 0 0 0 2px var(--bordeaux)}
+.w-store-tile span{display:block;font-size:13px;margin:5px 0 1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.w-store-tile strong{font-size:16px;color:var(--bordeaux);letter-spacing:-.018em}
+.w-store-tile s{color:var(--faint);font-size:12px;margin-left:5px;white-space:nowrap}
+.g-strip,.g-more-title,.g-recap{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.g-strip{background:#750b2f;color:#fff5df;padding:13px;margin-bottom:15px;border-radius:12px;justify-content:center;font-weight:600}
+.g-gold-saved{color:var(--bordeaux)}
+.g-link{display:flex;align-items:center;justify-content:center;gap:4px;font-size:14px;min-height:40px;padding:3px 12px;margin:3px auto 0;color:inherit}
+.g-mut{color:var(--faint);margin:16px auto 3px}
+.w-itemline .w-meta{font-size:12px}
+.g-endcard .w-main-cta,.w-bottom .w-main-cta{font-weight:650}
+
+/* Each reveal shares one light source and a single optical axis through the prize. */
+.g-world{height:100%;display:flex;flex-direction:column;align-items:stretch;background:linear-gradient(160deg,#37030d,#740e23 56%,#34020b);position:relative;isolation:isolate;color:#fff1dc;min-height:0}
+.g-world.rose{background:#501128 var(--velvet) center/cover}
+.g-world.gold{background:#29020b}
+.g-world .w-rim{position:absolute;top:calc(var(--top) + 5px);left:0;right:0;height:45px;z-index:6;margin-inline:6.5% 4%}
+.g-world .w-rim b{font-size:31px}
+.g-scene{position:relative;flex:1;isolation:isolate;container-type:size;overflow:hidden;min-height:0;perspective:1150px}
+.g-scene.gold{background:radial-gradient(ellipse at 50% 73%,#f8c268 1%,#7f2c08 26%,#330202 68%)}
+.g-scene.gold:before{content:'';position:absolute;inset:0;background:var(--curtain) center/100% 100% no-repeat;z-index:-2;animation:gCurtain .83s cubic-bezier(.13,.74,.23,.99) both}
+@keyframes gCurtain{from{transform:scale(1.14);filter:brightness(.65)}to{transform:none;filter:brightness(1)}}
+.g-title{position:absolute;z-index:5;top:max(calc(40px + var(--top)),10.2cqh);width:94%;left:3%;text-align:center;pointer-events:none;animation:wUp .54s ease-out both}
+.g-title .w-kicker{color:#f8d79f;font-size:clamp(10px,2.84cqw,14px);font-family:Georgia,"Times New Roman","Microsoft YaHei",serif}
+.g-title h2{font:700 clamp(27px,min(10.2cqw,7.3cqh),50px)/1.27 var(--editorial);letter-spacing:.035em;color:#fff3d4;margin:8px 0 5px;text-shadow:0 3px 16px #36030f33;white-space:nowrap}
+.gold .g-title h2{color:#ffe8b6;background:linear-gradient(109deg,#eeb269 18%,#ffefb0 33%,#ffffe9 47%,#f5c578 57%,#ffedc2 73%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:wType 3.6s ease-in-out infinite alternate}
+.g-title p{font-size:clamp(14px,4.1cqw,20px);color:#ffe1c6;letter-spacing:.035em}
+.g-focus-ring,.g-sun{position:absolute;pointer-events:none;translate:-50% -50%;left:50%;z-index:-1}
+.g-focus-ring{top:58%;width:min(128cqw,92cqh);aspect-ratio:1;background:repeating-conic-gradient(from 31deg,#ffedb044 0deg,transparent 10deg,#fbd7972b 17deg,transparent 19deg,transparent 30deg);border-radius:100%;mask-image:radial-gradient(circle,#000 11%,transparent 70%);opacity:.63;animation:wRotor 48s infinite linear;filter:blur(5px)}
+.g-sun{top:58%;width:95%;height:61%;background:radial-gradient(ellipse closest-side,#ffe6a675,#ff943a23 64%,transparent 100%);animation:wTwinkle 2.7s alternate infinite}
+#w-open{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:none!important;perspective:950px}
+#w-open:active{scale:1}
+.g-box-anchor{display:block;position:absolute;left:50%;translate:-50% 0;width:min(77cqw,57cqh);bottom:14%;aspect-ratio:1;z-index:2;transform-origin:50% 76%;isolation:isolate}
+.g-box-anchor.g-large{bottom:22%;width:min(77cqw,60cqh);animation:wBoxFloat 3.3s ease-in-out infinite}
+.g-box-anchor:after{content:'';background:radial-gradient(ellipse closest-side,#29040bae,transparent);inset:92% -2% -4%;position:absolute;z-index:-1}
+.g-box-anchor .w-case{filter:drop-shadow(0 13px 10px #44091140)}
+.g-flash{top:53.5%;filter:drop-shadow(0 0 4px #fffbd2) drop-shadow(0 0 13px #ffd558)}
+.g-halo-core{pointer-events:none;position:absolute;left:50%;top:60%;translate:-50% -50%}
+.g-box-anchor .w-lid{transform:translate3d(.5%,calc(31.1% - 12% * var(--pull,0)),0) scaleX(1.04) rotate(calc(4deg * var(--pull,0)));transition:transform .16s}
+.g-world .g-scene.gold .g-box-anchor:not(.g-large){bottom:22.6%;width:min(76cqw,59cqh)}
+.g-floating-card{position:absolute;top:29%;left:50%;translate:-50%;width:min(27cqw,19cqh);aspect-ratio:4/5;border-radius:9px;overflow:hidden;color:var(--accent);background:var(--scene) center/cover;box-shadow:0 0 0 2px #ffe09f,0 15px 28px #24061155;transform:rotate(-8deg);animation:gLevitating .72s ease-in-out both}
+.g-floating-card>div{position:absolute;inset:0}
+.g-floating-card b{font:italic 700 min(9cqw,7cqh)/1.4 var(--serif);letter-spacing:-.08em}
+.g-floating-card img{position:absolute;top:23%;left:6%;width:88%;height:68%;object-fit:contain}
+.g-dye{background:linear-gradient(122deg,transparent 27%,#fff4d6a8,transparent 66%);animation:wSheen 2s both;mix-blend-mode:screen}
+@keyframes gLevitating{from{opacity:0;transform:perspective(850px) rotateY(73deg) rotateZ(-12deg) translateY(41%)}to{transform:perspective(850px) rotateY(-12deg) rotateZ(5deg);opacity:1}}
+.gather .g-floating-card{animation:gFall .48s cubic-bezier(.5,.04,.51,.85) both}
+@keyframes gFall{from{transform:rotate(5deg)}to{transform:translateY(158%) scale(.49) rotate(-6deg);opacity:0}}
+.gather .g-box-anchor .w-case{animation:wTension .17s ease 2 alternate}
+.unseal .g-box-anchor .w-case{animation:wLift .92s both}
+.unseal .g-flash{visibility:hidden}
+.unseal .g-box-anchor .w-lid{animation:wFlyLid .88s cubic-bezier(.2,.72,.15,1) both}
+.gold .unseal .g-box-anchor .w-lid{animation-duration:1.04s}
+.g-glow-flare{position:absolute;inset:-50%;pointer-events:none;opacity:0;z-index:4;background:radial-gradient(closest-side at 50% 56%,#fffdf0 8%,#ffe8aaee 22%,#ffba4470 52%,transparent 83%)}
+.unseal .g-glow-flare{animation:wSunrise .78s .16s cubic-bezier(.15,.45,.45,.95) both}
+.gold .unseal .g-glow-flare{animation-duration:.99s}
+.g-vault-foot,.g-wait{position:relative;z-index:4;flex:none;display:flex;flex-direction:column;align-items:center;background:linear-gradient(0deg,#320711 5%,#2d0309 75%,transparent);padding:32px 7.5% max(23px,var(--safe));margin-top:-51px}
+.g-vault-foot p{color:#ffe4b8;margin:0 0 14px;font-size:15px}
+.g-lots{display:flex;align-items:center;justify-content:center;gap:21px;width:100%;line-height:1.3;color:#efbc7b;font:600 22px var(--editorial);letter-spacing:.03em;margin-bottom:15px}
+.g-lots strong{color:#fff2bc;font-size:34px;position:relative;text-shadow:0 0 18px #fbc46972}
+.g-lots strong:before,.g-lots strong:after{position:absolute;content:"";height:50%;width:1px;background:linear-gradient(#ffdb9600,#ffdaa2,#ffdb9600);top:25%;left:-11px}
+.g-lots strong:after{left:auto;right:-11px}
+.g-vault-foot .g-link{margin:8px 0 0;color:var(--cream)}
+.g-vault-foot .w-main-cta{font-size:17px}
+.g-wait{position:absolute;left:0;right:0;bottom:2%;text-align:center;color:#ffe7ba;pointer-events:none;background:none}
+.g-wait:has(button){pointer-events:auto}
+.g-loader{margin-top:13px;height:1px;width:35%;background:#ffe1aa3b;overflow:hidden}
+.g-loader i{display:block;background:linear-gradient(90deg,transparent,#fff4bd,transparent);width:100%;height:100%;animation:gLoading 1.05s infinite linear}
+@keyframes gLoading{from{translate:-100%}to{translate:100%}}
+/* A single item with its new price, or a gilded medallion followed by a shop of already reduced prices. */
+.g-result .g-scene:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse,#fff6c5,#ffae610f);animation:gFade 530ms ease-out both;z-index:5;pointer-events:none}
+@keyframes gFade{0%{opacity:.93}100%{opacity:0}}
+.g-result .g-title{top:max(calc(44px + var(--top)),10.8cqh)}
+.g-result .g-prize-object{display:grid;place-items:center;position:absolute;z-index:3;left:50%;top:49.5%;translate:-50% -50%;width:min(82cqw,67cqh);height:46cqh;perspective:1050px}
+.g-product{height:100%;width:100%;position:absolute;object-fit:contain;filter:drop-shadow(0 18px 15px #34050e93);animation:wBob 2.8s infinite alternate}
+.g-result .g-scene.rose .g-focus-ring,.g-result .g-scene.rose .g-sun{top:48%}
+.g-sale-line{position:absolute;bottom:7%;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:12px;z-index:3}
+.g-sale-line s{font-size:clamp(15px,4.6cqw,19px);color:#eed4c7}
+.g-sale-line strong{font:italic 700 clamp(34px,min(13.2cqw,10.4cqh),65px)/1.1 var(--serif);letter-spacing:-.05em;color:#fff3ca;text-shadow:0 3px 9px #3c071990}
+.g-sale-line b{font-weight:650;font-size:16px;letter-spacing:.03em;border:1px solid #fff2cf54;padding:5px 10px;border-radius:8px;background:linear-gradient(125deg,#f6ba6e,#ffefc5,#eec385);color:#6c1623;animation:gTag .48s .72s cubic-bezier(.24,1.3,.4,1) backwards}
+@keyframes gTag{from{transform:scale(2) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+.gold.g-result .g-prize-object{top:52%;width:min(64cqw,48cqh);height:min(64cqw,48cqh)}
+.g-medal{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:gMedallion 6.4s infinite ease-in-out;border-radius:50%;isolation:isolate;background:linear-gradient(115deg,#b66f29,#fff8b4 29%,#d78a32 49%,#fff2b5 68%,#996028);box-shadow:inset 0 1px 1px #fff7be,0 2px 0 #a66015,0 4px 0 #ffe397,0 7px 0 #7f3b0d,0 12px 16px #42130999,0 0 52px #feda7663}
+@keyframes gMedallion{0%,100%{transform:rotateY(-10deg) rotateX(7deg) translateY(1.2%)}50%{transform:rotateY(10deg) rotateX(-3deg) translateY(-2%)}}
+.g-ornament,.g-etch,.g-foil,.g-coin{position:absolute;border-radius:100%;inset:0}
+.g-ornament{inset:2.5%;background:repeating-conic-gradient(#824206 0 .45deg,#ffe3a4 .54deg .95deg,#e5a14f 1deg 1.76deg);box-shadow:0 0 2px #ad7723}
+.g-etch{inset:6.2%;background:radial-gradient(ellipse at 30% 12%,#b5203b,#700c28 55%,#3d0415 87%);box-shadow:inset 0 4px 8px #18040d,0 0 0 2px #fcd878}
+.g-coin{inset:9.5%;border:1px dashed #fff2acb5;display:flex;justify-content:center;align-items:center;flex-direction:column;color:#ffdd90;text-shadow:0 2px #340109;container-type:inline-size}
+.g-coin i{font:italic bold 18cqw/.98 var(--serif);letter-spacing:-.09em}
+.g-coin b{font:700 29cqw/1.5 var(--editorial);letter-spacing:.03em;background:linear-gradient(94deg,#e1a34f,#fee09a 15%,#fffdcc 47%,#e8b46c 70%,#fff6ac 86%,#d49a49);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}
+.g-coin span{font:600 6.9cqw/1.6 Georgia,serif;letter-spacing:.14em}
+.g-foil{overflow:hidden;mix-blend-mode:screen}
+.g-foil:before{content:'';position:absolute;inset:-40%;background:linear-gradient(92deg,transparent 37%,#fff4c98c 46%,#fff9e6ab 48%,transparent 49%,#ffd7796f 51%,transparent 62%);rotate:19deg;animation:wSheen 5.9s ease-in-out infinite}
+.g-medal em{position:absolute;left:12%;top:12%;color:#fffbe9;filter:drop-shadow(0 0 5px #fff0ac);animation:wGlint 3.2s infinite}
+.g-medal em+em{left:80%;top:79%;animation-delay:-1.2s}
+.g-endcard{flex:none;border-radius:25px 25px 0 0;background:var(--chiffon);padding:15px 5% var(--safe);color:var(--plum);box-shadow:0 -8px 21px #36000f23;position:relative;z-index:4}
+.g-recap{margin:0 2px 11px;color:var(--bordeaux);font-size:15px;font-weight:650}
+.g-recap span,.g-recap button,.g-more-title button{display:flex;align-items:center;gap:5px;min-height:33px}
+.g-more-title{margin:0 1px 10px;font-size:16px}
+.g-more-title button{font-size:13px;color:var(--ruby)}
+.g-award{margin-bottom:12px}
+.g-upsell{margin-bottom:15px}
+.g-upsell .w-store-tile>div{aspect-ratio:1.25}
+.g-primary{margin-top:0}
+.g-endcard .g-link{color:var(--ruby)}
+.g-endcard .w-store-tile span{margin-top:4px}
+.g-endcard .w-store-tile s{font-size:11px}
+.g-endcard .w-store-tile strong{font-size:15px}
+@media(max-height:738px){
+ .w-invite{grid-template-rows:clamp(206px,37dvh,260px) minmax(0,1fr)}
+ .w-sky .w-hero-text h1{font-size:clamp(25px,8cqw,33px);margin:2px 0}
+ .w-sky .w-hero-text{margin-top:-22px}
+ .w-sky .w-rim b{font-size:28px}
+ .w-sky .w-hero-text p{font-size:13px}
+ #w-pick-gold .g-ribbon{min-height:42px}
+ .w-thumb{aspect-ratio:1.28}
+ .g-title{top:max(calc(39px + var(--top)),9.5cqh)}
+ .g-title h2{margin-block:3px;font-size:clamp(25px,8cqw,37px)}
+ .g-title p{font-size:14px}
+ .g-result .g-title h2{font-size:min(8.1cqw,6.7cqh)}
+ .g-result .g-title{top:max(calc(35px + var(--top)),8cqh)}
+ .g-result.gold .g-prize-object{top:56%;height:min(55cqw,41cqh);width:min(55cqw,41cqh)}
+ .g-endcard{padding:9px 4.3% var(--safe)}
+ .g-endcard .g-link{min-height:33px}
+ .g-endcard .g-recap{margin-bottom:6px;font-size:14px}
+ .g-more-title{margin-bottom:4px}
+ .g-upsell .w-store-tile>div{height:clamp(52px,10dvh,79px);aspect-ratio:auto}
+ .w-rim .w-icon{min-width:36px;min-height:36px}
+ .g-vault-foot{padding-bottom:max(var(--safe),16px)}
+ .g-lots strong{font-size:29px}
+ .g-lots{font-size:20px;margin-bottom:9px}
+ .g-sale-line{gap:9px}
+}
+@media(max-width:358px){
+ #w-pick-gold .g-copy b{font-size:13px}
+ .g-home{gap:5px;padding-inline:6px}
+ .g-home .g-mini{width:43px;height:36px}.g-home .g-copy span{font-size:11px}
+ #w-home{gap:5px;padding-inline:7px}
+ .g-stamp{width:46%}.g-papers{width:51px}
+ .w-hero-text .w-kicker{font-size:9px;letter-spacing:.09em}
+ .w-sky .w-rim b{font-size:26px}
+ .w-sky .w-hero-text h1{font-size:24px}
+ .g-actual b{font-size:16px}
+ .g-cart .g-mini,.g-review .g-mini{width:52px;height:47px}
+ .g-album-head{padding:8px;gap:6px}.g-album-head p{font-size:11px}
+ .g-small-act{font-size:13px;padding:9px}
+ .g-cart .g-copy b,.g-review .g-copy b{font-size:16px}
+ .w-store-tile s{display:block;margin:0}
+ .g-title p{font-size:13px}
+}
 @media(orientation:landscape) and (max-height:620px){
  .w-invite{grid-template-rows:100%;grid-template-columns:40% 60%}
  .w-boutique{margin:0;border-radius:20px 0 0 20px}
- .w-sky{justify-content:center;padding:0 5%;overflow:hidden}
- .w-sky .w-showpiece{width:min(89cqw,130cqh);bottom:6%}
+ .w-sky{justify-content:center;padding:0 3%;overflow:hidden}
+ .w-sky .w-showpiece{width:min(78cqw,113cqh);bottom:2%}
  .w-sky .w-rim{margin-inline:3% 0}
  .w-sky .w-hero-text{margin-top:0}
  .w-sky .w-kicker{font-size:10px}.w-sky .w-hero-text h1{font-size:clamp(21px,4cqw,36px)}
  .w-sky .w-hero-text p{font-size:12px;line-height:1.6}
  .w-pegs{gap:5px}.w-peg{width:38px}.w-pick-cta{font-size:14px}
  .w-pname,.w-tab{font-size:13px}.w-thumb{aspect-ratio:1.38}
- .w-theatre{display:grid;grid-template-columns:48% 52%;grid-template-rows:44px 1fr auto;padding-inline:3vw}.w-theatre .w-rim{grid-column:1/-1;height:44px;margin-inline:0}
- .w-theatre-top{grid-column:2;grid-row:2;align-self:center;margin:0}
- .w-theatre-top p{font-size:14px}
- .w-centre{grid-column:1;grid-row:2/4}
- .w-theatre-actions{grid-column:2;grid-row:3;padding-bottom:10px}
- .w-award{flex-direction:row}
- .w-win-top{min-height:100%;flex:1 0 45%}
- .w-ticket{max-height:78dvh}
- .w-ticket-cap{font-size:12px}
- .w-ticket-art .w-pivot strong{font-size:13px}
- .w-end-wrap{width:55%;align-content:center;padding:10px 4%}
- .w-win-reduction{font-size:14px}
- .w-award-info{margin-block:3px 6px}
- .w-saved{font-size:29px}.w-total{width:25%}
- .w-end-wrap .w-main-cta{font-size:15px;min-height:43px}
+ .g-world{flex-direction:row}
+ .g-scene{height:100%}
+ .g-world .w-rim{right:52%}
+ .g-world:not(.vault):not(.g-result) .w-rim{right:0}
+ .g-endcard,.g-vault-foot{border-radius:0;margin:0;width:50%;padding:10px 3.6%;align-content:center;justify-content:center;overflow:auto}
+ .g-world .g-title{top:11%;width:97%;left:1.5%}
+ .g-world .g-title h2{font-size:min(7.7cqw,7cqh)}.g-result .g-title p{font-size:13px}
+ .g-world .w-rim b{font-size:25px}
+ .g-world .g-box-anchor{max-width:63cqw}
+ .g-world .w-rim{height:34px}
+ .g-world .w-kicker{font-size:10px}
+ .g-upsell .w-store-tile>div{height:18dvh}
+ .g-result .g-prize-object{top:53%}
 }
 @media(max-width:760px){.wish-mode #btn-fullscreen{display:grid;place-items:center}.wish-mode .hdr-grimoire{gap:2px}.wish-mode .header-controls{gap:0}.wish-mode .theme-btn{padding-inline:4px}}
-@media(max-height:650px) and (orientation:portrait){.w-shell.w-win .w-win-top{flex-basis:258px}.w-ticket-art .w-pivot strong{font-size:14px}.w-ticket-cap{font-size:12px}}
-@media(max-height:560px) and (orientation:portrait){.w-theatre-top{margin-top:0}.w-theatre-top h2{font-size:26px}.w-rub{font-size:12px;margin-bottom:4px}.w-aux{font-size:12px}.w-theatre-actions{padding-bottom:8px}.w-invite{grid-template-rows:41dvh minmax(0,1fr)}}
-.w-shell.w-ready .w-centre.charging+.w-theatre-actions .w-rub{opacity:0}
-.w-shell.w-ready .w-centre.charging+.w-theatre-actions .w-aux{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.wish-mode *, .wish-mode *:before, .wish-mode *:after{animation:none!important;transition:none!important}}
+
+/* The primary action sits on the spine below the print. No other tappable area competes with it. */
+.wish-mode #revealNewStamp{display:flex;align-items:center;gap:8px}
+.wish-mode .creation-metrics-row{align-items:center;row-gap:2px}
+.wish-mode .creation-metrics-row .metric-score{font-size:clamp(21px,3.1dvh,37px);letter-spacing:-.03em}
+.wish-mode .creation-metrics-row .metric-score:before{font-size:14px}
+.wish-mode .creation-metrics-row .metric-bonus{font-size:clamp(13px,1.9dvh,18px)}
+.g-reveal-book .g-papers{width:51px;height:34px}
+.g-reveal-book .g-stamp{width:43%}
+.wish-mode #prizeBanner{
+ --pack:clamp(84px,12.2dvh,126px);--gold-cream:#ffefb5;
+ min-height:var(--pack);height:var(--pack);width:100%;padding:0;flex:none;overflow:visible;border-radius:20px;
+ box-shadow:0 14px 23px -12px #59041270,0 4px 6px -3px #7d002362,0 1px 0 #a1501f,0 0 0 1px #edaf6c;
+ background:#680622;isolation:isolate;container-type:inline-size;position:relative;
+}
+.wish-mode #prizeBanner.g-openable{animation:gStageLight 3.8s infinite ease-in-out}
+@keyframes gStageLight{
+ 0%,100%{box-shadow:0 14px 23px -12px #59041270,0 4px 6px -3px #7d002362,0 1px 0 #a1501f,0 0 0 1px #edaf6c,0 0 13px #ffc76c35}
+ 42%{box-shadow:0 15px 26px -10px #7a10236b,0 4px 7px -3px #7d002362,0 1px 0 #a1501f,0 0 0 1px #ffcf85,0 0 27px #ffb86273}
+}
+.wish-mode #prizeBanner .gift-foil{border-radius:20px;opacity:.83;mix-blend-mode:screen}
+.wish-mode #prizeBanner .gift-foil i{background:linear-gradient(108deg,transparent 21%,#ffea9f33 37%,#ffeccb63 39%,transparent 42%,#ffe3ac44 48%,transparent 66%);animation:wSheen 3.9s .88s infinite both}
+.wish-mode #prizeBanner:before{display:none}
+.wish-mode #prizeBanner #openPrizeBtn{
+ background:radial-gradient(ellipse 58% 210% at 10% 93%,#ac4b36aa,transparent 65%),radial-gradient(ellipse 57% 139% at 56% -5%,#c41645aa,transparent 96%),linear-gradient(118deg,#46041b 5%,#8c062e 46%,#62001f 92%);
+ box-shadow:inset 0 2px 1px #ffebb2cc,inset 0 -5px 1px #40001288,inset 0 -2px 0 #c8855f;
+ display:flex;justify-content:center;align-items:center;padding:0 15% 1px 31%;gap:6px;overflow:visible;border-radius:20px;
+}
+.wish-mode #prizeBanner.g-final #openPrizeBtn{background:radial-gradient(ellipse 40% 180% at 22% 105%,#ac522fbc,transparent 100%),linear-gradient(120deg,#23000c,#650e22 50%,#31010d)}
+.wish-mode #prizeBanner #openPrizeBtn:before{z-index:0;inset:5px 5px 8px;border:1px solid #ffe0a65c;border-radius:16px;background:linear-gradient(165deg,#ffb67a20,transparent 42%),var(--grain)}
+.wish-mode #prizeBanner #openPrizeBtn:after{display:none}
+.wish-mode #prizeBanner .prize-claim-text{
+ font:700 clamp(23px,7.15cqw,33px)/1.2 var(--editorial);
+ letter-spacing:.045em;white-space:nowrap;color:#ffefd0;z-index:3;margin:0;text-align:center;
+ text-shadow:0 2px 2px #3b021570;
+}
+.wish-mode #prizeBanner #w-prize-hint{color:#ffe9d4;font-size:clamp(12px,3.63cqw,16px);white-space:nowrap;font-weight:500;position:relative;z-index:2;line-height:1.25;letter-spacing:.015em}
+.wish-mode #prizeBanner.g-final #w-prize-hint{font-size:clamp(11px,3.27cqw,15px)}
+.wish-mode #prizeBanner #w-reveal-box{width:min(35cqw,calc(var(--pack)*1.4));left:-.2%;bottom:7%;animation:gLevitate 3.6s ease-in-out infinite;z-index:3;pointer-events:none}
+.wish-mode .g-openable #w-reveal-box .w-tiny{filter:drop-shadow(0 8px 6px #24000875)}
+.wish-mode .g-openable #w-reveal-box .w-lid{animation:gLid 3.6s ease-in-out infinite;transform-origin:center 41%}
+.wish-mode .g-openable #w-reveal-box .w-twinkle{animation:gRay 3.6s ease-in-out infinite;z-index:3}
+@keyframes gLevitate{0%,100%{transform:translateY(2%) rotate(-5deg)}44%{transform:translateY(-5%) rotate(-2deg)}73%{transform:translateY(1%) rotate(-4deg)}}
+@keyframes gLid{
+ 0%,20%,72%,100%{transform:translate3d(.5%,31.5%,0) scaleX(1.04)}
+ 40%,52%{transform:translate3d(1%,21%,0) scaleX(1.04) rotate(3deg)}
+ 67%{transform:translate3d(.5%,32%,0) scaleX(1.04)}
+}
+@keyframes gRay{0%,20%,72%,100%{opacity:.1}42%,56%{opacity:1;filter:brightness(1.3);scale:1.1 1.2}}
+.g-backlight{position:absolute;pointer-events:none;left:-10%;top:-17%;width:55%;height:132%;background:radial-gradient(ellipse closest-side,#ffcc79ba,#ff955838 50%,transparent 96%);mix-blend-mode:screen;animation:wTwinkle 1.8s infinite alternate;z-index:1}
+.g-cta-orb{display:grid;place-items:center;width:clamp(32px,10cqw,49px);aspect-ratio:1;border-radius:50%;position:absolute;right:5.2%;top:48%;translate:0 -50%;color:#670a21;
+ background:linear-gradient(123deg,#ffe9ac,#fff6dc 30%,#f3be70 87%);
+ box-shadow:0 1px 0 #7a3911,0 4px 12px #2c050358,inset 0 0 0 1px #ffefa8;z-index:3}
+.g-cta-orb svg{stroke-width:2;animation:gBeckon 2s ease-in-out infinite}
+.g-cta-orb:after{content:"";position:absolute;inset:-3px;border:1px solid #ffe9ac9c;border-radius:50%;animation:gPulse 2.3s ease-out infinite}
+@keyframes gPulse{0%,20%{opacity:.72;scale:.9}80%,100%{opacity:0;scale:1.42}}
+@keyframes gBeckon{0%,35%,70%,100%{translate:-1px 0}50%{translate:3px 0}}
+.g-fine{position:absolute;inset:0;z-index:3;pointer-events:none;fill:none;stroke:#ffefb6;stroke-width:1.8;stroke-dasharray:7 93;stroke-linecap:round;opacity:.96;filter:drop-shadow(0 0 2px #ffbd36);animation:gOrbitLine 4s linear infinite}
+@keyframes gOrbitLine{to{stroke-dashoffset:-100}}
+.g-flecks{position:absolute;inset:-21% auto 0 -3%;width:47%;z-index:4;overflow:hidden;pointer-events:none}
+.g-roll-in #prizeUnopened{animation:gPanelIn .56s var(--lift-delay,.1s) cubic-bezier(.18,.75,.24,1) backwards}
+@keyframes gPanelIn{from{opacity:.5;transform:translateY(10px) scale(.935)}77%{transform:translateY(-2px) scale(1.018)}}
+.wish-mode #prizeBanner .lux{border-radius:20px}
+.wish-mode .reveal-actions button{height:clamp(42px,5.55dvh,58px);font-weight:600;border:1px solid color-mix(in srgb,var(--accent) 13%,transparent);background:#ffffffa6;color:var(--accent);box-shadow:0 1px 4px #4c0a1407}
+.wish-mode .reveal-actions .reveal-btn-primary{background:color-mix(in srgb,var(--bg) 65%,white);border-color:transparent}
+.wish-mode .reveal-actions button:hover{border-color:var(--accent)}
+.wish-mode .creation-lore{color:#533e44;margin-top:4px;line-height:1.5;font-weight:400}
+.wish-mode .recipe-footer-bar{margin-top:1.15dvh}
+.wish-mode .based{font-size:12px}
+.wish-mode .based b{font-weight:600;color:#62454d}
+.wish-mode .pick-product{background:#fffafa9c;box-shadow:0 1px 2px #21001309}
+.wish-mode .pick-name{font-size:clamp(12px,3.3vw,15px)}
+.wish-mode .pick-name b{font-weight:600}
+.wish-mode .result-panel{gap:clamp(14px,2dvh,29px)}
+.wish-mode .w-sky .w-rim b{font-size:31px}
+.g-medal{background:url('assets/atelier/medal.webp') center/contain no-repeat;box-shadow:none;border-radius:0;filter:drop-shadow(1px 11px 11px #35120477) drop-shadow(0 0 16px #ffc36c77)}
+.g-ornament,.g-etch{display:none}
+.g-coin{inset:14.5%;border:0;z-index:2}
+.g-coin b{font-size:31cqw;letter-spacing:.015em}
+.g-foil{inset:2%;opacity:.54;z-index:3}
+.g-result .g-scene:after{opacity:0}
+@keyframes gFade{0%{opacity:.92}100%{opacity:0}}
+.g-result .g-title{top:max(calc(var(--top) + 39px),9.4cqh)}
+.g-world .w-rim .w-icon{color:#fff7dd}
+@media(orientation:portrait){
+ .wish-mode .reveal-wrap{padding-block:max(12px,env(safe-area-inset-top)) max(13px,env(safe-area-inset-bottom));gap:clamp(16px,2.65dvh,29px);width:min(91%,540px)}
+ .wish-mode .reveal-card-perspective{width:min(42.5dvh,91%)}
+ .wish-mode .result-panel{gap:clamp(10px,1.52dvh,19px)}
+ .wish-mode .card-editorial-footer{padding:0 1px}
+ .wish-mode #prizeBanner{--pack:clamp(83px,11.65dvh,118px)}
+ .wish-mode .product-icon{width:min(30%,6.6dvh)}
+}
+@media(max-height:763px) and (orientation:portrait){
+ .wish-mode .reveal-card-perspective{width:min(40.5dvh,91%)}
+ .wish-mode .reveal-wrap{gap:16px;padding-block:10px}
+ .wish-mode .based{display:none}
+ .wish-mode .creation-metrics-row{min-height:29px}
+ .wish-mode #prizeBanner{--pack:clamp(75px,12.65dvh,92px)}
+ .wish-mode .result-panel{gap:10px}
+ .wish-mode .creation-lore{font-size:13px}
+}
+@media(max-height:620px) and (orientation:portrait){
+ .wish-mode .reveal-card-perspective{width:38.8dvh}
+ .wish-mode .reveal-wrap{gap:14px}
+ .wish-mode .result-panel{gap:8px}
+ .wish-mode #prizeBanner{--pack:71px}
+ .wish-mode .reveal-actions button{height:39px}
+ .wish-mode .creation-metrics-row .metric-score{font-size:18px}
+ .wish-mode .creation-metrics-row .metric-bonus{font-size:12px}
+ .wish-mode .g-reveal-book .g-papers{width:44px;height:30px}
+ .wish-mode .creation-lore{font-size:12px}
+}
+@media(max-width:357px){.wish-mode .new-stamp-text{font-size:11px}.wish-mode .creation-metrics-row .metric-bonus{max-width:7em;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.wish-mode #revealNewStamp{gap:4px}.wish-mode .w-sky .w-rim b{font-size:26px}}
+@media(orientation:landscape) and (max-height:590px){
+ .wish-mode #prizeBanner{--pack:73px}
+ .wish-mode #prizeBanner .prize-claim-text{font-size:21px}
+ .wish-mode #prizeBanner #w-prize-hint{font-size:12px}
+ .wish-mode .result-panel{gap:8px}
+ .wish-mode .reveal-wrap{padding-block:12px}
+ .wish-mode .product-icon{width:42px}
+ .wish-mode .based{display:none}
+ .wish-mode .creation-lore{font-size:13px}
+}
+
+/* The campaign prize is a repeating physical object, from the invitation to the order. */
+#w-pick-gold{background:linear-gradient(90deg,#f3cf9e,#fff0cc 54%,#ecc08e)}
+#w-pick-gold .g-ribbon{min-height:clamp(58px,7.95dvh,80px);padding-inline:3%;gap:11px;overflow:visible;align-items:center;border-radius:0}
+#w-pick-gold .g-copy{display:flex;flex-direction:column;align-items:flex-start}
+#w-pick-gold .g-copy span{display:block;color:#743320;font-size:13px;letter-spacing:0;line-height:1.5}
+#w-pick-gold .g-copy b{font:700 clamp(17px,5.15cqw,24px)/1.36 var(--editorial);letter-spacing:.03em;color:#680522}
+#w-pick-gold .g-mini{width:clamp(72px,22cqw,106px);height:clamp(51px,7.1dvh,74px);margin-right:3px}
+#w-pick-gold .g-mini .w-case{bottom:1%;animation:gTease 4s ease-in-out infinite}
+#w-pick-gold .g-ribbon:before{border-width:0 0 1px;inset:0}
+#w-pick-gold .g-ribbon:after{display:none}
+#w-pick-gold .g-ribbon>svg{margin-left:3%;color:#6e1c20}
+.g-ribbon{isolation:isolate}
+.g-ribbon .g-mini{z-index:2}
+.g-ribbon .g-mini i{animation:wGlint 2.12s ease-in-out infinite;z-index:4}
+.g-mini .w-lid{animation:gGoldLift 4.55s ease-in-out infinite;transform-origin:54% 44%}
+@keyframes gGoldLift{
+ 0%,21%,62%,100%{transform:translate3d(.5%,31.5%,0) scaleX(1.04)}
+ 28%{transform:translate3d(.5%,29%,0) rotateZ(-1.3deg) scaleX(1.04)}
+ 35%,45%{transform:translate3d(.7%,24%,0) rotateZ(1.8deg) scaleX(1.04)}
+ 51%{transform:translate3d(.5%,32%,0) scaleX(1.04)}}
+@keyframes gTease{0%,100%{transform:translateY(4%) rotate(-4deg)}50%{transform:translateY(-1%) rotate(1deg)}}
+.g-home,.g-cart,.g-review{
+ background:radial-gradient(ellipse 54% 135% at 16% 90%,#b67330b3,transparent),linear-gradient(119deg,#37060e,#640620 50%,#3c0515);
+}
+.g-ribbon .l-caustic{position:absolute;pointer-events:none;left:0;top:0;width:49%;height:100%;isolation:isolate;overflow:hidden;border-radius:inherit}
+.g-ribbon .l-caustic:before{content:"";position:absolute;top:-45%;left:-27%;width:189%;height:218%;background:repeating-conic-gradient(from 17deg,#ffeb9f63 0deg,transparent 8deg,#ffd78729 14deg,transparent 20deg,transparent 24deg);mask-image:radial-gradient(ellipse,#000 6%,transparent 66%);animation:wRotor 38s linear infinite;filter:blur(2px)}
+.g-ribbon .g-copy{z-index:2}
+.g-ribbon .g-mini:after{content:'';position:absolute;inset:90% -6% -9%;border-radius:50%;background:radial-gradient(ellipse,#46110d60,transparent 68%);z-index:-1}
+#w-home{padding:8px 3%;gap:7px}
+#w-home .g-home{min-height:clamp(63px,8dvh,84px);padding:5px 9px 5px 5px;gap:6px;border-radius:14px}
+#w-home .g-home .g-mini{width:clamp(62px,min(19.5vw,9.1dvh),87px);height:47px}
+#w-home .g-home .g-mini .w-case{bottom:0}
+#w-home .g-home .g-copy b{font:700 17px/1.4 var(--editorial)}
+#w-home .g-home .g-copy span{font-size:12px}
+#w-home .g-home >svg{width:13px}
+#w-home.goldSpotlight .g-home{min-height:76px;border-radius:15px}
+#w-home.goldSpotlight .g-home .g-mini{height:59px;width:81px}
+#w-home.goldSpotlight .g-book{flex-direction:column;gap:0}
+#w-home.goldSpotlight .g-book b{font-size:12px}
+#w-home.goldSpotlight .g-home .g-copy b{font-size:18px}
+.w-cart .g-cart,.g-review{min-height:clamp(106px,15.6dvh,143px);gap:10px;padding:9px 3.4% 11px 2.5%;border-radius:19px;box-shadow:0 10px 19px -12px #5503109c}
+.w-cart .g-cart .g-mini,.g-review .g-mini{width:35%;height:auto;aspect-ratio:1/.78;align-self:center}
+.w-cart .g-cart .g-mini .w-case,.g-review .g-mini .w-case{bottom:3%}
+.w-cart .g-cart .g-copy b,.g-review .g-copy b{font:700 clamp(20px,5.7cqw,26px)/1.3 var(--editorial);letter-spacing:.03em;color:#ffe29e}
+.w-cart .g-cart .g-copy span,.g-review .g-copy span{font-size:clamp(12px,3.47cqw,16px);line-height:1.5}
+.w-cart .g-cart .g-copy,.g-review .g-copy{min-width:0;flex:1}
+.w-cart .g-cart>strong,.g-review>strong{display:none}
+.l-gauge{position:relative;overflow:hidden;width:100%;height:4px;border-radius:10px;background:#ffd89630;margin:11px 0 8px}
+.l-gauge i{width:var(--fill);position:absolute;inset:0 auto 0 0;animation:gFill .55s cubic-bezier(.12,.78,.3,1) both;background:linear-gradient(90deg,#df9b47,#fff0b3,#ffdc86);border-radius:11px}
+@keyframes gFill{from{width:0}}
+.g-copy em{font-size:13px;font-weight:600;font-style:normal;color:#fff1df}
+.g-cart>.g-copy+svg,.g-review>.g-copy+svg{width:14px}
+.g-world.gold .g-box-anchor.g-large{width:min(83cqw,68cqh);bottom:22%;animation:gTease 4.55s ease-in-out infinite}
+.g-box-anchor.g-large .w-lid{animation:gGoldLift 4.55s linear infinite}
+.g-box-anchor.g-large .w-case{filter:drop-shadow(0 13px 9px #3400046a)}
+.g-reprise{position:absolute;inset:0;z-index:6;visibility:hidden;opacity:0;overflow:hidden;transition:visibility .01s,opacity .58s ease-out}
+.g-reprise.rise{visibility:visible;opacity:1}
+.g-reprise.rise .g-box-anchor{animation:gCrownUp .93s cubic-bezier(.18,.74,.21,1) both,gTease 4.55s .96s ease-in-out infinite}
+.g-reprise .g-title{top:max(calc(46px + var(--top)),11cqh)}
+.g-reprise .g-title h2{font-size:clamp(28px,min(10cqw,7cqh),52px)}
+.g-scene.g-reprise .g-box-anchor{width:min(82cqw,63cqh);bottom:22%}
+.g-reprise .g-lots{position:absolute;bottom:4%;left:0;z-index:4;margin:0;letter-spacing:.025em;text-shadow:0 3px 14px #310307}
+.g-reprise .g-lots strong{font-size:31px}
+.g-reprise.rise .g-title,.g-reprise.rise .g-lots{animation:wUp .54s .19s ease-out backwards}
+@keyframes gCrownUp{from{opacity:0;transform:translateY(49%) rotate(-7deg) scale(.63)}70%{opacity:1;transform:translateY(-4%) rotate(2deg) scale(1.03)}to{opacity:1;transform:none}}
+.g-encore .g-recap{justify-content:center;min-height:44px;margin-bottom:12px}
+.l-souvenir{width:100%;display:flex;align-items:center;gap:11px}
+.l-souvenir img{width:49px;height:46px;object-fit:contain;background:#f9ebeb;border-radius:12px}
+.l-souvenir b{font-size:15px;font-weight:550;color:#2e1f22}
+.l-souvenir s{margin-left:auto;font-size:14px;font-weight:400;color:#846970}
+.l-souvenir strong{font-size:21px;color:var(--bordeaux);letter-spacing:-.015em}
+.g-encore.l-grand-focus .g-primary{background:linear-gradient(111deg,#5a021a,#931431,#520012);box-shadow:0 6px 17px -8px #791029a3,inset 0 0 0 1px #d5a861}
+.g-encore.l-grand-focus .g-primary:after{content:'';inset:0;position:absolute;background:linear-gradient(106deg,transparent 36%,#fff0bc40 47%,transparent 59%);animation:wSheen 3.2s infinite}
+.g-encore.l-grand-focus > .g-scene > .g-prize-object,.g-encore.l-grand-focus > .g-scene > .g-title,.g-encore.l-grand-focus > .g-scene > .g-sale-line{opacity:0;transition:opacity .29s}
+@media(max-width:390px){
+ .g-home .g-copy span{line-height:1.37}
+ .w-cart .g-cart .g-mini,.g-review .g-mini{width:33%}
+ .w-cart .g-cart,.g-review{gap:9px}
+}
+@media(max-width:360px){
+ #w-home .g-home .g-mini{width:51px;height:41px}
+ #w-home .g-home{min-height:56px;gap:4px}
+ #w-home .g-book b{font-size:12px}
+ #w-home .g-home .g-copy b{font-size:15px}
+ #w-home .g-home .g-copy span{font-size:11px}
+ #w-home.goldSpotlight .g-home .g-mini{width:64px;height:50px}
+ #w-home.goldSpotlight .g-home .g-copy b{font-size:16px}
+ .g-cart .g-copy em,.g-review .g-copy em{font-size:12px}
+ .l-souvenir{gap:7px}
+ .l-souvenir strong{font-size:18px}
+ .l-souvenir b{font-size:14px}
+ .w-cart .g-cart .g-mini,.g-review .g-mini{width:31%}
+ #w-pick-gold .g-mini{width:63px}
+ #w-pick-gold .g-copy b{font-size:17px}
+ #w-pick-gold .g-copy span{font-size:12px}
+}
+@media(orientation:portrait) and (max-height:700px){
+ #w-pick-gold .g-ribbon{min-height:54px}
+ #w-pick-gold .g-mini{height:46px}
+ .g-encore .g-recap{min-height:36px;margin-bottom:8px}
+ .l-souvenir img{height:41px;width:41px}
+ .g-reprise .g-title{top:12cqh}
+ .g-reprise .g-title h2{font-size:min(8.4cqw,7cqh)}
+ .g-reprise .g-lots{font-size:17px}
+ .g-reprise .g-lots strong{font-size:26px}
+ #w-home{padding-block:5px}
+}
+@media(orientation:landscape) and (max-height:620px){
+ .g-encore .g-reprise .g-title{top:11cqh}
+ .g-encore .g-reprise .g-title h2{font-size:23px}
+ .g-reprise .g-lots{font-size:17px}.g-reprise .g-lots strong{font-size:24px}
+ #w-pick-gold .g-ribbon{min-height:47px}
+ .w-sky .w-showpiece{bottom:4%}
+ #w-home{padding-block:4px}
+ #w-home .g-home{min-height:50px}
+}
+@media(prefers-reduced-motion:reduce){.g-reprise{transition:none}}
+
+/* The left half of the same print becomes the foil stub on a movable reward. */
+.l-select .g-scene{overflow:hidden}
+.l-select .g-title{top:max(calc(41px + var(--top)),12cqh)}
+.l-select .g-title h2{font-size:clamp(23px,min(7.8cqw,6.8cqh),39px);color:#fff0ce;letter-spacing:.022em}
+.l-ticket-scene{position:absolute;z-index:4;width:min(91cqw,102cqh);aspect-ratio:2;left:50%;top:55%;translate:-50% -50%;perspective:950px;touch-action:none;animation:lTicketBreathe 4.9s ease-in-out 1s alternate infinite}
+.l-ticket{position:absolute;inset:0;background:url("assets/atelier/coupon.webp") center/100% 100% no-repeat;overflow:hidden;filter:drop-shadow(0 20px 13px #2a030e70);transform:perspective(950px) rotateZ(-6deg) rotateX(var(--rx,3deg)) rotateY(var(--ry,0deg));transition:transform .36s cubic-bezier(.2,.73,.28,.99);container-type:inline-size;isolation:isolate}
+.l-ticket-scene:active .l-ticket{transition-duration:.1s}
+.wish-mode:not(.ready-coupon) .l-ticket:before{content:'';position:absolute;inset:6% 2%;border-radius:13px;background:linear-gradient(135deg,#fffceb,#f9e4b5);box-shadow:inset 0 0 0 2px #c39036;z-index:-1}
+.wish-mode:not(.ready-medal) .g-medal{background:radial-gradient(circle,#77152b 50%,#460516 61%,#ffdf91 62%,#b76a28 69%,transparent 70%);border-radius:50%}
+.wish-mode:not(.ready-gold-box) .w-case.gilt,.wish-mode:not(.ready-gold-box) .g-final .w-case{--gift:url("assets/atelier/coffret.webp");filter:sepia(.55) brightness(1.24)}
+.l-sheet{position:absolute;inset:15% 66% 15% 3.5%;display:grid;place-items:center;isolation:isolate}
+.l-sheet:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse,#eac48879,transparent 67%);z-index:-1}
+.l-sheet img{position:absolute;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 4px #762e1c26)}
+.l-percent{position:absolute;inset:10.6% 5% 10.5% 37%;display:flex;align-items:center;justify-content:center;text-align:center;color:#81102d}
+.l-percent{flex-direction:column}
+.l-percent i{font:italic bold 8.25cqw/.98 Georgia,"Times New Roman",serif;letter-spacing:-.085em}
+.l-percent b{display:block;font:italic 700 17.9cqw/1.12 var(--serif);letter-spacing:-.035em;background:linear-gradient(140deg,#630721 5%,#aa2344 32%,#6e092c 63%,#9b393a 99%);background-clip:text;-webkit-background-clip:text;color:transparent;padding:1cqw 3cqw}
+.l-percent em{font:600 3.63cqw/1.3 var(--sans);letter-spacing:.19em;margin-left:.19em}
+.l-lustre{position:absolute;inset:5.4% 1%;pointer-events:none;mix-blend-mode:screen;overflow:hidden;border-radius:5cqw}
+.l-lustre:after{content:'';position:absolute;inset:-5%;background:linear-gradient(113deg,transparent 33%,#ffe98826 41%,#fff7dcba 49%,#fce6ad38 51%,transparent 63%);animation:wSheen 4.2s .65s infinite both}
+.l-lustre:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at var(--beam,-40%) 10%,#ffe39c98,transparent 60%)}
+.l-select .g-endcard{padding:19px 5% max(22px,var(--safe))}
+.l-select .g-more-title{font-size:18px;margin-bottom:13px}
+.l-select .g-upsell{margin-bottom:19px}
+.l-select .g-upsell .w-store-tile>div{aspect-ratio:1.04}
+.l-select .w-store-tile strong{font-size:17px}
+.l-select .w-store-tile s{font-size:12px}
+.l-select .w-store-tile i,.w-options .w-store-tile i{color:#fff5da;background:var(--bordeaux);border:none}
+.w-store-tile i.g-word{position:absolute;bottom:5px;right:5px;border-radius:7px;padding:2px 5px;width:auto;font:500 12px/1.4 var(--sans);height:auto;color:white;background:#7e1232}
+.wish-mode .g-change-card{display:inline-flex;align-items:center;gap:6px;font-size:13px;border-radius:8px;min-height:29px;padding:2px 8px;background:#f8e8e5;color:#7e1232;margin-top:4px;position:relative}
+.g-change-card:after{content:'';position:absolute;inset:-5px 0}
+@keyframes lTicketBreathe{from{translate:-50% -53%}to{translate:-50% -47%}}
+@media(max-height:731px) and (orientation:portrait){
+ .l-select .g-endcard{padding:12px 4.5% max(12px,var(--safe))}
+ .l-select .g-upsell .w-store-tile>div{height:min(13dvh,90px);aspect-ratio:auto}
+ .l-select .g-upsell{margin-bottom:12px}
+ .l-select .g-more-title{font-size:16px;margin-bottom:9px}
+ .l-ticket-scene{width:min(87cqw,85cqh);top:58%}
+}
+@media(max-width:360px){
+ .l-select .w-store-tile strong{font-size:15px}
+ .l-select .w-store-tile s{font-size:11px;display:inline;margin-left:4px}
+ .l-select .g-upsell{gap:7px}
+ .g-cart-body .g-change-card{font-size:12px}
+}
+@media(orientation:landscape) and (max-height:620px){
+ .l-select .g-endcard{padding:8px 4%}
+ .l-select .g-upsell .w-store-tile>div{height:min(27dvh,104px);aspect-ratio:auto}
+ .l-select .g-upsell{margin-bottom:12px}
+ .l-select .g-more-title{margin-bottom:5px}
+ .l-ticket-scene{top:59%}
+ .g-encore .g-reprise .g-title{top:13cqh}
+}
 </style>
 </head>
 <body>
@@ -2491,7 +2911,7 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
   Atelier.status=(a,b)=>{
     const n=[a,b].filter(Boolean).length;
     $('#picked').textContent=n+' / 2';
-    $('#mixNote').textContent=['选两件，拉上拉链出新款','再选一件，拉上拉链','轻划拉链，或轻点包扣'][n];
+    $('#mixNote').textContent=(window.Wish?['挑选两件','再选一件','混搭']:['选两件，拉上拉链出新款','再选一件，拉上拉链','轻划拉链，或轻点包扣'])[n];
   };
   Atelier.setScene=name=>{
     const title={cherry:['Black','Friday'],sand:['Year','End'],denim:['Festa','Brasil']}[name];
@@ -3770,123 +4190,315 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
 })();
 
 ;
-// Drip wish edition — integer cents throughout. One model for the server and the offline preview.
-(function (root) {
+// Drip. Two earned openings and one post-purchase reveal. Prices are integer US cents.
+(function(root){
   'use strict';
-  const tiers = {
-    print: [[10,45],[15,30],[20,18],[50,6],[100,1]],
-    gold: [[30,70],[50,25],[100,5]]
-  };
-  const maxDraws = 3;
-  const day = time => new Date(time + 8*3600000).toISOString().slice(0,10);
-  const initial = stamp => ({day:stamp,cards:[],gold:null,orders:[],receipts:[],rev:0});
-  function fail(message, status=409) { throw Object.assign(new Error(message), {status}); }
-  const pair = ids => ids.slice().sort().join('+');
-  function parsePair(key,prices) {
-    if (typeof key!=='string') fail('请先完成一次混搭',400);
+  const tiers={print:[[10,50],[20,35],[30,15]],gold:[[40,90],[50,9],[100,1]]};
+  const maxDraws=2,threshold=2000,edition='drip-bf-four';
+  const day=ms=>new Date(ms+8*3600000).toISOString().slice(0,10);
+  const initial=()=>({edition,prints:[],cards:[],orders:[],gold:null,receipts:[],rev:0});
+  const pair=ids=>ids.slice().sort().join('+');
+  const used=(s,id)=>s.cards.some(c=>c.id===id);
+  const pending=s=>s.prints.find(key=>!s.cards.some(c=>c.key===key));
+  const qualifying=s=>s.orders.find(o=>o.total>=threshold);
+  const cut=(c,rate)=>Math.min(c,Math.round(c*rate/100));
+  function fail(message,status=409){throw Object.assign(new Error(message),{status})}
+  function parsePair(key,prices){
+    if(typeof key!=='string')fail('请先混搭两件不同的单品',400);
     const ids=key.split('+');
-    if(ids.length!==2||ids[0]>=ids[1]||ids.some(id=>!Object.hasOwn(prices,id)))fail('请选两件不同的单品',400);
+    if(ids.length!==2||ids[0]>=ids[1]||ids.some(id=>!Object.hasOwn(prices,id)))fail('请选择两件不同的单品',400);
     return ids;
   }
-  function randomTier(which, random) {
-    let rate=random(100);
-    for (const [value,weight] of tiers[which]) {
-      if (rate<weight) return value;
-      rate-=weight;
+  function rateFor(type,random){
+    let n=random(100);
+    for(const [discount,weight] of tiers[type]){
+      if(n<weight)return discount;
+      n-=weight;
     }
-    fail('奖池暂不可用',503);
+    fail('暂时无法开盒，请稍后再试',503);
   }
-  function pairs(state) {
-    if (state.gold) return [];
-    const live=state.cards.filter(c=>!c.spent), list=[];
-    for (let i=0;i<live.length;i++) for (let j=i+1;j<live.length;j++){
-      const a=live[i],b=live[j];
-      const common=a.ids.find(id=>b.ids.includes(id));
-      if (!common) continue;
-      const others=[a,b].map(c=>c.ids.find(v=>v!==common));
-      list.push({cards:[a.key,b.key],main:common,others,rate:Math.min(100,a.rate+b.rate)});
-    }
-    return list;
+  function quote(s,ids,prices){
+    if(!Array.isArray(ids)||new Set(ids).size!==ids.length||
+      ids.some(id=>typeof id!=='string'||!Object.hasOwn(prices,id)))fail('请检查所选商品',400);
+    const goldRate=s.gold&&!s.gold.spent?s.gold.rate:0;
+    const lines=ids.map(id=>{
+      const price=prices[id],card=s.cards.find(c=>c.id===id&&!c.spent);
+      const rate=card?.rate||0,wishSaved=cut(price,rate);
+      const goldSaved=cut(price-wishSaved,goldRate);
+      const saved=wishSaved+goldSaved;
+      return {id,price,saved,rate,wishSaved,goldSaved,total:price-saved};
+    });
+    const base=lines.reduce((a,l)=>a+l.price,0),saved=lines.reduce((a,l)=>a+l.saved,0);
+    const goldSaved=lines.reduce((s,l)=>s+l.goldSaved,0);
+    return {base,saved,total:base-saved,lines,wishSaved:saved-goldSaved,goldRate,goldSaved};
   }
-  const cut=(c,p)=>Math.min(c,Math.round(c*p/100));
-  // Maximize the actual dollar saving. A card may choose one of its two anchors.
-  // Linked cards add on the common item, ordinary assignments never stack.
-  function quote(state, ids, prices) {
-    if(!Array.isArray(ids)||new Set(ids).size!==ids.length||ids.some(k=>typeof k!=='string'||!Object.hasOwn(prices,k)))fail('清单已更新，请重新选择',400);
-    const base=ids.reduce((s,id)=>s+prices[id],0);
-    let best={saved:-1};
-    const active=state.cards.filter(c=>!c.spent), gold=state.gold?.spent?null:state.gold;
-    const options=active.map(c=>[null,...c.ids.filter(id=>ids.includes(id))]);
-    const lanes=gold && ids.includes(gold.main)?[...gold.others.filter(id=>ids.includes(id)),null]:[null];
-    const slots={};
-    function visit(i, bonus) {
-      if(i===active.length){
-        const saved=Object.values(slots).reduce((sum,line)=>sum+cut(prices[line.id],line.rate),0);
-        const used=Object.values(slots).flatMap(l=>l.cards);
-        const cost=used.length+Number(!!bonus);
-        if(saved<best.saved||(saved===best.saved && cost>=best.cost))return;
-        best={base,saved,cost,total:base-saved,used,bonus,
-          lines:ids.map(id=>{const rate=slots[id]?.rate||0;const saved=cut(prices[id],rate);
-            return {id,price:prices[id],saved,rate,total:prices[id]-saved,source:slots[id]?.source||'none'};})};
-        return;
-      }
-      const c=active[i];
-      for(const id of options[i]){
-        if(!id){ visit(i+1,bonus);continue }
-        const other=slots[id];
-        const canStack=other && gold?.main===id && gold.cards.includes(c.key)&&other.cards.length===1&&gold.cards.includes(other.cards[0]);
-        if(other&&!canStack)continue;
-        slots[id]={id,rate:Math.min(100,c.rate+(other?.rate||0)),cards:[...(other?.cards||[]),c.key],source:other?'stack':'print'};
-        visit(i+1,bonus);
-        if(other)slots[id]=other;else delete slots[id];
-      }
+  function transact(original,act,prices,random,now=Date.now()){
+    if(!act||!['collect','print','apply','redeem','gold'].includes(act.type)||
+      typeof act.ticket!=='string'||!/^[a-zA-Z0-9_-]{8,80}$/.test(act.ticket))fail('无效请求编号',400);
+    if(act.edition!==edition||original.edition!==edition)fail('活动有更新，请刷新页面');
+    const old=original.receipts.find(x=>x.ticket===act.ticket);
+    if(old){
+      if(old.type!==act.type)fail('请核对操作记录');
+      return {state:original,receipt:old};
     }
-    for(const bonus of lanes) {
-      if(bonus)slots[bonus]={id:bonus,rate:gold.value,cards:[],source:'gold'};
-      visit(0,bonus);
-      if(bonus)delete slots[bonus];
-    }
-    return best;
-  }
-  function transact(original, act, prices, random, now=Date.now()) {
-    if(!act || !['print','gold','redeem'].includes(act.type) || typeof act.ticket!=='string'||!/^[a-zA-Z0-9_-]{8,80}$/.test(act.ticket))fail('操作编号无效',400);
-    const date=day(now);
-    const receipt=original.receipts.find(r=>r.ticket===act.ticket);
-    if(receipt)return {state:original,receipt};
-    if(date!==act.day || date!==original.day)fail('今日礼盒已刷新，请重新查看');
-    if(act.rev!==original.rev)fail('清单有更新，请核对后再试');
+    if(act.rev!==original.rev)fail('清单已更新，请重新核对');
     const state=JSON.parse(JSON.stringify(original));
-    const result={ticket:act.ticket,type:act.type,time:now};
-    if(act.type==='print'){
-      const ids=parsePair(act.key,prices);
-      if(state.cards.length>=maxDraws)fail('今天的礼盒已开完，明天再来',429);
-      if(state.cards.some(c=>c.key===act.key))fail('这张画报今天已开过礼盒');
-      const card={key:act.key,ids,rate:randomTier('print',random),spent:false};
-      state.cards.push(card);
-      result.card={...card};
-    } else if(act.type==='gold'){
-      if(!Array.isArray(act.keys)||act.keys.length!==2||act.keys[0]===act.keys[1])fail('选两张不同的优惠卡',400);
-      const offer=pairs(state).find(x=>x.cards.every(k=>act.keys.includes(k)));
-      if(!offer)fail('没有可以合成的优惠卡');
-      state.gold={...offer,value:randomTier('gold',random),spent:false};
-      result.gold={...state.gold};
-    } else {
-      if(!Array.isArray(act.ids)||act.ids.length<1)fail('购物袋里还没有商品',400);
-      if(state.orders.length>=8)fail('今天的模拟订单已满');
+    const receipt={ticket:act.ticket,type:act.type,time:now};
+    if(act.type==='collect'){
+      parsePair(act.key,prices);
+      receipt.key=act.key;
+      if(state.prints.includes(act.key)||state.prints.length>=maxDraws)return {state:original,receipt};
+      state.prints.push(act.key);
+    }else if(act.type==='print'){
+      parsePair(act.key,prices);
+      if(state.cards.length>=maxDraws)fail('两次免费机会已用完',429);
+      if(!state.prints.includes(act.key))fail('先收集一张画报');
+      if(state.cards.some(c=>c.key===act.key))fail('这张画报已开过礼盒');
+      const card={id:null,key:act.key,rate:rateFor('print',random),spent:false};
+      state.cards.push(card);receipt.card={...card};
+    }else if(act.type==='apply'){
+      const card=state.cards.find(c=>c.key===act.key);
+      if(!card||card.spent)fail('这张卡已经用过或不存在');
+      if(!Object.hasOwn(prices,act.id)||typeof act.id!=='string')fail('请选择一件商品',400);
+      const occupied=state.cards.find(c=>c.id===act.id&&!c.spent&&c.key!==act.key);
+      if(occupied)occupied.id=card.id;
+      card.id=act.id;receipt.card={...card};
+      if(occupied)receipt.switched={...occupied};
+    }else if(act.type==='redeem'){
+      if(!Array.isArray(act.ids)||act.ids.length<1)fail('请选择商品',400);
+      if(state.orders.length>=50)fail('订单已满');
       const q=quote(state,act.ids,prices);
-      if(q.total!==act.total)fail('价格有更新，请先核对');
-      for(const card of state.cards)if(q.used.includes(card.key))card.spent=true;
-      if(state.gold&&q.bonus)state.gold.spent=true;
-      result.order={seq:state.orders.length+1,time:now,...q};
-      state.orders.push(result.order);
+      if(q.total!==act.total)fail('价格有变化，请重新核对');
+      for(const c of state.cards)if(act.ids.includes(c.id))c.spent=true;
+      const order={seq:state.orders.length+1,time:now,...q};
+      if(q.goldRate){state.gold.spent=true;state.gold.usedOn=order.seq}
+      state.orders.push(order);receipt.order=order;
+    }else{
+      if(state.gold)fail('本场金礼盒已开启',429);
+      const order=qualifying(state);
+      if(!order||order.seq!==act.seq)fail('单笔实付满 $20 才可开金礼盒');
+      const rate=rateFor('gold',random);
+      // The first qualifying order is immutable. Only a later checkout can use this prize.
+      state.gold={seq:order.seq,rate,spent:false,usedOn:null,time:now};
+      receipt.gold=state.gold;
     }
     state.rev++;
-    state.receipts.push(result);
-    return {state,receipt:result};
+    if(act.type==='apply'){
+      const oldChanges=state.receipts.filter(x=>x.type==='apply');
+      if(oldChanges.length>=12)state.receipts=state.receipts.filter(x=>x!==oldChanges[0]);
+    }
+    state.receipts.push(receipt);
+    return {state,receipt};
   }
-  const kit={tiers,maxDraws,day,initial,pair,parsePair,quote,pairs,transact,cut};
+  const kit={tiers,maxDraws,threshold,edition,day,initial,pair,pending,used,qualifying,parsePair,quote,transact,cut};
   if(typeof module!=='undefined'&&module.exports)module.exports=kit;else root.WishMath=kit;
 })(globalThis);
+
+;
+// Gold thread, a small number of depth-sorted sprites, and a gravity-driven burst.
+// All effects are local to the currently visible surface and never delay awarding.
+(() => {
+ 'use strict';
+ const calm=matchMedia('(prefers-reduced-motion: reduce)');
+ const pi=Math.PI, tau=2*pi, jobs=new Set();
+ function clear(parent){
+   for(const job of [...jobs])if(!job.el.isConnected||parent?.contains(job.el))job.stop();
+ }
+ function light(size=72){
+   const c=document.createElement('canvas');c.width=c.height=size;
+   const ctx=c.getContext('2d'),m=size/2;
+   const halo=ctx.createRadialGradient(m,m,0,m,m,m);
+   [[0,'#fffffa'],[.08,'#fff3c9'],[.23,'#ffe399aa'],[.5,'#ffc17232'],[1,'#ffb26400']].forEach(([n,col])=>halo.addColorStop(n,col));
+   ctx.fillStyle=halo;ctx.fillRect(0,0,size,size);
+   ctx.translate(m,m);
+   for(let i=0;i<4;i++){
+     const g=ctx.createLinearGradient(0,0,m,0);
+     g.addColorStop(0,'#fff');g.addColorStop(.45,'#fff6dcda');g.addColorStop(1,'#ffedc000');
+     ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,-m*.149);ctx.quadraticCurveTo(m*.15,-.021*m,m,0);
+     ctx.quadraticCurveTo(m*.15,m*.021,0,m*.149);ctx.fill();ctx.rotate(pi*.5);
+   }
+   return c;
+ }
+ let flare=null;
+ function drawStar(ctx,x,y,r,alpha,rot=0){
+   if(r<.1||alpha<.01)return;
+   ctx.save();ctx.globalAlpha=Math.min(1,alpha);ctx.translate(x,y);ctx.rotate(rot);
+   ctx.drawImage(flare,-r,-r,r*2,r*2);ctx.restore();
+ }
+ function scene(parent,callback,cutoff=Infinity,foreground=false){
+   if(calm.matches||!parent)return;
+   if(!flare)flare=light();
+   const el=document.createElement('canvas');
+   el.className=foreground?'lux lux-spray':'lux';
+   el.setAttribute('aria-hidden','true');
+   parent.append(el);
+   const ctx=el.getContext('2d',{alpha:true});
+   if(!ctx){el.remove();return}
+   let w,h,raf=0,stamp=0,stopFlag=false;
+   const start=performance.now();
+   const resize=()=>{
+     const d=Math.min(1.75,devicePixelRatio||1);
+     w=Math.max(1,parent.clientWidth);h=Math.max(1,parent.clientHeight);
+     el.width=Math.ceil(w*d);el.height=Math.ceil(h*d);
+     ctx.setTransform(d,0,0,d,0,0);
+   };
+   const ro=new ResizeObserver(resize);
+   ro.observe(parent);resize();
+   const job={el,stop(){
+     stopFlag=true;cancelAnimationFrame(raf);ro.disconnect();jobs.delete(job);el.remove();
+   }};
+   jobs.add(job);
+   const step=t=>{
+     if(stopFlag)return;
+     if(!el.isConnected||t-start>cutoff||calm.matches){job.stop();return}
+     raf=requestAnimationFrame(step);
+     if(document.hidden||w<2||h<2||(cutoff===Infinity&&t-stamp<29))return;
+     stamp=t;ctx.clearRect(0,0,w,h);ctx.save();
+     callback(ctx,(t-start)*.001,w,h);
+     ctx.restore();
+   };
+   raf=requestAnimationFrame(step);
+   return job;
+ }
+ function orbit(parent,mode){
+   const finale=mode==='gold'||(mode==='burst'&&parent.classList.contains('gold')),soft=mode==='soft';
+   const count=soft?20:finale?72:41;
+   const dust=Array.from({length:count},(_,i)=>({
+     a:(i*2.39996)%tau,b:((i*47)%91)/91,r:Math.random(),v:.4+.5*Math.random()
+   }));
+   scene(parent,(ctx,t,w,h)=>{
+     const cx=w*.5,cy=h*(soft?.62:.608),rx=Math.min(w*(soft?.411:.485),h*(soft?1:.53)),ry=rx*(soft?.25:.455);
+     ctx.globalCompositeOperation='lighter';
+     // A sloped orbit with a short specular highlight running along the rim.
+     const phase=t*(soft?.65:.94);
+     for(let k=0;k<(soft?1:2);k++){
+       ctx.save();ctx.translate(cx,cy);ctx.rotate(k?.27:-.2+.075*Math.sin(t*.6));
+       const x=rx*(1-k*.055),y=ry*(1+.32*k);
+       const grad=ctx.createLinearGradient(-x,0,x,0);
+       [[0,'#ffca6f4a'],[.21,'#ffdf9333'],[.53,'#fbb57804'],[.92,'#ffcf7b2a'],[1,'#ffefc291']].forEach(([p,c])=>grad.addColorStop(p,c));
+       ctx.strokeStyle=grad;ctx.lineWidth=.77;
+       ctx.beginPath();ctx.ellipse(0,0,x,y,0,0,tau);ctx.stroke();
+       const a=phase*(k?-1.35:1.2)+pi*k;
+       for(let m=0;m<12;m++){
+         const b=a-m*.06*(k?-1:1);
+         ctx.globalAlpha=.52*(1-m/12);ctx.lineWidth=.68+.63*(1-m/12);
+         ctx.strokeStyle='#ffdf93';ctx.beginPath();ctx.ellipse(0,0,x,y,0,b,b+.062);ctx.stroke();
+       }
+       drawStar(ctx,x*Math.cos(a),y*Math.sin(a),8.5+4*Math.sin(phase),.92,phase*.24);
+       ctx.restore();
+     }
+     for(const v of dust){
+       const f=(v.b+t*v.v*.17)%1;
+       const x=cx+w*(.09+.42*v.r)*Math.cos(v.a+.25*Math.sin(f*4));
+       const y=h*(.95-.85*f);
+       const alpha=Math.pow(Math.sin(pi*f),1.6)*(.5+.48*Math.sin(t*1.8+v.a));
+       if(v.r>.69) drawStar(ctx,x,y,(1.5+v.v*5)*(.73+.35*Math.sin(f*6)),alpha*.86,t*.08);
+       else{ctx.globalAlpha=alpha*.89;ctx.fillStyle='#ffda85';ctx.beginPath();ctx.arc(x,y,v.v,0,tau);ctx.fill()}
+     }
+   });
+ }
+ function bloom(parent,ax=.5,ay=.54,power=1){
+   if(!parent||calm.matches)return;
+   const seeds=Array.from({length:power===2?103:power<1?24:57},(_,i)=>({
+     a:(i*.61803399%1)*tau,r:.33+Math.random()*.68,spin:Math.random()*3-1.5,
+     delay:Math.random()*.155,life:.79+Math.random()*.66,m:i%5,sz:.4+Math.random()*.8
+   }));
+   scene(parent,(ctx,t,w,h)=>{
+     const scale=Math.min(w,480),cx=w*ax,cy=h*ay;
+     ctx.globalCompositeOperation='lighter';
+     const flash=Math.max(0,1-t/.65)**2*(power<1?.32:1);
+     if(flash){
+       drawStar(ctx,cx,cy,scale*.56,flash*.9,.15);
+       for(let k=0;k<15;k++){
+         const a=k*tau/15+.34,extent=scale*(.20+(k%4)*.115+t*.43);
+         const dx=Math.cos(a),dy=Math.sin(a),g=ctx.createLinearGradient(cx,cy,cx+dx*extent,cy+dy*extent);
+         g.addColorStop(0,'#fffce5');g.addColorStop(1,'#ffc05600');
+         ctx.fillStyle=g;ctx.globalAlpha=.42*flash;
+         ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+dx*extent+dy*8,cy+dy*extent-dx*8);
+         ctx.lineTo(cx+dx*extent-dy*7,cy+dy*extent+dx*7);ctx.fill();
+       }
+     }
+     for(const p of seeds){
+       const life=(t-p.delay)/p.life;
+       if(life<0||life>=1)continue;
+       const F=u=>1-Math.exp(-3.6*u);
+       const px=u=>cx+Math.cos(p.a)*p.r*scale*.58*F(u)+8*p.spin*u;
+       const py=u=>cy+(Math.sin(p.a)*.58-.40)*p.r*scale*F(u)+scale*.62*u*u;
+       const alpha=Math.min(1,life*19,(1-life)*2.75);
+       const x=px(life),y=py(life);
+       if(p.m===0){
+         ctx.globalCompositeOperation='source-over';ctx.save();ctx.globalAlpha=alpha;
+         ctx.translate(x,y);ctx.rotate(life*6*p.spin);ctx.scale(Math.cos(life*11+p.a),1);
+         ctx.fillStyle=Math.cos(life*11+p.a)>.02?'#ffe2a4':'#cf9151';
+         ctx.fillRect(-3*p.sz,-5*p.sz,6*p.sz,10*p.sz);ctx.restore();
+         ctx.globalCompositeOperation='lighter';
+       }else if(p.m===1||p.m===2){
+         drawStar(ctx,x,y,9*p.sz*(.71+.4*Math.cos(life*12)),alpha,life*p.spin);
+       }else{
+         const last=Math.max(0,life-.024*(1-life));
+         ctx.strokeStyle='#ffdb81';ctx.globalAlpha=alpha*.84;ctx.lineWidth=1.3*p.sz;
+         ctx.beginPath();ctx.moveTo(px(last),py(last));ctx.lineTo(x,y);ctx.stroke();
+       }
+     }
+   },1750,true);
+ }
+ function thread(parent,from,to){
+   if(calm.matches||!parent)return;
+   const box=parent.getBoundingClientRect();
+   const x0=from.left+from.width/2-box.left,y0=from.top+from.height/2-box.top;
+   const x1=to.left+to.width/2-box.left,y1=to.top+to.height/2-box.top;
+   const x=u=>x0+(x1-x0)*u+4*u*(1-u)*36;
+   const y=u=>y0+(y1-y0)*u-4*u*(1-u)*46;
+   scene(parent,(ctx,t)=>{
+     const f=1-Math.pow(1-Math.min(1,t/.49),1.66);
+     for(let i=0;i<28;i++){
+       const v=f-.018*i;
+       if(v<0)break;
+       ctx.globalAlpha=(1-i/28)*Math.max(0,Math.min(1,(.57-t)*9));
+       ctx.strokeStyle=i%3?'#f5ae50':'#fff0ac';ctx.lineWidth=1+2*(1-i/28);
+       ctx.beginPath();ctx.moveTo(x(v),y(v));ctx.lineTo(x(Math.max(0,v-.019)),y(Math.max(0,v-.019)));ctx.stroke();
+     }
+     drawStar(ctx,x(f),y(f),16,Math.max(0,Math.min(1,(.61-t)*10)),t);
+   },625,true);
+ }
+ function collect(face,target,src,done){
+   if(calm.matches||!target?.isConnected||!face?.isConnected)return;
+   const a=face.getBoundingClientRect(),b=target.getBoundingClientRect();
+   if(!a.width||!b.width||b.top>innerHeight)return;
+   const curl=document.createElement('div');curl.className='g-postcard';curl.setAttribute('aria-hidden','true');
+   const img=new Image();img.src=src;img.alt='';
+   curl.innerHTML='<b>Drip</b>';curl.append(img);document.body.append(curl);
+   const startX=a.left+a.width*.68,startY=a.top+a.height*.65;
+   const tx=b.left+b.width*.5,ty=b.top+b.height*.5;
+   const frames=[];
+   for(let i=0;i<=40;i++){
+     const u=i/40,h=Math.sin(u*pi),x=startX+(tx-startX)*u+h*58,y=startY+(ty-startY)*u-h*34;
+     const scale=.72*(1-u)+b.width/77*u+h*.35;
+     frames.push({transform:`translate3d(${x-38}px,${y-48}px,0) perspective(520px) rotateZ(${h*21-7}deg) rotateY(${-36*h}deg) scale(${scale})`,opacity:Math.min(1,u*10,(1-u)*13)});
+   }
+   const cover=target.querySelector('img'); if(cover)cover.style.opacity='0';
+   const ani=curl.animate(frames,{duration:695,easing:'cubic-bezier(.22,.43,.15,1)'});
+   const finish=()=>{
+     curl.remove();if(cover)cover.style.opacity='';
+     if(!target.isConnected)return;
+     target.animate([{scale:.68},{scale:1.31,offset:.47},{scale:1}],{duration:360,easing:'ease-out'});
+     target.closest('.g-papers')?.animate([{filter:'drop-shadow(0 0 14px #ffe8ad)'},{filter:'none'}],520);
+     done();
+   };
+   ani.onfinish=finish;ani.oncancel=finish;
+ }
+ function zipper(){
+   return `<svg viewBox="0 0 200 46" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" aria-hidden="true">
+    <defs><linearGradient id="zipLine"><stop stop-color="#fff7d8"/><stop offset=".5" stop-color="#ffc65f"/><stop offset="1" stop-color="#fffad1"/></linearGradient>
+    <path id="zipway" d="M182 25 Q105 3 17 25"/></defs>
+    <g stroke="#671431" stroke-opacity=".65" stroke-width="5.5"><use href="#zipway"/><path d="M33 13 17 25 36 33" stroke-linejoin="round"/></g>
+    <g stroke="url(#zipLine)" stroke-width="2.9"><use href="#zipway"/><path d="M33 13 17 25 36 33" stroke-linejoin="round"/></g>
+    <use class="g-tracker" href="#zipway" stroke="#fff" stroke-width="3.6"/>
+    <g class="g-handle"><circle r="17" fill="#ffdda3" fill-opacity=".26" stroke="#fff3c9" stroke-width="1.5"/>
+      <circle r="9.5" fill="#fff2d1" stroke="#d8a754" stroke-width="1.2"/><path d="M0-7 1.8-2 7 0 1.8 2 0 7-1.8 2-7 0-1.8-2Z" fill="#7b0f2c"/></g></svg>`;
+ }
+ window.Radiance={clear,thread,orbit,bloom,collect,zipper};
+})();
 
 ;
 // Wish List. The same pricing and entitlement rules power the local server and Pages preview.
@@ -3903,7 +4515,7 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
   const prices=Object.fromEntries(products.map(it=>[it.id,Math.round(it.price*100)]));
   const order=[0,16,13,1,19,4,2,3,8,12,6,15,24,14,26,17,18,20,5,7,9,10,11,21,22,23,25,27,28,29,30,31,32,33,34,35].map(i=>ids[i]);
   const sections={'精选':ids,'穿搭':ids.slice(0,12),'鞋履':ids.slice(12,16),'包饰':ids.slice(16,22),'户外':ids.slice(22,26),'生活':ids.slice(26)};
-  const namespace=offline?'drip-preview-wish-v3:':'drip-local-wish-v3:';
+  const namespace=offline?'drip-preview-wish-v4:':'drip-local-wish-v4:';
   let memory={};
   function read(k,fallback){try{return JSON.parse(localStorage.getItem(namespace+k))??fallback}catch{return memory[k]??fallback}}
   function write(k,v){memory[k]=v;try{localStorage.setItem(namespace+k,JSON.stringify(v))}catch{}}
@@ -3913,10 +4525,10 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
   const unique=values=>[...new Set(values.filter(v=>ids.includes(v)))];
   const list=(name,otherwise=[])=>{const v=read(name,otherwise);return Array.isArray(v)?unique(v):[]};
   let wishes=list('wishes').slice(0,3), basket=list('basket',wishes), included=list('included',basket).filter(k=>basket.includes(k));
-  let state=M.initial(M.day(Date.now())),pending=read('pending',null);
+  let state=M.initial(),pending=read('pending',null);
   let ready=offline,busy=false,version=0,api,choose,layer,root,view='',filter='精选',draft=[],hot='',receipt=null,currentOffer=null,flight=0,locked=false;
-  let scrolls={},started=read('started',false)===state.day,hinted=read('hinted',false),hintTimer,toastTimer;
-  let latestArt=null,firstPick=!started||new URLSearchParams(location.search).has('intro'),anchor=null,beforeWin=0;
+  let scrolls={},started=read('started',false)===M.edition,hinted=read('hinted',false),hintTimer,toastTimer;
+  let latestArt=null,firstPick=!started||new URLSearchParams(location.search).has('intro'),activeReveal=0,enterKey=null,review=null,stageToken=0;
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
   const fmt=v=>'$'+(v/100).toFixed(2);
@@ -3943,6 +4555,17 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
   const photo=(id,cls='')=>`<img class="${cls}" alt="" draggable="false" data-stock="${id}">`;
   const fusion=(key,cls='')=>`<img class="${cls}" alt="" src="${Atelier.thumb(key)}" draggable="false">`;
   const once=()=>M.maxDraws-state.cards.length;
+  const giftKey=()=>state.prints.includes(hot)&&!getResult(hot)?hot:M.pending(state);
+  const firstOrder=()=>M.qualifying(state);
+  const canOpenGold=()=>!!firstOrder()&&!state.gold;
+  const activeGold=()=>!!state.gold&&!state.gold.spent;
+  const rateName=r=>r===100?'免单':r===50?'半价':String((100-r)/10)+' 折';
+  const unit=id=>M.quote(state,[id],prices).lines[0];
+  const alreadyOrdered=id=>state.orders.some(o=>o.lines.some(l=>l.id===id));
+  const getResult=k=>state.cards.find(c=>c.key===k);
+  const waitingCard=()=>state.cards.find(c=>!c.spent&&!c.id);
+  let cardKey=null,choosingAfterDraw=false;
+  const activeCard=()=>getResult(cardKey);
   const deal=()=>M.quote(state,included,prices);
   function save(){
     write('wishes',wishes);write('basket',basket);write('included',included);
@@ -3951,8 +4574,8 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     basket=unique([...basket,...ids0]);included=unique([...included,...ids0]);save();
   }
   function makeDate(){
-    const a=read('ledger',null),today=M.day(Date.now());
-    return a?.day===today?a:M.initial(today);
+    const a=read('ledger',null);
+    return a?.edition===M.edition?a:M.initial();
   }
   function secure(n){
     const limit=Math.floor(4294967296/n)*n;
@@ -3970,34 +4593,6 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
       return navigator.locks?.request?navigator.locks.request(namespace+'ledger',local):local();
     }
     throw Error('仅本机体验');
-  }
-  function syncView(){
-    if(!api)return;
-    const q=deal(), options=M.pairs(state);
-    $('#clubIntro').textContent=pending?'核对上次礼盒':ready?('混搭不限 · '+(once()?'今日可开 '+once()+' 盒':'今日礼盒已开完')):'礼盒连接中';
-    $('#w-bag-count').textContent=basket.length||'';
-    $('#w-bag-count').hidden=!basket.length;
-    $('#w-home-tag').textContent=options.length?'合卡开金盒':state.gold&&!state.gold.spent?'查看金卡':state.cards.length?'优惠卡 '+state.cards.length:'优惠卡册';
-    $('#w-home-tag').parentElement.classList.toggle('can-merge',!!options.length);
-    $('#w-home-total').textContent=included.length?fmt(q.total):'挑心愿';
-    $('#w-home-cut').textContent=q.saved?'省 '+fmt(q.saved):'';
-    $('#w-home-img').innerHTML=wishes.length?wishes.map(k=>photo(k)).join(''):icon('heart',18);
-    bind($('#w-home-img'));
-    $('#w-home-deck').classList.toggle('ready', !!options.length);
-    $('#w-album').innerHTML=act('deck',icon('card',22)+' 我的优惠卡 <b>'+state.cards.length+'</b>'+icon('right',15))+act('cart',icon('bag',20)+' 心愿袋 '+icon('right',15));
-    paintAlbum();updatePrize();
-  }
-  async function refresh(){
-    if(busy)return;
-    const token=++version;
-    try{
-      const v=await request(null);
-      if(token!==version)return;
-      const changed=v.state.day!==state.day||v.state.rev!==state.rev;
-      state=v.state;ready=true;
-      if(changed && !busy && ['cart','deck','rules'].includes(view))draw(view,false);
-    }catch{if(token===version)ready=false}
-    syncView();
   }
   const sound=(method,...args)=>DRIP_AUDIO[method]?.(...args);
   function buzz(value=10){if(!motion.matches&&navigator.vibrate)try{navigator.vibrate(value)}catch{}}
@@ -4043,9 +4638,9 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
   }
   function draw(which,transition=true){
     if(!root)return;
-    io?.disconnect();view=which;
+    io?.disconnect();Radiance.clear(root);view=which;
     const prevScroll=root.querySelector('.w-scroll')?.scrollTop||0;
-    const html=({pick:picker,cart:cartScreen,deck:cardScreen,ready:boxScreen,win:awardScreen,receipt:orderScreen,history:historyScreen,rules:rulesScreen,review:reviewScreen})[which]();
+    const html=({pick:picker,select:selectScreen,options:optionsScreen,cart:cartScreen,ready:boxScreen,win:awardScreen,receipt:orderScreen,history:historyScreen,rules:rulesScreen,review:reviewScreen,vault:vaultScreen,store:storeScreen})[which]();
     root.className='w-shell w-'+which;
     root.innerHTML=html;
     if(!layer.open){layer.showModal();layer.scrollTop=0;layer.focus({preventScroll:true})}
@@ -4053,10 +4648,16 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     const sc=root.querySelector('.w-scroll');
     if(sc)sc.scrollTop=transition?(scrolls[which]||0):prevScroll;
     bind();refine();
+    if(which==='pick')decoratePicker();
+    if(which==='vault')lightScene(false);
+    if(which==='win'&&!transition&&$('.g-reprise'))$('.g-reprise').classList.add('rise');
+    if(which==='select')showTicket();
     if(which==='ready')bindBox();
     if(transition){
       animate(root.querySelector('.w-stageIn')||root,[{opacity:.14,transform:'translate3d(0,15px,0) scale(.986)'},{opacity:1,transform:'none'}],310);
-      if(which==='win'){roll();shine()}
+      if(which==='win')celebrate();
+      if(which==='receipt'){lightScene(true);Radiance.bloom(root.querySelector('.g-scene')||root.querySelector('.w-bag-hero'),.5,.53,1.3)}
+      if(which==='cart'||which==='store')tileEntry();
     }
     if(which!=='pick')firstPick=false;
   }
@@ -4067,7 +4668,7 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     draw(which);
   }
   function hide(){
-    view='';pile=[];io?.disconnect();flight++;
+    view='';pile=[];io?.disconnect();flight++;Radiance.clear(root);
     layer.close();
     document.documentElement.classList.remove('wish-layer');
     root.innerHTML='';syncView();
@@ -4084,14 +4685,15 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     const primary='先逛逛';
     return `<div class="w-invite">
      <div class="w-sky">${sparkles(13)}<div class="w-rim"><b>Drip</b>${act('skip',wishes.length?'取消':primary+icon('right',14),'w-skip')}</div>
-       <div class="w-hero-text">${miniTitle('BLACK FRIDAY')}<h1>想让哪件<span>免单</span>？</h1>
-       <p>免费挑 3 件心愿好物，混搭开盒抽免单</p></div>
+       <div class="w-hero-text">${miniTitle('BLACK FRIDAY')}<h1>挑 <span>3</span> 件心愿好物</h1>
+       <p>集画报，免费开两盒</p></div>
        <div class="w-fixture"><div class="w-halo"></div><div class="w-showpiece">
          <div class="w-case w-window"><div class="w-base"></div><div class="w-favorites">${heroChoices()}</div><div class="w-front"></div></div>
          <div class="w-spool"></div>
        </div></div>
      </div>
      <div class="w-boutique">
+       <div id="w-pick-gold">${goldBar('invite')}</div>
        <nav class="w-scroller" aria-label="单品分类">${Object.keys(sections).map(c=>act('section',c,'w-tab',`data-cat="${c}" aria-pressed="${c===filter}"`)).join('')}</nav>
        <div class="w-scroll w-picks">${tiles()}</div>
        <div class="w-bottom w-choice-bottom">${choiceBar()}</div>
@@ -4111,14 +4713,14 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     }).join('');
   }
   function choiceBar(){
-    return `<div class="w-pegs">${[0,1,2].map((n)=>draft[n]?act('pickit',photo(draft[n])+icon('close',10),'w-peg occupied',`data-id="${draft[n]}" aria-label="移除${name(draft[n])}"`):'<span class="w-peg">'+icon('plus',16)+'</span>').join('')}</div>${launch(draft.length===3?'start':'fill',draft.length===3?'去混搭开盒 '+icon('forward',18):'帮我挑满 3 件','w-pick-cta '+(draft.length===3?'go':''))}`;
+    return `<div class="w-pegs">${[0,1,2].map((n)=>draft[n]?act('pickit',photo(draft[n])+icon('close',10),'w-peg occupied',`data-id="${draft[n]}" aria-label="移除${name(draft[n])}"`):'<span class="w-peg">'+icon('plus',16)+'</span>').join('')}</div>${launch(draft.length===3?'start':'fill',draft.length===3?'开始混搭 '+icon('forward',18):'帮我挑满 3 件','w-pick-cta '+(draft.length===3?'go':''))}`;
   }
   function updatePick(changed,source){
     $$('.w-tile').forEach(n=>n.setAttribute('aria-pressed',String(draft.includes(n.dataset.id))));
     const before=$('.w-favorites'),bar=$('.w-choice-bottom');
     before.innerHTML=heroChoices();bar.innerHTML=choiceBar();bind(before);bind(bar);
     for(const chip of before.children)if(!changed || chip.dataset.id===changed)animate(chip,[{transform:'translateY(40%) scale(.65)',opacity:0},{transform:'translateY(-5%) scale(1.04)',opacity:1,offset:.72},{transform:'none'}],465);
-    if(changed&&draft.includes(changed)&&source) {
+    if(changed&&draft.includes(changed)&&source?.isConnected) {
       const end=$('.w-peg[data-id="'+changed+'"]');
       itemFlight(changed,source,end);
       animate(end,[{transform:'scale(.76)'},{transform:'scale(1.19)',offset:.75},{transform:'none'}],335,232);
@@ -4128,6 +4730,7 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
   function itemFlight(id,start,end){
     if(motion.matches||!start||!end)return;
     const a=start.getBoundingClientRect(),b=end.getBoundingClientRect();
+    Radiance.thread(layer,a,b);
     const node=new Image();node.src=DripStock.url(id)||Atelier.thumb(id);node.className='w-orbit';node.alt='';
     layer.append(node);
     const frames=[];
@@ -4155,15 +4758,15 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
   }
   function start(){
     if(draft.length!==3||locked)return;
-    const keep=read('extra',[]);
+    const keep=unique([...read('extra',[]),...state.cards.filter(c=>!c.spent&&c.id).map(c=>c.id)]);
     basket=unique([...draft,...basket.filter(x=>!wishes.includes(x)||keep.includes(x))]);
     wishes=draft.slice();
-    included=unique([...draft,...included.filter(x=>basket.includes(x))]);
-    save();write('started',state.day);started=true;
+    included=unique([...draft.filter(x=>!alreadyOrdered(x)),...included.filter(x=>basket.includes(x))]);
+    save();write('started',M.edition);started=true;
     const origins=$$('.w-peg').slice(0,2).map(e=>{const r=e.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]});
     const launchPair=()=>{
       locked=false;hide();api.redraw();
-      choose(wishes.slice(0,2),origins);
+      choose(nextPair()||wishes.slice(0,2),origins);
       hinted=false;
       startGuide(610);
     };
@@ -4186,527 +4789,683 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
       const bag=api.bag();if(!bag?.cfg){startGuide(130);return}
       const guide=document.createElement('div');
       guide.id='zip-guide';
-      guide.innerHTML=`<span>向左滑动拉链</span><svg aria-hidden="true" viewBox="0 0 180 36"><path class="w-under" d="M166 21 Q95 -2 14 21 M30 8 14 21 35 27"/><path class="w-trail" d="M166 21 Q95 -2 14 21 M30 8 14 21 35 27" /><path class="w-sweep" pathLength="1" d="M166 21 Q95 -2 14 21" /></svg><i><em></em>${icon('spark',27)}</i>`;
-      guide.style.top=bag.mouth()+'px';guide.style.width=Math.min(bag.size*.72,215)+'px';
+      guide.setAttribute('aria-hidden','true');
+      guide.innerHTML=Radiance.zipper();
+      guide.style.top=bag.mouth()+'px';guide.style.width=Math.min(bag.size*.71,208)+'px';
       $('#cauldronStage').append(guide);
     },delay);
   }
+
+  function decoratePicker(){
+    const fixture=$('.w-fixture');
+    if(!fixture)return;
+    Radiance.orbit(fixture,'soft');
+    const active=layer.open;
+    if(active)animate($('.w-favorites'),[{transform:'translate3d(0,31%,0) scale(.58)',opacity:.1},{transform:'translateY(-3%) scale(1.04)',opacity:1,offset:.77},{transform:'none'}],710,70);
+  }
+  // Decode the next reveal while the player picks products. No activity waits for the network.
+  const warmImages=new Map();
+  function warm(...names){
+    for(const n of names){
+      if(warmImages.has(n))continue;
+      const a=new Image();
+      a.decoding='async';a.fetchPriority='low';a.src='assets/atelier/'+n+'.webp';
+      warmImages.set(n,a);
+      a.decode().then(()=>document.documentElement.classList.add('ready-'+n)).catch(()=>warmImages.delete(n));
+    }
+  }
+  function tileEntry(){
+    root.querySelectorAll('.w-itemline,.w-store-tile').forEach((line,i)=>{
+      if(i<8)animate(line,[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],330,36*i+40);
+    });
+  }
+  function nextPair(){
+    const used=new Set(state.prints);
+    const seq=unique([...wishes,...basket,...order]);
+    const pairs=[];
+    for(let i=0;i<seq.length;i++)for(let j=i+1;j<seq.length;j++){
+      const a=seq[i],b=seq[j],k=M.pair([a,b]);
+      if(used.has(k)||k===hot)continue;
+      const wished=[a,b].filter(id=>wishes.includes(id)).length;
+      const fresh=[a,b].filter(id=>!M.used(state,id)).length;
+      const n=1000*wished+50*fresh+(!api.book()[k]?9:0)-.1*(i+j);
+      pairs.push({n,pair:[a,b]});
+    }
+    return pairs.sort((a,b)=>b.n-a.n)[0]?.pair;
+  }
+  function goPair(ids0){
+    hide();api.redraw();
+    if(!ids0){api.clear();return}
+    choose(ids0);hinted=false;startGuide(445);
+  }
+  function nextCard(){
+    if(giftKey()){openFree();return}
+    if(!once()){goPair(null);return}
+    goPair(nextPair());
+  }
+  function goldBar(place='home'){
+    if(state.gold?.spent){
+      return act('history',icon('check',19)+'<b>金盒已兑现</b><span>查看订单</span>'+icon('right',15),'g-spent');
+    }
+    const q=deal(), granted=canOpenGold(), winning=activeGold(), short=Math.max(0,M.threshold-q.total);
+    const wide=place==='cart'||place==='review';
+    const invite=place==='invite';
+    const title=winning?'下一单'+rateName(state.gold.rate):granted?'金礼盒已解锁':'神秘金礼盒';
+    const sub=winning?'结算自动生效':granted?'下一单 · 免单、半价或 6 折':
+      wide?'下一单抽免单、半价或 6 折':invite?'下单满 $20，下一单抽免单':short>0&&included.length?'再选 '+fmt(short)+'，下单解锁':'下单满 $20，抽下一单免单';
+    const hint=winning?'去挑选':granted?'开金盒':'';
+    const action=winning?'store':granted?'gold':'vault';
+    const line=wide&&!granted&&!winning?`<div class="l-gauge"><i style="--fill:${Math.min(100,q.total/M.threshold*100)}%"></i></div>
+      <em>${short>0?'还差 '+fmt(short)+' 满 $20':'已满 $20，下单即解锁'}</em>`:'';
+    return act(action,`<span class="l-caustic"></span><span class="g-mini">${chest('gilt')}<i>${icon('spark',22)}</i></span><span class="g-copy"><b>${title}</b><span>${sub}</span>${line}</span>${hint?'<strong>'+hint+'</strong>':''}${icon('right',16)}`,'g-ribbon g-'+place+(granted?' g-ready':'')+(winning?' g-attained':''));
+  }
+  function stamp(key,n){
+    const card=getResult(key);
+    return `<span class="g-stamp ${key?'filled':''}" data-stamp="${n}">${key?fusion(key):'<i>'+icon('spark',13)+'</i>'}${card?'<b>'+icon('check',10)+'</b>':''}</span>`;
+  }
+  function bookRail(){
+    const a=state.prints.length,b=state.cards.length;
+    return act('album',`<div class="g-papers">${stamp(state.prints[0],0)}${stamp(state.prints[1],1)}</div><b>${a}/2</b>`,'g-book','aria-label="查看已收集的画报"')+goldBar('home');
+  }
   function paintAlbum(){
+    const bar=$('#w-album');if(!bar)return;
+    bar.innerHTML=`<div class="g-album-head"><div class="g-papers">${stamp(state.prints[0],0)}${stamp(state.prints[1],1)}</div>
+      <div><b>集卡礼盒 · ${state.prints.length}/2</b><p>${giftKey()?'已解锁，等你开盒':once()?'每张不同的画报解锁一盒':'两次免费机会已用完'}</p></div>
+      ${act(giftKey()?'open':once()?'next':'cart',giftKey()?'开礼盒':once()?'去混搭':'心愿袋','g-small-act')}</div>`;
     for(const entry of $$('.grimoire-entry')){
-      const c=lookup(entry.dataset.key);
+      const key=entry.dataset.key, index=state.prints.indexOf(key);
       entry.querySelector('.w-film-tag')?.remove();
-      if(!c||c.spent)continue;
+      if(index<0)continue;
+      const c=getResult(key);
       const tag=document.createElement('div');tag.className='w-film-tag';
-      tag.innerHTML=icon('card',13)+discount(c.rate);
+      tag.innerHTML=icon('gift',13)+(c?(c.spent?'已使用':discount(c.rate)):'待开盒');
       entry.querySelector('.grimoire-badge')?.append(tag);
     }
   }
   function renderHome(){
     const tray=$('.tray-section'),stage=$('#cauldronStage');
-    const strip=document.createElement('div');strip.id='w-home';
-    strip.innerHTML=act('choose',`<div id="w-home-img"></div><span>心愿单</span>`,'w-home-wish')
-      +act('deck',icon('card',17)+'<span id="w-home-tag"></span>','w-home-cards','id="w-home-deck"')
-      +act('cart','<div><b id="w-home-total"></b><small id="w-home-cut"></small></div>'+icon('right',13),'w-home-price','aria-label="查看心愿袋价格"');
-    tray.prepend(strip);
+    const strip=document.createElement('div');strip.id='w-home';tray.prepend(strip);
+    $('.brand-lockup').innerHTML='<button type="button" data-w="choose" aria-label="更换心愿"><b>Drip</b></button>';
     $('#grimoireBtn').insertAdjacentHTML('afterend',act('cart',icon('bag',20)+'<i id="w-bag-count"></i>','w-bag','aria-label="心愿袋"'));
     $('#todayPair').insertAdjacentHTML('beforebegin','<div id="w-album"></div>');
     $('#walletBox').hidden=true;$('.personal').hidden=true;
     $('#openPrizeBtn').insertAdjacentHTML('beforeend','<span id="w-reveal-box">'+chest('w-tiny')+'</span><span id="w-prize-hint"></span>');
-    $('.draw-info').onclick=()=>pending?resumePending():show('rules');
-    for(const id of ['btnOdds','prizeOddsLink'])$('#'+id).addEventListener('click',e=>{e.stopImmediatePropagation();show('rules')},{capture:true});
-    // A second tap on a product adds only that product, never the fictional print.
+    $('#prizeOddsLink').hidden=true;
+    $('.result-panel').prepend($('#prizeBanner'));
+    $('#openPrizeBtn').insertAdjacentHTML('beforeend','<span class="g-backlight"></span><span class="g-cta-orb">'+icon('forward',24)+'</span><svg class="g-fine" width="100%" height="100%" aria-hidden="true"><rect x="1" y="1" width="99.3%" height="98%" rx="16" pathLength="100"/></svg><span class="g-flecks">'+sparkles(7)+'</span>');
+    $('#revealNewStamp').insertAdjacentHTML('beforeend',act('album','','g-reveal-book','id="g-reveal-book" aria-label="查看画报集"'));
+    $('.draw-info').title='礼盒与活动规则';
+    $('.draw-info').onclick=()=>pending?resumePending():waitingCard()?selectCard(waitingCard().key):giftKey()?openFree():show('rules');
+    for(const id of ['btnOdds','prizeOddsLink'])$('#'+id).addEventListener('click',e=>{e.stopImmediatePropagation();show(id==='btnOdds'?'rules':'cart')},{capture:true});
     const original=Atelier.product;
     Atelier.product=it=>{
-      original(it);const wrap=$('#product .info');
+      original(it);
+      const wrap=$('#product .info');
+      const line=unit(it.id);
+      if(line.saved)wrap.querySelector('strong').textContent=fmt(line.total)+' · 到手价';
       wrap.insertAdjacentHTML('beforeend',launch('product',basket.includes(it.id)?'查看心愿袋':'加入心愿袋'));
       wrap.lastElementChild.dataset.id=it.id;
     };
-    const sync=()=>{if(!view&&!hinted&&api.phase()==='ready')startGuide(80)};
-    window.addEventListener('resize',sync);
-    stage.addEventListener('pointerdown',e=>{if(e.target===stage&&$('#zip-guide'))stopHint()},{capture:true});
-    stage.addEventListener('pointerup',()=>setTimeout(sync,400));
-    stage.addEventListener('pointercancel',()=>setTimeout(sync,400));
+    const reset=()=>{if(!view&&!hinted&&api.phase()==='ready')startGuide(90)};
+    window.addEventListener('resize',reset);
+    stage.addEventListener('pointerdown',e=>{if(e.target===stage)stopHint()},{capture:true});
+    stage.addEventListener('pointerup',()=>setTimeout(reset,325));
+    stage.addEventListener('pointercancel',()=>setTimeout(reset,325));
+    $('#mixNote').setAttribute('aria-label','混搭所选的两件单品');
   }
-  const lookup=key=>state.cards.find(c=>c.key===key);
-  const currentPair=()=>api?.items()?.filter(Boolean).map(it=>it.id)||[];
+  let railKey='',collecting=null;
+  function syncView(){
+    if(!api||!$('#w-home'))return;
+    $('#w-home').classList.toggle('goldSpotlight',state.cards.length===2&&!state.gold);
+    const rem=once(),grant=giftKey(),loose=waitingCard();
+    $('#clubIntro').textContent=pending?'取回上次结果':loose?'有一张'+discount(loose.rate)+'卡待使用':grant?'已集 '+state.prints.length+'/2 · 有礼盒待开':
+      rem?(state.prints.length?'再集一张新画报，再开一盒':'集一张画报，免费开一盒'):activeGold()?'下一单'+rateName(state.gold.rate)+' · 已生效':'免费礼盒已开完 · 继续混搭';
+    $('#w-bag-count').textContent=basket.length||'';$('#w-bag-count').hidden=!basket.length;
+    const s=bookRail();
+    if(railKey!==s){$('#w-home').innerHTML=s;railKey=s}
+    paintAlbum();updatePrize();
+  }
+  async function refresh(){
+    if(busy||collecting)return;
+    const token=++version;
+    try{
+      const v=await request(null);
+      if(token!==version||busy||collecting)return;
+      const changed=state.rev!==v.state.rev;
+      state=v.state;ready=true;
+      if(changed&&['cart','rules','history','store','vault'].includes(view))draw(view,false);
+    }catch{if(token===version)ready=false}
+    syncView();
+  }
+  function rememberPrint(key){
+    if(!key||state.prints.includes(key)||state.prints.length>=2)return;
+    const batch=[...new Set([...read('toCollect',[]),key])].slice(0,2);
+    write('toCollect',batch);collect();
+  }
+  function collect(){
+    if(collecting||busy)return collecting;
+    ++version;
+    collecting=(async()=>{
+      const v=await request(null);
+      state=v.state;ready=true;
+      let keys=read('toCollect',[]);
+      while(keys.length&&state.prints.length<2){
+        const key=keys[0];
+        if(!state.prints.includes(key)){
+          const res=await request({type:'collect',key,rev:state.rev,edition:M.edition,ticket:makeId()});
+          state=res.state;
+        }
+        keys=read('toCollect',[]).filter(k=>k!==key);
+        write('toCollect',keys);
+      }
+      if(state.prints.length>=2)write('toCollect',[]);
+    })().catch(()=>{ready=false}).finally(()=>{collecting=null;syncView()});
+    return collecting;
+  }
   function updatePrize(){
     if(!api||!latestArt)return;
-    const card=lookup(hot), possible=M.pairs(state), trigger=$('#openPrizeBtn');
-    trigger.disabled=busy;
-    const quote=hot?M.quote(state,hot.split('+'),prices):null;
-    const copy=pending?['取回礼盒','同一笔结果，不重复扣次']:
-      card&&possible.length?['合卡开金盒','两张优惠卡可叠加']:
-      card?[card.spent?'已使用 · 看心愿袋':'查看我的优惠',card.spent?'本张画报已拆盒':'单件'+discount(card.rate)+' · 已收录']:
-      once()?['拆心愿礼盒','今天剩 '+once()+' 次 · 最高免单']:
-      possible.length?['合卡开金盒','今日普通礼盒已开完']:['看心愿袋','今天的礼盒已开完'];
-    $('.prize-claim-text').textContent=copy[0];
-    $('#w-prize-hint').textContent=copy[1];
-    $('#prizeOddsLink').textContent='规则';
-    if(quote)$('#revealPrice').textContent=quote.saved?fmt(quote.total)+'  已省 '+fmt(quote.saved):'US'+fmt(quote.base);
+    const btn=$('#openPrizeBtn'),key=giftKey(),q=M.quote(state,hot.split('+'),prices);
+    btn.disabled=busy;
+    let mode,label,hint;
+    if(pending){mode='retry';label='取回上次结果';hint='不会重复扣次'}
+    else if(waitingCard()&&!key){mode='select';label='使用'+discount(waitingCard().rate)+'卡';hint='选一件喜欢的商品'}
+    else if(key){
+      mode='open';label='免费开盒';hint='抽折扣，任挑一件用';
+    }else if(!ready||collecting){
+      mode='collect';label=collecting?'正在收卡…':'重试收卡';hint='画报已经保留';
+    }else if(once()){
+      mode='next';label='再集一张';hint=state.prints.includes(hot)?'换个组合，再开一盒':'新画报解锁免费礼盒';
+    }else if(canOpenGold()){mode='gold';label='打开神秘金盒';hint='下一单 · 免单 / 半价 / 6 折'}
+    else if(activeGold()){mode='store';label='下一单'+rateName(state.gold.rate);hint='按新价格挑选'}
+    else if(!state.gold){mode='cart';label='神秘金礼盒';hint='满 $20 抽下一单免单'}
+    else{mode='cart';label='查看心愿袋';hint='画报已收藏'}
+    btn.dataset.route=mode;
+    $('#prizeBanner').classList.toggle('g-openable',mode==='open'||mode==='gold');
+    $('#prizeBanner').classList.toggle('g-final',mode==='gold'||mode==='cart'&&!state.gold);
+    $('.prize-claim-text').textContent=label;
+    $('#w-prize-hint').textContent=hint;
+    const marker=state.prints.join('|')+'#'+state.cards.length;
+    if($('#g-reveal-book').dataset.entries!==marker){
+      $('#g-reveal-book').dataset.entries=marker;
+      $('#g-reveal-book').innerHTML='<span class="g-papers">'+stamp(state.prints[0],0)+stamp(state.prints[1],1)+'</span>';
+    }
+    $('#revealPrice').textContent=fmt(q.total);
   }
   function reveal(result,old){
-    latestArt=result;
-    hot=result.key||M.pair([result.itemA.id,result.itemB.id]);
+    latestArt=result;hot=result.key||M.pair([result.itemA.id,result.itemB.id]);
+    const token=++activeReveal,uid=hot;
     $('#prizeBanner').classList.remove('hidden','miss','open');
-    $('#prizeUnopened').classList.remove('hidden');
-    $('#prizeOpened').classList.add('hidden');
-    $('#prizeUnopened').inert=false;
-    updatePrize();
-    if(!old){
-      hinted=true;write('hinted',true);
-      const n=$('#w-reveal-box');
-      if(n&&once()&&!lookup(hot)){
-        animate(n,[{transform:'translate3d(0,-14px,0) scale(.4) rotate(-17deg)',opacity:0},{transform:'translate3d(0,1px,0) scale(1.12) rotate(4deg)',offset:.7,opacity:1},{transform:'none'}],520,640);
-      }
-    }
+    $('#prizeUnopened').classList.remove('hidden');$('#prizeUnopened').inert=false;
+    $('#prizeOpened').classList.add('hidden');updatePrize();
+    if(old)return;
+    const banner=$('#prizeBanner');
+    banner.classList.remove('g-roll-in');
+    requestAnimationFrame(()=>{if(activeReveal===token){banner.style.setProperty('--lift-delay',$('#tallyOverlay').classList.contains('turning')?'870ms':'80ms');banner.classList.add('g-roll-in')}});
+    hinted=true;write('hinted',true);
+    requestAnimationFrame(()=>{
+      const delay=$('#tallyOverlay').classList.contains('turning')?1230:210;
+      setTimeout(()=>{
+        if(view||token!==activeReveal||$('#revealModal').classList.contains('hidden')||!ready)return;
+        const idx=state.prints.indexOf(uid);
+        if(idx<0||getResult(uid)||enterKey!==uid)return;
+        const slot=$('#g-reveal-book [data-stamp="'+idx+'"]');
+        const face=$('#revealFusionImg');
+        if(slot&&face.naturalWidth)Radiance.collect(face,slot,Atelier.thumb(uid),()=>{
+          if(token===activeReveal&&!view){
+            sound('playTallyTick',1);buzz(10);
+            Radiance.bloom($('#prizeBanner'),.17,.52,.6);
+            animate($('#openPrizeBtn'),[{transform:'scale(1)'},{transform:'scale(1.035)',offset:.43},{transform:'scale(1)'}],430);
+          }
+        });
+        enterKey=null;
+      },delay);
+    });
   }
   function openFromCard(){
     if(busy)return;
-    if(pending){resumePending();return}
-    if(lookup(hot)?.spent){show('cart');return}
-    if(lookup(hot)||!once()){
-      if(!M.pairs(state).length&&!once()&&!lookup(hot)){show('cart');return}
-      show('deck');return;
-    }
-    showBox({type:'print',key:hot});
+    run({dataset:{w:$('#openPrizeBtn').dataset.route||'collect'}});
   }
-  function primaryPlan(){
-    const cards=state.cards.filter(c=>!c.spent);
-    const avoid=new Set(state.cards.map(c=>c.key));
-    if(!once())return null;
-    const latest=cards.find(c=>c.key===receipt?.card?.key)?.ids||cards[cards.length-1]?.ids||currentPair();
-    if(!latest.length)return null;
-    const rank=k=>(k===anchor?100000:0)+(wishes.includes(k)?10000:0)+prices[k];
-    for (const a of latest.slice().sort((x,y)=>rank(y)-rank(x))){
-      const choices=unique([...wishes,...basket,...order]).filter(k=>k!==a&&!avoid.has(M.pair([a,k])));
-      if(choices.length)return [a,choices[0]];
-    }
-    return null;
+  function printTarget(){
+    const key=giftKey();
+    return key&&{type:'print',key};
   }
-  function goPair(pair){
-    if(!pair){hide();api.clear();return}
-    hide();api.redraw();choose(pair);
-    hinted=false;startGuide(400);
+  function openFree(){
+    warm('coupon');
+    const plan=printTarget();
+    if(!plan){if(!ready)collect();else goPair(nextPair());return}
+    showBox(plan);
   }
-  function showBox(plan){
-    const from=plan.type==='gold'?root.querySelector('.w-gloss-pair,.w-ticket-art'):$('#w-reveal-box');
-    const bounds=from?.getBoundingClientRect();
+  function openGold(){
+    warm('medal','limelight');
+    if(state.gold){show(activeGold()?'store':'history',!!view);return}
+    if(!firstOrder()){show('vault',!!view);return}
+    showBox({type:'gold',seq:firstOrder().seq});
+  }
+  function showBox(plan,retry=false){
+    if(busy||!plan)return;
+    const source=(view?root.querySelector('.g-large,.g-mini,.w-case'):$('#w-reveal-box'))?.getBoundingClientRect();
     currentOffer=plan;
-    if(view!=='ready')show('ready',!!view);
-    else draw('ready');
-    if(bounds?.width&&!motion.matches){
-      const dest=$('.w-fall .w-case');dest.style.animation='none';
-      const r=dest.getBoundingClientRect();
-      const dx=bounds.x+bounds.width*.5-r.x-r.width*.5,dy=bounds.y+bounds.height*.6-r.y-r.height*.62;
-      const scale=Math.min(.82,bounds.width/r.width);
-      animate(dest,[
-        {transform:`translate3d(${dx}px,${dy}px,0) rotateZ(-7deg) scale(${scale})`,opacity:.65},
-        {transform:`translate3d(${dx*.24}px,${dy*.16-32}px,0) rotateZ(3deg) scale(.94)`,opacity:1,offset:.63},
-        {transform:'translateY(5px) scale(1.02,.97)',offset:.85},
-        {transform:'none'}],600,0,'cubic-bezier(.24,.45,.33,1)');
-      root.querySelectorAll('.w-float-set>*').forEach((n,i)=>animate(n,[{opacity:0,translate:'0 70%',scale:.27},{opacity:1,translate:'0 -5%',scale:1.045,offset:.76},{opacity:1,translate:'0 0',scale:1}],525,130+85*i));
+    show('ready');
+    const target=$('.g-box-anchor');
+    if(source?.width&&target&&!motion.matches){
+      const r=target.getBoundingClientRect(),x=source.x+source.width*.5-r.x-r.width*.5,y=source.y+source.height*.57-r.y-r.height*.57;
+      animate(target,[{transform:`translate3d(${x}px,${y}px,0) scale(${Math.min(1,source.width/r.width)}) rotate(-5deg)`},{transform:'translateY(-6%) scale(1.025)',offset:.76},{transform:'none'}],540,0,'cubic-bezier(.23,.66,.21,1)');
     }
+    take(retry?plan:null);
+  }
+  function lightScene(burst){
+    const el=$('.g-scene');if(el)Radiance.orbit(el,burst?'burst':el.classList.contains('gold')?'gold':'rose');
   }
   function bindBox(){
-    const stage=$('#w-open');
-    if(!stage)return;
-    let start=null;
-    stage.onpointerdown=e=>{
-      if(!e.isPrimary||busy)return;
-      stage.setPointerCapture(e.pointerId);
-      start=[e.clientX,e.clientY];stage.classList.add('touching');
+    lightScene(false);
+    const box=$('#w-open');
+    if(!box)return;
+    let origin=null;
+    box.onpointerdown=e=>{if(e.isPrimary){origin=e.clientY;box.setPointerCapture(e.pointerId)}};
+    box.onpointermove=e=>{if(origin===null||box.classList.contains('unseal'))return;
+      const pull=Math.min(1,Math.max(0,(origin-e.clientY)/70));
+      box.style.setProperty('--pull',pull);
+      if(pull>.1)sound('playZip',pull);
+      if(pull>.42)box.dataset.quick='1';
     };
-    stage.onpointermove=e=>{
-      if(!start||busy)return;
-      const amount=Math.min(1,Math.max(0,(start[1]-e.clientY)/86));
-      stage.style.setProperty('--pull',amount);sound('playZip',amount);
-    };
-    stage.onpointerup=e=>{
-      if(!start)return;
-      const dragged=start[1]-e.clientY;start=null;stage.classList.remove('touching');
-      if(dragged>38){take();}
-      else stage.style.setProperty('--pull',0);
-    };
-    stage.onpointercancel=()=>{start=null;stage.style.setProperty('--pull',0);stage.classList.remove('touching')};
+    box.onpointerup=()=>{origin=null;box.style.removeProperty('--pull');box.dataset.quick='1'};
+    box.onpointercancel=()=>{origin=null;box.style.removeProperty('--pull')};
   }
-  function boxScreen(){
-    const gold=currentOffer.type==='gold';
-    const set=gold?currentOffer.keys:[], singles=gold?[]:currentOffer.key.split('+');
-    const info=gold?M.pairs(state).find(o=>o.cards.every(k=>set.includes(k))):null;
-    return `<div class="w-theatre ${gold?'gold':''}">
-      ${sparkles(19)}
-      <div class="w-rim">${act('previous',icon('back'),'w-icon','aria-label="返回"')}${act('rules','奖池规则','w-skip')}</div>
-      <div class="w-theatre-top">${miniTitle(gold?'GOLD EDITION':'WISH EDITION')}
-        <h2>${gold?'合卡 · 金礼盒':'你的心愿礼盒'}</h2>
-        <p>${gold?(info?name(info.main)+' 叠享'+discount(info.rate)+'，再抽第二件优惠':'合卡后再抽第二件优惠'):'两件任选一件，最高享免单'}</p>
+
+  function pearl(key){
+    return `<div class="g-floating-card"><div><b>Drip</b>${fusion(key)}</div><div class="g-dye"></div></div>`;
+  }
+  const burstNodes=()=>'<div class="g-focus-ring"></div><div class="g-sun"></div>';
+  function stageHeader(k,label,sub){
+    return `<div class="g-title">${miniTitle(k)}<h2>${label}</h2><p>${sub}</p></div>`;
+  }
+  function vaultScreen(){
+    const eligible=canOpenGold(),q=deal(),gap=Math.max(0,M.threshold-q.total);
+    const desc=eligible?'已经解锁':!q.lines.length?'下单实付满 $20':gap?'还差 '+fmt(gap)+' 解锁':'本单已满 $20，确认下单后解锁';
+    return `<div class="g-world gold vault">
+      <div class="w-rim">${act('previous',icon('back',20),'w-icon','aria-label="返回"')}${act('rules','中奖概率','w-skip')}</div>
+      <div class="g-scene gold">${burstNodes()}
+        ${stageHeader('MYSTERY GIFT','神秘金礼盒','下一单，抽整单免单')}
+        <div class="g-box-anchor g-large">${chest('gilt')}<em class="g-flash">${icon('spark',34)}</em></div>
       </div>
-      <button type="button" class="w-centre" id="w-open" data-w="draw" aria-label="打开礼盒">
-       <div class="w-rays"></div>
-       <div class="w-float-set">${gold?set.map(k=>printThumb(k,lookup(k))).join(''):singles.map(k=>photo(k)).join('')}</div>
-       <div class="w-fall">${chest()}<div class="w-ray-point">${icon('spark',37)}</div></div>
-       <div class="w-dust"></div>
-       <div class="w-unveil-burst"></div>
-      </button>
-      <div class="w-theatre-actions">
-        <div class="w-rub">${icon('spark',13)} 轻点或向上滑开盒盖 ${icon('spark',13)}</div>
-        ${launch('draw',gold?'合成并开盒':'免费拆盒','w-champagne')}
-        <div class="w-aux">${gold?'每天限合成 1 次 · 画报永久保留':'今天还可开 '+once()+' 次 · 试玩优惠'}</div>
+      <div class="g-vault-foot">
+        <div class="g-lots"><span>半价</span><strong>免单</strong><span>6 折</span></div>
+        <p>${desc}</p>
+        ${launch(eligible?'gold':!q.lines.length?'pickback':'cart',eligible?'开启金礼盒':!q.lines.length?'去挑选心愿':'去心愿袋  '+fmt(q.total),'w-champagne')}
       </div></div>`;
   }
-  function particles(parent,count=30){
-    if(!parent||motion.matches)return;
-    for(let i=0;i<count;i++){
-      const node=document.createElement('i');
-      node.className='w-scatter';
-      if(i%3===0)node.innerHTML=icon('spark',9+(i%4)*3);
-      else node.classList.add('small');
-      parent.append(node);
-      const angle=-Math.PI*.93+i/(count-1)*.86*Math.PI+(Math.random()-.5)*.14;
-      const r=Math.min(innerWidth,490)*(.31+Math.random()*.32);
-      const x=Math.cos(angle)*r,y=Math.sin(angle)*r;
-      const keys=[];
-      for(let n=0;n<=20;n++){
-        const v=n/20;
-        keys.push({transform:`translate3d(${x*v}px,${y*v+v*v*r*.63}px,0) rotateY(${v*360}deg) rotateZ(${v*(i%2?240:-340)}deg) scale(${.3+Math.sin(v*Math.PI)*1.18})`,opacity:Math.min(v*12,1,(1-v)*3)});
-      }
-      const a=animate(node,keys,740+Math.random()*380,i%6*19,'cubic-bezier(.1,.39,.36,1)');
-      if(a)a.onfinish=()=>node.remove();
-    }
+  function boxScreen(){
+    const p=currentOffer,gold=p.type==='gold';
+    return `<div class="g-world ${gold?'gold':'rose'}">
+      <div class="w-rim"><b>Drip</b></div>
+      <div class="g-scene ${gold?'gold':'rose'}">${burstNodes()}
+        ${stageHeader(gold?'THE GOLDEN BOX':'WISH EDITION',gold?'神秘金礼盒':'心愿礼盒',gold?'下一单 · 免单 / 半价 / 6 折':'揭晓你的专属折扣')}
+        <button id="w-open" aria-label="揭晓礼盒" type="button">
+          ${gold?'<div class="g-halo-core">'+icon('spark',26)+'</div>':pearl(p.key)}
+          <div class="g-box-anchor">${chest(gold?'gilt':'')}<em class="g-flash">${icon('spark',39)}</em></div>
+          <div class="g-glow-flare"></div>
+        </button>
+      </div>
+      <div class="g-wait">${miniTitle(gold?'GOLD EDITION':'DRIP')}<div class="g-loader"><i></i></div></div>
+      </div>`;
   }
+  const wait=ms=>new Promise(resolve=>setTimeout(resolve,motion.matches?0:ms));
   function resumePending(){
-    const p=pending;
-    if(!p)return;
-    if(p.type==='redeem'){take(p);return}
-    showBox(p);take(p);
+    if(!pending)return;
+    if(['redeem','apply'].includes(pending.type)){currentOffer=pending;take(pending)}
+    else showBox(pending,true);
   }
   async function take(retry){
     if(busy||locked)return;
     if(pending&&!retry){resumePending();return}
     const offer=retry||currentOffer;
     if(!offer)return;
-    const old=offer.type==='redeem',gold=offer.type==='gold';
-    if(!ready&&!retry){
-      await refresh();
-      if(!ready){toast('礼盒未连接，请稍后再试');return}
-      if(busy||view!=='ready'&&!old)return;
-    }
-    const act0=retry||{...offer,ticket:makeId(),day:state.day,rev:state.rev};
+    const buy=offer.type==='redeem',gold=offer.type==='gold',applying=offer.type==='apply';
     busy=true;++version;
-    const thisFlight=++flight;
+    if(collecting)await collecting;
+    const token=++flight,act0=retry||{...offer,ticket:makeId(),edition:M.edition,rev:state.rev};
     pending=act0;write('pending',pending);
-    const stage=$('#w-open'),action=root.querySelector('.w-main-cta');
-    if(action){action.disabled=true;action.textContent=old?'核对订单中…':'正在开启…'}
+    const stage=$('#w-open'),action=root.querySelector('[data-w="confirm"]');
+    if(action){action.disabled=true;action.textContent='核对订单中…'}
     root.setAttribute('aria-busy','true');
-    if(!old){stage?.classList.add('charging');sound('playPump');buzz(15)}
-    const wait=ms=>new Promise(resolve=>setTimeout(resolve,motion.matches?0:ms));
+    if(!buy&&!applying){sound('playPump');buzz(15)}
     try{
-      const [res]=await Promise.all([request(act0),wait(old?200:gold?680:380)]);
+      const [res]=await Promise.all([request(act0),wait(applying?165:buy?145:gold?830:585)]);
       const t=res.receipt;
-      if(t?.ticket!==act0.ticket||t.type!==act0.type)throw Error('check');
-      const previous=state;
-      state=res.state;ready=true;receipt=t;anchor=null;
-      pending=null;write('pending',null);
-      if(old){
+      if(t?.ticket!==act0.ticket||t.type!==act0.type)throw Error('核对中');
+      state=res.state;ready=true;receipt=t;
+      if(buy){
         const done=new Set(t.order.lines.map(x=>x.id));
         basket=basket.filter(id=>!done.has(id));included=included.filter(id=>!done.has(id));save();
         sound('playPrizePop','high',22);buzz([18,26,30]);
+      }else if(applying){
+        add([t.card.id]);write('extra',unique([...read('extra',[]),t.card.id]));
+        sound('playDrop',1);buzz(14);
       }else{
-        const fresh=gold?[t.gold.main,...t.gold.others]:t.card.ids;
-        add(fresh);
-        beforeWin=M.quote(previous,included,prices).total;
-        stage?.classList.add('unboxed');
-        sound('playLidBlow');sound('playPrizePop',gold||t.card?.rate>=50?'jackpot':'high',240);
+        stage?.classList.add('gather');
+        await wait(stage?.dataset.quick?55:gold?305:215);
+        stage?.classList.add('unseal');
+        sound('playLidBlow');
+        sound('playPrizePop',gold?'jackpot':'high',gold?286:218);
         buzz([15,24,22]);
-        await wait(185);
-        particles(stage?.querySelector('.w-dust'),gold?42:30);
-        await wait(738);
+        await wait(175);
+        if(stage)Radiance.bloom(stage,.5,.65,gold?2:1);
+        await wait(gold?830:630);
       }
-      if(thisFlight!==flight)return;
-      pile=[];draw(old?'receipt':'win');
+      if(token!==flight)return;
+      pending=null;write('pending',null);
+      pile=[];
+      if(buy)draw('receipt');
+      else if(t.type==='print')selectCard(t.card.key,true);
+      else if(applying&&!choosingAfterDraw){draw('cart');toast(name(t.card.id)+' 已享'+discount(t.card.rate))}
+      else draw('win');
     }catch(e){
-      if(e.status && e.status<500){pending=null;write('pending',null)}
+      if(e.status&&e.status<500){pending=null;write('pending',null)}
       if(!pending){hide();toast(e.message)}
       else {
-        if(action){ action.disabled=false;action.textContent='重试 · 取回原结果' }
-        stage?.classList.remove('charging');
+        if(action){action.disabled=false;action.textContent='取回上次订单'}
+        if(applying){draw('cart');pile=[]}
+        const retryPane=root.querySelector('.g-wait');
+        if(retryPane)retryPane.innerHTML=launch('retry','重试 · 取回原结果','w-champagne')+act('dismiss','稍后再看','g-link');
         toast('连接中断，重试不会重复扣次');
       }
     }finally{
       busy=false;root.removeAttribute('aria-busy');syncView();refresh();
     }
   }
-  function printThumb(key,c){
-    return `<div class="w-mini"><b>Drip</b>${fusion(key)}<strong>${c?discount(c.rate):'画报'}</strong></div>`;
+  function selectCard(key,fromDraw=false){
+    const c=getResult(key);
+    if(!c||c.spent){show('cart');return}
+    cardKey=key;choosingAfterDraw=fromDraw;
+    show('select',!!view&&!fromDraw);
   }
-  function dealLine(l){
-    return `<div class="w-row w-mini-row">${photo(l.id)}<div class="w-grow"><b>${esc(name(l.id))}</b><div class="w-meta">${l.rate?((l.source==='stack'?'合卡叠加':l.source==='gold'?'金礼盒':'画报优惠')+' · '+discount(l.rate)):'黑五价'}</div></div><div class="w-right">${l.saved?'<s>'+fmt(l.price)+'</s>':''}<b>${fmt(l.total)}</b></div></div>`;
+  function unusedRows(){
+    const loose=state.cards.filter(c=>!c.spent&&(!c.id||!basket.includes(c.id)));
+    return loose.map(c=>act('select',icon('card',21)+'<span><b>'+discount(c.rate)+'卡</b>　选择要优惠的商品</span>'+icon('right',17),'w-cartlink','data-key="'+c.key+'"')).join('');
   }
-  function wishTickets(parts,rate,pair){
-    return parts.map(id=>act('anchor',photo(id)+'<strong>'+fmt(prices[id]-M.cut(prices[id],rate))+'</strong><i>'+icon('check',12)+'</i>','w-pivot',`data-id="${id}" aria-label="保留${name(id)}再搭一次" aria-pressed="${id===pair[0]}"`)).join('');
+  function assignTile(id,c){
+    let cost=prices[id]-M.cut(prices[id],c.rate);
+    if(activeGold())cost-=M.cut(cost,state.gold.rate);
+    const chosen=c.id===id;
+    const prev=state.cards.find(x=>x.id===id&&x.key!==c.key&&!x.spent);
+    const marker=prev?'换卡':chosen?'在用':'';
+    return act('assign',`<div>${photo(id)}${marker?'<i class="g-word">'+marker+'</i>':'<i>'+icon('plus',15)+'</i>'}</div>
+      <span>${name(id)}</span><strong>${fmt(cost)}</strong><s>${fmt(prices[id])}</s>`,'w-store-tile','data-id="'+id+'" aria-pressed="'+chosen+'"');
   }
-  function awardScreen(){
-    const r=receipt, gold=!!r.gold;
-    const parts=gold?[r.gold.main,...r.gold.others]:r.card.ids;
-    const offer=gold?r.gold.value:r.card.rate;
-    const validPairs=M.pairs(state);
-    const pair=primaryPlan(), next=validPairs.length?'merge':pair?'remix':'free';
-    const q=deal(),ticket=discount(offer);
-    const caption=gold?'搭配第二件':'任选一件';
-    const primary=gold?name(r.gold.main)+' · 合卡'+discount(r.gold.rate):parts.map(name).join('  /  ');
-    const title=gold?'第二件'+ticket:ticket==='免单'?'单件免单':ticket;
-    const focusPair=pair&&!validPairs.length&&!state.gold && !gold&&!lookup(r.card.key)?.spent;
-    return `<div class="w-award${offer===100?' w-jackpot':''}">
-      <div class="w-win-top">${sparkles(14)}
-        <div class="w-rim"><b>Drip</b>${act('dismiss',icon('close'),'w-icon','aria-label="回到画报"')}</div>
-        <div class="w-ticket">
-          ${miniTitle(gold?'GOLD EDITION':'BLACK FRIDAY')}
-          <div class="w-award-rate">${title}</div>
-          <div class="w-ticket-cap">${gold?primary:caption+' · '+primary}</div>
-          <div class="w-ticket-art${focusPair?' active':''}">${focusPair?wishTickets(parts,offer,pair):parts.map(id=>photo(id)).join('')}</div><div class="w-ticket-line"></div>
-          <div class="w-stamp">${focusPair?'点选想继续降价的那件':icon('check',14)+' 已存入优惠卡册'}</div>
+  function selectScreen(){
+    const c=activeCard();if(!c||c.spent)return cartScreen();
+    const list=unique([...wishes,...c.key.split('+'),...basket,...order]).slice(0,3);
+    return `<div class="g-world rose l-select">
+      <div class="w-rim"><b>Drip</b>${act(pile.length?'previous':'dismiss',icon('close'),'w-icon','aria-label="关闭"')}</div>
+      <div class="g-scene rose">
+        ${burstNodes()}
+        ${stageHeader('WISH EDITION',c.id?'换给哪一件？':'这张卡，给哪件用？','')}
+        <div class="l-ticket-scene">
+          <div class="l-ticket">
+            <div class="l-sheet">${fusion(c.key)}</div>
+            <div class="l-percent"><i>Drip</i><b>${discount(c.rate)}</b><em>任选一件</em></div>
+            <div class="l-lustre"></div>
+          </div>
         </div>
       </div>
-      <div class="w-end-wrap">
-        <div class="w-result-strip"><div><div class="w-meta">心愿袋 · ${included.length} 件</div><span id="w-rolling" data-from="${Math.max(q.total,beforeWin)}" data-to="${q.total}">${fmt(q.total)}</span></div>
-         <div class="w-win-reduction">${beforeWin>q.total?'<b>本盒省 '+fmt(beforeWin-q.total)+'</b>':''}<span>累计省 ${fmt(q.saved)}</span></div></div>
-        <div class="w-meta w-award-info">${gold?'去心愿袋比一比，单买还是带上另一件。':validPairs.length?'两张画报有共同单品，可以叠券再开金礼盒。':pair&&!state.gold?'留下'+name(pair[0])+'再搭一次，就能合卡。':'优惠自动择优，混搭仍不限次数。'}</div>
-        ${next==='merge'?launch('merge',icon('gift',19)+'合卡开金礼盒')+launch('cart','查看心愿袋','w-soft'):launch('cart',gold?'看看多带一件要花多少':'去心愿袋看价格 '+icon('forward',18))+launch(next,next==='remix'?'换一件再搭 · 还可开 '+once()+' 盒':'继续自由混搭','w-soft')}
-      </div>
+      <div class="g-endcard">
+        <div class="g-more-title"><b>点选一件，立享${discount(c.rate)}</b></div>
+        <div class="g-upsell">${list.map(id=>assignTile(id,c)).join('')}</div>
+        ${launch('options','从全部 36 件里挑 '+icon('forward',16),'w-soft')}
+      </div></div>`;
+  }
+  function optionsScreen(){
+    const c=activeCard();if(!c||c.spent)return cartScreen();
+    const list=unique([...wishes,...basket,...order]);
+    return head('选择一件用'+discount(c.rate)+'卡','',true)+`<div class="w-scroll w-lounge g-store">
+      <div class="g-shelf">${list.map(id=>assignTile(id,c)).join('')}</div>
     </div>`;
   }
-  function shine(){
-    const ticket=$('.w-ticket');
-    if(motion.matches||!ticket)return;
-    const spotlight=document.createElement('i');
-    spotlight.className='w-beam';ticket.append(spotlight);
-    let raf;
-    const point=e=>{
-      if(e.pointerType==='mouse'&&e.type==='pointermove'&&!e.buttons)return;
-      if(raf)return;
-      raf=requestAnimationFrame(()=>{
-        raf=0;
-        const box=ticket.getBoundingClientRect();
-        const x=Math.max(-.5,Math.min(.5,(e.clientX-box.x)/box.width-.5));
-        const y=Math.max(-.5,Math.min(.5,(e.clientY-box.y)/box.height-.5));
-        ticket.style.transform=`perspective(930px) rotateX(${-16*y}deg) rotateY(${19*x}deg)`;
-        spotlight.style.background=`radial-gradient(circle at ${(x+.5)*100}% ${(y+.5)*100}%, #fffcea9e, #ffcc6720 28%, transparent 55%)`;
-        spotlight.style.opacity='1';
-        sound('playCardTilt',.5);
+  function showTicket(){
+    const wrap=$('.l-ticket-scene');if(!wrap||motion.matches)return;
+    const el=wrap.querySelector('.l-ticket');
+    lightScene(true);
+    Radiance.bloom($('.l-select .g-scene'),.5,.6,1);
+    animate(wrap,[
+      {opacity:0,transform:'perspective(970px) translateY(62%) scale(.4) rotateX(40deg) rotateY(81deg) rotate(-17deg)'},
+      {opacity:1,transform:'perspective(970px) translateY(-6%) scale(1.055) rotateY(-13deg) rotate(3deg)',offset:.58},
+      {opacity:1,transform:'perspective(970px) scale(.985) rotate(-1deg)',offset:.84},
+      {opacity:1,transform:'none'}],910,0,'cubic-bezier(.22,.62,.21,.97)');
+    animate($('.l-select .g-endcard'),[{transform:'translateY(16%)',opacity:0},{transform:'none',opacity:1}],410,315);
+    let frame;
+    const aim=e=>{
+      if(frame)return;
+      frame=requestAnimationFrame(()=>{
+        frame=0;const rect=wrap.getBoundingClientRect();
+        const dx=Math.min(.5,Math.max(-.5,(e.clientX-rect.x)/rect.width-.5));
+        const dy=Math.min(.5,Math.max(-.5,(e.clientY-rect.y)/rect.height-.5));
+        el.style.setProperty('--rx',(-dy*24)+'deg');el.style.setProperty('--ry',(dx*28)+'deg');
+        el.style.setProperty('--beam',(50+dx*95)+'%');sound('playCardTilt',.4);
       });
     };
-    const settle=()=>{
-      cancelAnimationFrame(raf);raf=0;ticket.style.transform='none';spotlight.style.opacity='0';
+    const rest=()=>{
+      cancelAnimationFrame(frame);frame=null;
+      el.style.removeProperty('--rx');el.style.removeProperty('--ry');el.style.removeProperty('--beam');
     };
-    ticket.onpointermove=point;ticket.onpointerdown=point;
-    ticket.onpointerleave=settle;ticket.onpointerup=settle;ticket.onpointercancel=settle;
-    if(receipt && (receipt.card?.rate===100||receipt.gold?.value===100)){
-      const dust=document.createElement('div');dust.className='w-dust w-shower';ticket.parentElement.append(dust);
-      particles(dust,44);sound('playFanfare','UR',95);
-    }
+    wrap.onpointerdown=aim;wrap.onpointermove=aim;wrap.onpointerup=rest;wrap.onpointerleave=rest;wrap.onpointercancel=rest;
   }
-  function roll(){
-    const node=$('#w-rolling');if(!node||motion.matches)return;
-    const start=performance.now(),a=+node.dataset.from,b=+node.dataset.to;
-    function frame(t){
-      if(!node.isConnected)return;
-      const k=Math.min(1,Math.max(0,(t-start)/880));
-      node.textContent=fmt(Math.round(b+(a-b)*(1-k)**3));
-      if(k<1)requestAnimationFrame(frame);
+  function medallion(g){
+    return `<div class="g-medal" role="img" aria-label="下一单${rateName(g.rate)}">
+      <div class="g-ornament"></div><div class="g-etch"></div><div class="g-coin">
+       <i>Drip</i><b>${rateName(g.rate)}</b><span>NEXT ORDER</span>
+      </div><div class="g-foil"></div>
+      <em>${icon('spark',40)}</em><em>${icon('spark',22)}</em>
+    </div>`;
+  }
+  function awardScreen(){
+    const g=receipt.gold, c=receipt.card, gold=!!g;
+    const line=c?unit(c.id):null;
+    const next=giftKey()?'open':once()?'next':canOpenGold()?'gold':'cart';
+    const total=deal();
+
+    const finale=!gold&&state.cards.length===2&&!state.gold&&!firstOrder();
+    const title=gold?'下一单'+rateName(g.rate):name(c.id);
+    const unlock=gold?'全单自动生效':state.cards.length===1?'第 1 张画报':'第 2 张画报';
+    const art=gold?medallion(g):photo(c.id,'g-product');
+    return `<div class="g-world g-result ${gold?'gold':'rose'} ${finale?'g-encore':''}">
+     <div class="w-rim"><b>Drip</b>${act('dismiss',icon('close'),'w-icon','aria-label="关闭"')}</div>
+     <div class="g-scene ${gold?'gold':'rose'}">${burstNodes()}
+       ${stageHeader(gold?'GOLD EDITION':unlock,title,gold?unlock:'')}
+       <div class="g-prize-object">${art}</div>
+       ${gold?'':`<div class="g-sale-line"><s>${fmt(line.price)}</s><strong id="w-rolling" data-from="${line.price}" data-to="${line.total}">${fmt(line.total)}</strong><b>${discount(c.rate)}</b></div>`}
+       ${finale?`<div class="g-reprise gold g-scene">
+         ${burstNodes()}${stageHeader('MYSTERY GIFT','神秘金礼盒','本单满 $20，抽下一单大奖')}
+         <button type="button" data-w="cart" class="g-box-anchor g-large" aria-label="前往心愿袋解锁金礼盒">${chest('gilt')}<em class="g-flash">${icon('spark',39)}</em></button>
+         <div class="g-lots"><span>半价</span><strong>免单</strong><span>6 折</span></div>
+       </div>`:''}
+     </div>
+     <div class="g-endcard">
+      ${gold?`<div class="g-more-title"><b>下一单到手价</b>${act('store','看全部 '+icon('right',14))}</div>
+        <div class="g-upsell">${bestPicks().slice(0,3).map(id=>offerTile(id,'instant')).join('')}</div>
+        ${launch('store',(g.rate===100?'去挑免单好物':'按'+rateName(g.rate)+'挑下一单 ')+icon('forward',17),'g-primary')}`:
+       `<div class="g-recap">${finale?`<div class="l-souvenir">${photo(c.id)}<b>${name(c.id)}</b><s>${fmt(line.price)}</s><strong>${fmt(line.total)}</strong></div>`:
+         `<span>${icon('check',14)} 已省 ${fmt(line.saved)}</span>${act('cart','心愿袋 '+fmt(total.total)+icon('right',15))}`}</div>
+        ${launch(next,next==='open'?'开启下一盒':next==='next'?'再集一张，免费开第二盒':next==='gold'?'开启神秘金礼盒':'去心愿袋 · '+fmt(total.total),'g-primary')}
+        ${act('free','继续自由混搭','g-link')}`}
+     </div></div>`;
+  }
+  function celebrate(){
+    const gold=!!receipt.gold,node=$('#w-rolling');
+    lightScene(true);const p=$('.g-prize-object');
+    const finale=$('.g-reprise');
+    if(finale){
+      const lead=motion.matches?0:2060;
+      setTimeout(()=>{
+        if(!finale.isConnected||view!=='win')return;
+        const parent=finale.parentElement;
+        Radiance.clear(parent);
+        finale.classList.add('rise');
+        finale.parentElement.parentElement.classList.add('l-grand-focus');
+        Radiance.orbit(finale,'gold');
+        if(!motion.matches){
+          sound('playFanfare','SSR',430);
+          setTimeout(()=>{if(finale.isConnected)Radiance.bloom(finale,.5,.65,1.1)},405);
+        }
+      },lead);
     }
+    if(motion.matches)return;
+    const s=$('.g-scene');Radiance.bloom(s,.5,.55,gold?2:1);
+    animate(p,[{opacity:0,transform:'perspective(850px) translateY(42%) rotateY(-70deg) rotateZ(-8deg) scale(.43)'},{opacity:1,transform:'perspective(850px) translateY(-3%) rotateY(6deg) rotateZ(2deg) scale(1.04)',offset:.75},{transform:'none'}],gold?890:690);
+    animate($('.g-endcard'),[{opacity:0,transform:'translateY(21px)'},{opacity:1,transform:'none'}],409,270);
+    if(gold){sound('playFanfare','UR',160);buzz([20,45,24]);return}
+    if(!node)return;
+    const start=performance.now()+160,a=+node.dataset.from,b=+node.dataset.to;
+    const frame=now=>{
+      if(!node.isConnected)return;
+      const u=Math.min(1,Math.max(0,(now-start)/780));
+      node.textContent=fmt(Math.round(b+(a-b)*(1-u)**3));
+      if(u<1)requestAnimationFrame(frame);
+      else{animate(node,[{scale:1},{scale:1.11,offset:.5},{scale:1}],365);sound('playTallyTick',2)}
+    };
     requestAnimationFrame(frame);
   }
-
-  function cardScreen(){
-    const pairs=M.pairs(state);
-    const lead=state.gold, tickets=state.cards;
-    const cards=tickets.map(c=>{
-      const [a,b]=c.ids;
-      return `<div class="w-voucher ${c.spent?'used':''}">${printThumb(c.key,c)}
-          <div class="w-grow"><div class="w-meta">${c.spent?'已使用':'两件任选一件'}</div>
-          <h3>${discount(c.rate)}</h3>
-          <p>${name(a)} × ${name(b)}</p>
-          <div class="w-pair-actions">${act('again','再搭这组','','data-key="'+c.key+'"')}${!c.spent?act('use','放入心愿袋','','data-key="'+c.key+'"'):''}</div></div>
-        </div>`;
-    }).join('');
-    const pairsList=pairs.map((p,i)=>`<div class="w-combo">
-     <div class="w-gloss-pair">${printThumb(p.cards[0],lookup(p.cards[0]))}${icon('plus',22)}${printThumb(p.cards[1],lookup(p.cards[1]))}</div>
-     <div><h3>${name(p.main)} · ${discount(p.rate)}</h3>
-     <p>保留两张画报，合卡再抽第二件优惠</p></div>
-     ${act('link',icon('gift',20)+'合卡开金盒','w-main-cta w-champagne','data-plan="'+i+'"')}
-    </div>`).join('');
-    const perk=lead?`<div class="w-combo"><h3>第二件${discount(lead.value)}${lead.spent?' · 已使用':''}</h3><p>与${name(lead.main)}同购</p>
-      <div class="w-offers">${lead.others.map(id=>act('plus-two',photo(id)+'<b>'+name(id)+'</b><span>'+fmt(prices[id]-M.cut(prices[id],lead.value))+'</span>','','data-id="'+id+'" '+(lead.spent?'disabled':''))).join('')}</div></div>`:'';
-    const plans=primaryPlan();
-    return head('我的优惠卡',act('rules','规则'),!!pile.length)+
-     `<div class="w-scroll w-lounge">
-      ${pairsList}${perk}
-      <div class="w-divider">今日已开 ${tickets.length} / 3 ${act('history','订单记录 '+icon('right',14))}</div>
-      ${cards||`<div class="w-empty">${chest('w-idle')}<h3>等你开第一盒</h3><p>混搭出一张画报，就能为它抽一次优惠。</p></div>`}
-      ${tickets.length?'<p class="w-desc">同一件单品出现在两张不同的优惠卡上，就能叠券开金盒。每天可合一次。</p>':''}
-     </div><div class="w-bottom w-column">${pending?launch('retry','核对上次结果'):plans&&once()&&!pairs.length&&!lead?launch('remix','留住'+name(plans[0])+'再搭一件'):!tickets.length?launch('mixwishlist','去混搭'):launch('cart','查看心愿袋 '+fmt(deal().total))}</div>`;
+  function bestPicks(){
+    const rest=unique([...wishes,...basket,...order]);
+    return [...rest.filter(id=>!alreadyOrdered(id)),...rest.filter(alreadyOrdered)];
   }
-  function compare(g){
-    const one=M.quote(state,[g.main],prices);
-    const variants=[null,...g.others].map(id=>{
-      const picked=id?[g.main,id]:[g.main];
-      const on=picked.length===included.length&&picked.every(k=>included.includes(k));
-      const offer=M.quote(state,picked,prices);
-      const delta=offer.total-one.total;
-      return act('compare',photo(id||g.main)+'<span>'+(id?'+ ':'')+name(id||g.main)+'</span><b>'+(id?(delta?'多付 '+fmt(delta):'加购免单'):'只买 '+fmt(one.total))+'</b><i>'+icon('check',12)+'</i>','w-variant',`data-id="${id||g.main}" aria-pressed="${on}"`);
-    }).join('');
-    return `<div class="w-comparison"><div class="w-compare-top">${icon('gift',18)}<b>${name(g.main)}，搭哪件？</b></div>
-      <div class="w-options">${variants}</div></div>`;
+  function offerTile(id,mode){
+    const q=unit(id), yes=included.includes(id),toggle=mode==='store-pick';
+    return act(mode,`<div>${photo(id)}<i>${icon(yes&&toggle?'check':'plus',15)}</i></div><span>${name(id)}</span><strong>${q.total?fmt(q.total):'免单'}</strong>${q.saved?'<s>'+fmt(q.price)+'</s>':''}`,'w-store-tile',`data-id="${id}" aria-pressed="${yes&&toggle}"`);
   }
-  function withinBudget(q){
-    if(!q.saved||!included.length||included.length>5)return '';
-    const picked=read('within',null);
-    if(picked&&picked.day===state.day&&included.includes(picked.id)&&picked.base>=q.total&&M.pair(included)===picked.cart){
-      return `<section class="w-bonus-rack"><h3>已带上${name(picked.id)}</h3><p>原预算 ${fmt(picked.base)}，现在 ${included.length} 件合计 ${fmt(q.total)}。</p></section>`;
-    }
-    const rest=unique([...wishes,...basket,...order]).filter(id=>!included.includes(id));
-    const possible=rest.map(id=>({id,q2:M.quote(state,[...included,id],prices)})).filter(x=>x.q2.total<=q.base);
-    if(!possible.length)return '';
-    const range=possible.slice(0,6);
-    return `<section class="w-bonus-rack"><h3>同样预算，还能带一件</h3>
-      <p>${q.lines.length} 件原合计 ${fmt(q.base)}，加上任一件也不超出</p>
-      <div class="w-more">${range.map(({id,q2})=>act('fit',photo(id)+'<b>'+name(id)+'</b><span>共 '+fmt(q2.total)+icon('plus',13)+'</span>','','data-id="'+id+'"')).join('')}</div></section>`;
+  function storeScreen(){
+    const q=deal(),list=bestPicks();
+    return head(activeGold()?'下一单'+rateName(state.gold.rate):'挑选单品',act('cart',icon('bag',21)+' '+included.length),!!pile.length)+
+      `<div class="w-scroll w-lounge g-store">${activeGold()?'<div class="g-strip">'+icon('gift',20)+' 已显示下一单到手价</div>':''}<div class="g-shelf">${list.map(id=>offerTile(id,'store-pick')).join('')}</div></div>
+      <div class="w-bottom"><div class="w-total">已选 ${included.length} 件<strong>${fmt(q.total)}</strong></div>${launch('cart','查看心愿袋 '+icon('forward',17))}</div>`;
+  }
+  function lineHtml(id,line,canEdit=false){
+    const current=line||unit(id);
+    const label=current.goldSaved?'金礼盒价':current.rate?discount(current.rate)+' · 已生效':'黑五价';
+    const card=canEdit&&state.cards.find(c=>c.id===id&&!c.spent);
+    const edit=card?act('select',discount(card.rate)+' · 换商品 '+icon('swap',13),'g-change-card','data-key="'+card.key+'"'):null;
+    return `<div class="w-itemline">${canEdit?act('toggle',icon('check',14),'w-toggle',`data-id="${id}" aria-pressed="${!!line}" aria-label="选择${name(id)}"`):''}
+       <div class="w-bag-pic">${photo(id)}</div>
+       <div class="w-grow"><b>${name(id)}</b><div class="w-meta">${edit||(line?label:'暂不结算')}</div></div>
+       <div class="g-actual"><b>${fmt(current.total)}</b>${current.saved?'<s>'+fmt(current.price)+'</s>':''}</div>
+       ${canEdit?act('remove',icon('bin',16),'w-rmv',`data-id="${id}" aria-label="移除${name(id)}"`):''}</div>`;
   }
   function cartScreen(){
-    const q=deal(), g=state.gold,merge=M.pairs(state);
-    const tentative=new Map(q.lines.map(l=>[l.id,l]));
-    const lines=basket.map(id=>{
-      const line=tentative.get(id),active=!!line;
-      const applied=line?.source;
-      const benefit={stack:'合卡叠加',gold:'金礼盒',print:'画报优惠'}[applied];
-      return `<div class="w-itemline">
-        ${act('toggle',icon('check',14),'w-toggle',`data-id="${id}" aria-pressed="${active}" aria-label="选择${name(id)}"`)}
-        <div class="w-bag-pic">${photo(id)}</div>
-        <div class="w-grow"><b>${name(id)}</b>
-         <div class="w-meta">${benefit?benefit+' · '+discount(line.rate):active?'黑五价':'暂不结算'}</div>
-         <span class="w-pricing">${fmt(line?.total??prices[id])}${line?.saved?'<s>'+fmt(prices[id])+'</s>':''}</span>
-        </div>${act('remove',icon('bin',18),'w-rmv',`data-id="${id}" aria-label="移除${name(id)}"`)}</div>`;
-    }).join('');
-    const first=primaryPlan();
-    let nudge='';
-    if(merge.length)nudge=act('merge',icon('gift',23)+'<span><b>可以合卡了</b> 叠加折扣，再抽第二件优惠</span>'+icon('right',18),'w-cartlink');
-    else if(g&&!g.spent){
-      nudge=compare(g);
-    }else if(first&&once()&&!g) nudge=act('remix',icon('gift',22)+'<span>再搭一次，解锁合卡和金礼盒</span>'+icon('right',17),'w-cartlink');
-    const suggestion=unique([...wishes,...order]).filter(id=>!basket.includes(id)).slice(0,9);
-    const budgetOffer=withinBudget(q);
-    return head('我的心愿袋',act('deck','优惠卡 '+state.cards.length),!!pile.length)+
-     `<div class="w-scroll w-lounge">
-       <div class="w-bag-hero">${miniTitle('WISH LIST')}<div class="w-saved"><span>${q.saved?'已省':'已选'}</span>${q.saved?fmt(q.saved):q.lines.length+' 件'}</div>
-       <div>${q.saved?'已自动选用最优惠的组合':'开礼盒，让喜欢的单品降价'}</div></div>
-       ${nudge}
-       <div class="w-divider">${act('all',icon('check',16)+' 选择全部 · '+basket.length,'w-all',`aria-pressed="${basket.length>0&&q.lines.length===basket.length}"`)}${act('choose','换心愿 '+icon('swap',15))}</div>
-       ${lines||'<div class="w-empty w-empty-bag">挑一件喜欢的，加入心愿袋吧。</div>'}
-       ${budgetOffer||`<div class="w-divider">再挑一件${act('history','订单记录'+icon('right',14))}</div>
-       <div class="w-more">${suggestion.map(id=>act('plus',photo(id)+'<b>'+name(id)+'</b><span>'+fmt(prices[id])+icon('plus',15)+'</span>','','data-id="'+id+'"')).join('')}</div>`}
-       ${budgetOffer?act('history','订单记录 '+icon('right',15),'w-history-link'):''}
-       <p class="w-desc">仅供试玩，金额均为美元。结算的是单品，融合画报可免费收藏。</p>
-     </div>
-     <div class="w-bottom"><div class="w-total">${q.saved?'<s>'+fmt(q.base)+'</s>':'已选 '+q.lines.length+' 件'}<strong>${fmt(q.total)}</strong></div>${launch(pending?'retry':included.length?'review':'choose',pending?'核对上次结果':included.length?'模拟结算 '+icon('forward',17):'去挑选')}</div>`;
+    const q=deal(),gap=M.threshold-q.total,eligible=canOpenGold();
+    const chosen=new Map(q.lines.map(l=>[l.id,l]));
+    const rows=basket.map(id=>lineHtml(id,chosen.get(id),true)).join('');
+    const topup=!state.gold&&!eligible&&gap>0&&q.lines.length>0;
+    const extra=bestPicks().filter(id=>!included.includes(id)&&(!topup||unit(id).total>=gap)).slice(0,9);
+    if(topup)extra.sort((a,b)=>unit(a).total-unit(b).total);
+    const more=extra.length?`<div class="w-divider">${topup?'任选一件，即满 $20':'再逛逛'}${act('store','全部单品 '+icon('right',14))}</div>
+      <div class="g-scroll-items">${extra.map(id=>offerTile(id,'plus')).join('')}</div>`:'';
+    const route=pending?'retry':eligible?'gold':included.length?'review':'store';
+    const cta=pending?'核对上次结果':eligible?'开金盒，享下一单优惠':included.length?'去结算 '+icon('forward',17):'去选商品';
+    return head('心愿袋',act('history','订单记录'),!!pile.length)+
+      `<div class="w-scroll w-lounge g-cart-body">
+       ${goldBar('cart')}
+       ${unusedRows()}
+       ${giftKey()?act('open',icon('gift',20)+'<span>画报已收集，先开免费礼盒</span>'+icon('right',17),'w-cartlink'):''}
+       <div class="w-divider">${act('all',icon('check',16)+' 全选 · '+basket.length,'w-all',`aria-pressed="${basket.length>0&&q.lines.length===basket.length}"`)}${act('store','挑选商品 '+icon('plus',15))}</div>
+       ${rows||'<div class="w-empty w-empty-bag">还没有选中的商品</div>'}
+       ${more}
+       ${act('rules','查看活动规则','g-link g-mut')}
+      </div>
+      <div class="w-bottom"><div class="w-total">${q.saved?'已省 '+fmt(q.saved):'已选 '+q.lines.length+' 件'}<strong>${fmt(q.total)}</strong></div>${launch(route,cta)}</div>`;
   }
   function orderBlock(q){
-    return `<div class="w-lines">${q.lines.map(l=>dealLine(l)).join('')}</div>
-     <div class="w-subtotal"><span>商品小计</span><b>${fmt(q.base)}</b></div>
-     <div class="w-subtotal"><span>优惠抵扣</span><b>− ${fmt(q.saved)}</b></div>
-     <div class="w-subtotal final"><span>模拟实付</span><strong>${fmt(q.total)}</strong></div>`;
+    return `<div class="w-lines">${q.lines.map(l=>lineHtml(l.id,l)).join('')}</div>
+      <div class="w-subtotal"><span>商品小计</span><b>${fmt(q.base)}</b></div>
+      ${q.wishSaved?'<div class="w-subtotal"><span>心愿礼盒</span><b>− '+fmt(q.wishSaved)+'</b></div>':''}
+      ${q.goldRate?'<div class="w-subtotal g-gold-saved"><span>金礼盒 · '+rateName(q.goldRate)+'</span><b>− '+fmt(q.goldSaved)+'</b></div>':''}
+      <div class="w-subtotal final"><span>实付</span><strong>${fmt(q.total)}</strong></div>`;
   }
-  let review=null;
   function reviewScreen(){
-    const q=deal();review={type:'redeem',ids:included.slice(),total:q.total,rev:state.rev,day:state.day};
-    return head('核对订单','',true)+`<div class="w-scroll w-lounge">${orderBlock(q)}<p class="w-desc">确认后，本次用到的优惠会标为已用。画报始终保留。试玩不会扣款或发货。</p></div>
-    <div class="w-bottom">${launch('confirm','确认模拟下单 · '+fmt(q.total))}</div>`;
+    const q=deal();review={type:'redeem',ids:included.slice(),total:q.total,rev:state.rev,edition:M.edition};
+    return head('核对订单','',true)+`<div class="w-scroll w-lounge">${!firstOrder()&&!state.gold?goldBar('review'):''}${orderBlock(q)}</div>
+      <div class="w-bottom">${launch('confirm','确认下单 · '+fmt(q.total))}</div>`;
   }
   function orderScreen(){
-    const q=receipt.order;
+    const q=receipt.order, unlocked=canOpenGold();
+    if(unlocked)return `<div class="g-world gold vault">
+      <div class="w-rim"><b>Drip</b>${act('dismiss',icon('close'),'w-icon','aria-label="关闭"')}</div>
+      <div class="g-scene gold">${burstNodes()}${stageHeader('ORDER CONFIRMED','金礼盒已解锁','本单实付 '+fmt(q.total))}
+      <button type="button" class="g-box-anchor g-large" data-w="gold" aria-label="开启金礼盒">${chest('gilt')}<em class="g-flash">${icon('spark',38)}</em></button></div>
+      <div class="g-vault-foot"><div class="g-lots"><span>半价</span><strong>免单</strong><span>6 折</span></div>
+      ${launch('gold','开金礼盒，抽下一单优惠','w-champagne')}
+      ${act('history','查看本单明细','g-link')}</div></div>`;
     return head('心愿账单',act('history','订单记录'))+
-     `<div class="w-scroll w-lounge"><div class="w-bag-hero is-order">${sparkles(9)}${miniTitle('DRIP · BLACK FRIDAY')}<h2>模拟下单成功</h2><div class="w-saved">${q.saved?'省下 '+fmt(q.saved):fmt(q.total)}</div><div>本次体验不扣款、不发货</div></div>
-      ${orderBlock(q)}<p class="w-desc">${state.day}　№ ${String(q.seq).padStart(2,'0')}</p></div>
+      `<div class="w-scroll w-lounge"><div class="w-bag-hero is-order">${sparkles(9)}${miniTitle('DRIP · BLACK FRIDAY')}<h2>下单成功</h2><div class="w-saved">${q.goldRate?'金盒已省 '+fmt(q.goldSaved):'实付 '+fmt(q.total)}</div></div>
+      ${orderBlock(q)}<p class="w-desc">订单 № ${String(q.seq).padStart(2,'0')}</p></div>
       <div class="w-bottom">${launch('free','回到混搭秀场')}</div>`;
   }
   function historyScreen(){
-    return head('今日订单','',true)+`<div class="w-scroll w-lounge">
-      ${state.orders.slice().reverse().map(o=>'<div class="w-history-block"><div class="w-divider">模拟订单 № '+o.seq+'<span>'+state.day+'</span></div>'+orderBlock(o)+'</div>').join('')||'<div class="w-empty">还没有模拟订单</div>'}</div>`;
+    return head('订单','',true)+`<div class="w-scroll w-lounge">
+      ${canOpenGold()?goldBar('cart'):''}${state.orders.slice().reverse().map(o=>'<div class="w-history-block"><div class="w-divider">订单 № '+o.seq+'<span>'+M.day(o.time)+'</span></div>'+orderBlock(o)+'</div>').join('')||'<div class="w-empty">还没有订单</div>'}</div>`;
   }
   function rulesScreen(){
-    const table=type=>'<div class="w-rates">'+M.tiers[type].map(([rate,p])=>'<div><b>'+discount(rate)+'</b><span>'+p+'%</span></div>').join('')+'</div>';
-    return head('礼盒与优惠规则','',!!pile.length)+`<div class="w-scroll w-lounge w-rules-copy">
-       <h3>免费选心愿，混搭不限次</h3>
-       <p>选 3 件放入心愿袋，前两件自动入包。也可以先自由混搭。每次只选两件不同的单品。每天北京时间零点刷新礼盒、优惠及模拟订单，已收藏的画报保留在本机。</p>
-       <h3>心愿礼盒 · 今日剩 ${once()} 次</h3>
-       <p>每张不同配方的画报每天可开 1 次，每天共 3 次。每盒一张优惠卡，限当日，在这两件单品中任选一件使用。九折即减原价的 10%。分数、卡牌稀有度和皮包不改变概率。</p>${table('print')}
-       <h3>金礼盒 · ${state.gold?'今天已开':'每天 1 次'}</h3>
-       <p>两张未使用的优惠卡有共同单品时，可合卡一次。共同单品的减免比例相加，最高免单。买这件时，另两件搭档可任选一件享金礼盒优惠。</p>${table('gold')}
-       <h3>结算自动择优</h3><p>除合卡外，每件只用一份优惠。结算时会在叠券与分开使用间选总价最低的方案。只有用到的券会核销。确认订单后不能重复使用。</p>
-       <h3>试玩说明</h3><p>这是模拟活动，抽盒全程免费，不收款、不发货，优惠不可兑换。${offline?'商品与价格为独立演示数据，进度仅存于当前浏览器。':'优惠回执由本机演示服务保存。'}</p>
-       <a class="w-credit" href="assets/music/CREDITS.txt" target="_blank" rel="noopener">音乐署名 ↗</a>
-       ${!offline?'<a class="w-credit" href="?classic=1">进入经典活动 ↗</a>':''}
-      </div>`;
+    const rates=type=>'<div class="w-rates">'+M.tiers[type].map(([r,p])=>'<div><b>'+rateName(r)+'</b><span>'+p+'%</span></div>').join('')+'</div>';
+    return head('活动规则','',true)+`<div class="w-scroll w-lounge w-rules-copy">
+      <h3>集 2 张，免费开 2 盒</h3><p>本场前两张不同的混搭画报，各解锁一次免费抽奖。开盒后自选一件商品用卡，跟混搭原料无关。下单前可换商品，每件用一张卡。画报一直保留，之后可以继续自由混搭。</p>${rates('print')}
+      <h3>实付满 $20，开神秘金礼盒</h3><p>任一笔订单实付满 20 美元，即可解锁一次金礼盒。本场限一次，优惠自动用于开盒后的下一单。</p>${rates('gold')}
+      <h3>下单时自动减</h3><p>先算每件心愿价，再对下一单内的每件商品应用同一金盒折扣，减免按美分四舍五入。结算只使用本单生效的优惠。</p>
+      <p>体验版不收款、不发货，优惠不可兑换。</p>
+      <a class="w-credit" href="assets/music/CREDITS.txt" target="_blank" rel="noopener">音乐署名 ↗</a>
+      ${!offline?'<a class="w-credit" href="?classic=1">经典活动 ↗</a>':''}
+     </div>`;
   }
+
   function run(el){
     if(!el||locked||busy)return;
     const a=el.dataset.w,id=el.dataset.id;
-    if(!['draw','pickit','section','start','confirm'].includes(a))sound('playSelect');
-    switch(a) {
-      case 'skip': if(!started){write('started',state.day);started=true}back(); break;
+    if(!['pickit','section','start','confirm','gold','open'].includes(a))sound('playSelect');
+    switch(a){
+      case 'skip':write('started',M.edition);started=true;back();break;
       case 'dismiss':hide();break;
       case 'previous':back();break;
-      case 'rules':show('rules',true);break;
+      case 'rules':show('rules',!!view);break;
+      case 'history':show('history',!!view);break;
       case 'choose':pick();break;
-      case 'history':show('history',true);break;
+      case 'pickback':if(pile.at(-1)==='pick')back();else pick();break;
       case 'pickit':selectWish(el);break;
       case 'section':{
         filter=el.dataset.cat;
         $$('.w-tab').forEach(t=>t.setAttribute('aria-pressed',String(t===el)));
-        el.scrollIntoView({block:'nearest',inline:'nearest',behavior:motion.matches?'instant':'smooth'});
         const grid=$('.w-picks');grid.innerHTML=tiles();grid.scrollTop=0;bind(grid);refine();sound('playSelect');break;
       }
       case 'fill':fill();break;
       case 'start':start();break;
-      case 'mixwishlist':if(wishes.length>=2)goPair(wishes.slice(0,2));else pick();break;
       case 'free':goPair(null);break;
-      case 'again':goPair(el.dataset.key.split('+'));break;
-      case 'use':add(el.dataset.key.split('+'));show('cart',true);break;
+      case 'next':nextCard();break;
       case 'product':add([id]);write('extra',unique([...read('extra',[]),id]));show('cart');break;
-      case 'deck':show('deck',!!view&&view!=='cart');break;
-      case 'cart':show('cart',!!view&&view!=='deck');break;
-      case 'toggle':
-        included=included.includes(id)?included.filter(k=>k!==id):[...included,id];save();draw('cart',false);break;
+      case 'album':api.album();break;
+      case 'vault':show('vault',!!view);break;
+      case 'cart':show('cart',!!view&&!['vault','store','history'].includes(view));break;
+      case 'store':show('store',!!view&&view!=='cart');break;
+      case 'store-pick':{
+        if(included.includes(id))included=included.filter(k=>k!==id);
+        else{add([id]);write('extra',unique([...read('extra',[]),id]));buzz(9)}
+        save();draw('store',false);break;
+      }
+      case 'instant':case 'plus':{
+        add([id]);write('extra',unique([...read('extra',[]),id]));buzz(9);
+        if(a==='instant')show('cart',true);else{draw('cart',false);toast('已加入'+name(id))}
+        break;
+      }
+      case 'toggle':included=included.includes(id)?included.filter(k=>k!==id):[...included,id];save();draw('cart',false);break;
       case 'all':included=included.length===basket.length?[]:basket.slice();save();draw('cart',false);break;
-      case 'remove':
-        basket=basket.filter(k=>k!==id);included=included.filter(k=>k!==id);save();draw('cart',false);break;
-      case 'fit':{
-        const q=deal(),check=M.quote(state,[...included,id],prices);
-        if(check.total>q.base){toast('价格已变化，请核对');draw('cart',false);break}
-        add([id]);write('extra',unique([...read('extra',[]),id]));
-        write('within',{day:state.day,base:q.base,id,cart:M.pair(included)});
-        draw('cart',false);
-        toast('已加入'+name(id)+'，合计 '+fmt(check.total));buzz(10);
-        break;
+      case 'remove':basket=basket.filter(k=>k!==id);included=included.filter(k=>k!==id);save();draw('cart',false);break;
+      case 'select':selectCard(el.dataset.key||waitingCard()?.key);break;
+      case 'options':scrolls.options=0;show('options',true);break;
+      case 'assign':{
+        const c=activeCard();
+        if(!c||c.spent){show('cart');break}
+        currentOffer={type:'apply',key:c.key,id};take();break;
       }
-      case 'plus':case 'compare':case 'plus-two':{
-        const same=a==='plus'?[id]:unique([state.gold.main,id]);
-        if(a!=='plus')included=[];
-        add(same);write('extra',unique([...read('extra',[]),...same]));
-        if(view==='cart'){draw('cart',false);animate($('.w-total strong'),[{transform:'translateY(3px)',opacity:.35},{transform:'none',opacity:1}],300)}
-        else show('cart',true);
-        break;
-      }
-      case 'merge':if(M.pairs(state).length===1)showBox({type:'gold',keys:M.pairs(state)[0].cards});else show('deck',true);break;
-      case 'link':{const p=M.pairs(state)[+el.dataset.plan];if(p)showBox({type:'gold',keys:p.cards});else show('deck');break}
-      case 'draw':take();break;
+      case 'collect':collect().then(()=>{if(!ready)toast('未连接，请稍后重试');else if(giftKey())openFree()});break;
+      case 'open':openFree();break;
+      case 'gold':openGold();break;
       case 'review':if(included.length)show('review',true);break;
-      case 'confirm':if(pending)resumePending();else if(review?.rev!==state.rev||review?.day!==state.day){draw('review');toast('优惠有更新，请重新核对')}else{currentOffer=review;take()}break;
-      case 'anchor':anchor=id;{
-        const pair=primaryPlan();if(!pair)break;
-        $$('.w-pivot').forEach(k=>k.setAttribute('aria-pressed',String(k.dataset.id===id)));
-        $('.w-award-info').textContent='留下'+name(pair[0])+'再搭一次，就能合卡。';
-        animate(el,[{transform:'scale(.94)'},{transform:'scale(1.04)',offset:.77},{transform:'none'}],320);
-      }break;
-      case 'remix':goPair(primaryPlan());break;
+      case 'confirm':if(pending)resumePending();else if(review?.rev!==state.rev){draw('review');toast('价格已更新，请重新核对')}else{currentOffer=review;take()}break;
       case 'retry':resumePending();break;
     }
     syncView();
@@ -4717,7 +5476,7 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     layer.innerHTML='<div id="w-panes"></div><div id="w-toast" role="status"></div>';
     document.body.append(layer);root=$('#w-panes');
     layer.addEventListener('cancel',e=>{
-      e.preventDefault();if(!busy&&!locked){if(view==='pick'){write('started',state.day);started=true}back()}
+      e.preventDefault();if(!busy&&!locked){if(view==='pick'){write('started',M.edition);started=true}back()}
     });
     document.addEventListener('click',e=>{
       const el=e.target.closest('[data-w]');
@@ -4727,32 +5486,36 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     $('#openPrizeBtn').onclick=openFromCard;
     $('#todayPair').onclick=()=>{
       const keys=Object.keys(DRIP_RECIPES.FUSIONS_MAP).sort();
-      goPair(keys[(Math.floor(Date.parse(state.day)/86400000)*137)%keys.length].split('+'));
+      goPair(keys[(Math.floor(Date.parse(M.day(Date.now()))/86400000)*137)%keys.length].split('+'));
     };
     const updateDaily=()=>{
       const keys=Object.keys(DRIP_RECIPES.FUSIONS_MAP).sort();
-      $('#todayPair').textContent='今日搭配　'+keys[(Math.floor(Date.parse(state.day)/86400000)*137)%keys.length].split('+').map(name).join(' × ')+'　›';
+      $('#todayPair').textContent='今日搭配　'+keys[(Math.floor(Date.parse(M.day(Date.now()))/86400000)*137)%keys.length].split('+').map(name).join(' × ')+'　›';
     };
     syncView();updateDaily();
+    warm('gold-box');
+    setTimeout(()=>warm('coupon','limelight'),450);
+    setTimeout(()=>warm('medal'),1450);
     if(firstPick&&!pending)pick();
+    if(read('toCollect',[]).length)collect();
     $('#wish-splash')?.remove();
     refresh().then(updateDaily);
     window.addEventListener('focus',()=>{if(!busy)refresh().then(updateDaily)});
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh().then(updateDaily)});
     window.addEventListener('online',refresh);
     window.addEventListener('storage',e=>{if(e.key===namespace+'ledger')refresh()});
-    setInterval(()=>{if(!document.hidden&&!busy&&state.day!==M.day(Date.now()))refresh().then(updateDaily)},12000);
+    setInterval(()=>{if(!document.hidden&&!busy&&read('toCollect',[]).length)collect()},12000);
     if('serviceWorker' in navigator && offline && location.protocol==='https:'){
       window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}),{once:true});
     }
   }
-  window.Club={init,refresh,fusion(key){hot=key;refresh()},heading(){}};
+  window.Club={init,refresh,fusion(key){hot=key;enterKey=state.prints.length<2&&!state.prints.includes(key)?key:null;rememberPrint(key)},heading(){}};
   window.Wish={
     wire(a){api=a},
     catalog(items){return wishes.length?[...wishes.map(k=>product[k]),...items.filter(it=>!wishes.includes(it.id))]:items},
     slots(a,b){if(a&&b&&!hinted)startGuide();else stopHint()},
     stopHint(){stopHint();hinted=true;write('hinted',true)},
-    revealed:reveal,resetRound(){latestArt=null;hot='';stopHint()},
+    revealed:reveal,resetRound(){activeReveal++;latestArt=null;hot='';stopHint()},
     get onTop(){return !!view}
   };
 })();
@@ -5755,7 +6518,7 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
       const canEnd=f>=.36;
       if(grip.canEnd!==canEnd){
         grip.canEnd=canEnd;
-        document.getElementById('mixNote').textContent=canEnd?'松手出新款':'轻划拉链，或轻点包扣';
+        document.getElementById('mixNote').textContent=window.Wish?'混搭':(canEnd?'松手出新款':'轻划拉链，或轻点包扣');
       }
       if(state.pressure>=.965){
         grip=null;settleZip(1);

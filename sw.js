@@ -3,7 +3,7 @@
 const base = self.registration.scope;
 const prefix = base + 'drip-';
 // Bump the media version (or change an asset URL) when replacing image bytes.
-const home = prefix+'home-wish2', art = prefix+'art-1', prints = prefix+'prints-1';
+const home = prefix+'home-wish4', art = prefix+'art-1', prints = prefix+'prints-1';
 const limits = { [art]:100, [prints]:120 };
 
 self.addEventListener('install', e=>e.waitUntil(self.skipWaiting()));
