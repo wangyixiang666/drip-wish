@@ -2268,6 +2268,235 @@ svg{flex-shrink:0}
  #w-home .g-home>svg{display:none}
 }
 </style>
+  <style>
+/*
+Drip Score — numeric and Chinese title subset of Noto Serif SC, weight 640.
+© 2017-2023 Adobe (http://www.adobe.com/).
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain under this license does not apply to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+“Font Software” refers to the set of files released by the Copyright Holder(s) under this license and clearly marked as such. This may include source files, build scripts and documentation.
+
+“Reserved Font Name” refers to any names specified as such after the copyright statement(s).
+
+“Original Version” refers to the collection of Font Software components as distributed by the Copyright Holder(s).
+
+“Modified Version” refers to any derivative made by adding to, deleting, or substituting—in part or in whole—any of the components of the Original Version, by changing formats or by porting the Font Software to a new environment.
+
+“Author” refers to any designer, engineer, programmer, technical writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining a copy of the Font Software, to use, study, copy, merge, embed, modify, redistribute, and sell modified and unmodified copies of the Font Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components, in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled, redistributed and/or sold with any software, provided that each copy contains the above copyright notice and this license. These can be included either as stand-alone text files, human-readable headers or in the appropriate machine-readable metadata fields within text or binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font Name(s) unless explicit written permission is granted by the corresponding Copyright Holder. This restriction only applies to the primary font name as presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font Software shall not be used to promote, endorse or advertise any Modified Version, except to acknowledge the contribution(s) of the Copyright Holder(s) and the Author(s) or with their explicit written permission.
+
+5) The Font Software, modified or unmodified, in part or in whole, must be distributed entirely under this license, and must not be distributed under any other license. The requirement for fonts to remain under this license does not apply to any document created using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+@font-face{
+  font-family:"Drip Score";
+  src:url("data:font/woff2;base64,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") format("woff2");
+  font-weight:640;font-style:normal;font-display:swap;
+}
+/* Result detail follows the cover, reward and theme. Keep its height content-driven. */
+.wish-mode #revealModal .card-editorial-footer{
+  --detail-ink:color-mix(in srgb,var(--ink) 74%,var(--accent));
+  --detail-quiet:color-mix(in srgb,var(--ink) 62%,var(--bg));
+  --detail-metal:#b17b4f;
+  --detail-thread:color-mix(in srgb,var(--detail-metal) 42%,transparent);
+  container-type:inline-size;isolation:isolate;position:relative;
+  display:grid;grid-template-columns:clamp(70px,24%,120px) minmax(0,1fr) auto;
+  align-items:center;gap:2px clamp(10px,3.2vw,18px);padding:0;
+}
+.wish-mode[data-theme=mena] #revealModal .card-editorial-footer{--detail-metal:#946330}
+.wish-mode[data-theme=brazil] #revealModal .card-editorial-footer{--detail-metal:#7886ad}
+.wish-mode #revealModal .creation-metrics-row{display:contents}
+.wish-mode #revealModal .creation-metrics-row .metric-score{
+  grid-area:1/1/3/2;align-self:stretch;position:relative;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0 3.1cqw 0 0;
+  color:var(--accent);font:640 clamp(22px,7.88cqw,41px)/1.1 "Drip Score",var(--serif);
+  letter-spacing:-.037em;white-space:nowrap;font-synthesis:none;text-rendering:geometricPrecision;
+}
+.wish-mode #revealModal .creation-metrics-row .metric-score[data-digits="5"]{
+  font-size:clamp(18px,6.52cqw,33px);letter-spacing:-.046em;
+}
+.wish-mode #revealModal .metric-score:before{
+  content:"风格分";display:block;text-align:center;width:100%;box-sizing:border-box;
+  margin:0;padding-left:.17em;font:640 clamp(12px,3.76cqw,17px)/1.25 "Drip Score",var(--editorial);
+  letter-spacing:.17em;color:var(--detail-ink);
+  background:linear-gradient(90deg,transparent,var(--detail-metal)) left 53%/11% 1px no-repeat,
+             linear-gradient(-90deg,transparent,var(--detail-metal)) right 53%/11% 1px no-repeat;
+}
+.wish-mode #revealModal .metric-score:after{
+  content:"";position:absolute;inset:4% -3px 4% auto;width:7px;pointer-events:none;
+  background:conic-gradient(from 45deg,#ffecd1,var(--detail-metal),#f9ddb3,var(--detail-metal),#ffecd1) center/7px 11px no-repeat,
+    linear-gradient(transparent,var(--detail-thread) 18%,var(--detail-metal),var(--detail-thread) 82%,transparent) center/1px 100% no-repeat;
+  clip-path:polygon(43% 0,57% 0,57% calc(50% - 5px),100% 50%,57% calc(50% + 5px),57% 100%,43% 100%,43% calc(50% + 5px),0 50%,43% calc(50% - 5px));
+}
+.wish-mode #revealModal .creation-metrics-row .metric-bonus{
+  grid-area:1/2/2/3;display:block;max-width:none;min-width:0;
+  overflow:visible;text-overflow:clip;white-space:normal;text-wrap:balance;
+  color:var(--detail-ink);font:700 clamp(16px,5.34cqw,25px)/1.28 var(--editorial);
+  letter-spacing:.04em;
+}
+.wish-mode #revealModal .creation-lore{
+  grid-area:2/2/3/-1;color:color-mix(in srgb,var(--detail-ink) 84%,white);
+  font:400 clamp(12px,3.76cqw,17px)/1.52 var(--sans);letter-spacing:0;
+  margin:0;min-width:0;line-break:strict;overflow-wrap:anywhere;text-wrap:balance;
+}
+.wish-mode #revealNewStamp{grid-area:1/3/2/4;justify-self:end;align-self:center;margin:0}
+.wish-mode #g-reveal-book{
+  display:inline-flex;align-items:center;justify-content:flex-end;gap:4px;
+  color:var(--detail-quiet);position:relative;white-space:nowrap;touch-action:manipulation;
+}
+.wish-mode #g-reveal-book:before{content:'';position:absolute;inset:-7px -3px}
+.wish-mode #g-reveal-book .new-stamp-text{font:500 clamp(12px,3.35cqw,15px)/1.15 var(--sans);color:inherit}
+.wish-mode #g-reveal-book .new-stamp-text:before{content:none}
+.wish-mode #g-reveal-book>svg{width:12px;height:12px;margin-left:-3px;stroke-width:1.65;opacity:.82}
+.wish-mode #g-reveal-book .g-papers{
+  isolation:isolate;width:clamp(25px,7.7cqw,36px);height:auto;aspect-ratio:1.1;margin:0;
+}
+.wish-mode #g-reveal-book .g-stamp{
+  width:63%;position:absolute;top:7%;left:22%;margin:0;translate:0;rotate:-8deg;
+  border:1px solid var(--detail-thread);box-shadow:0 1.4px 3px #51210f24;
+  border-radius:3px;overflow:hidden;background:linear-gradient(120deg,#fffdf9,#ebdbc9);
+}
+.wish-mode #g-reveal-book .g-stamp:nth-child(2){left:30%;top:11%;rotate:12deg}
+.wish-mode #g-reveal-book .g-stamp:nth-child(3){left:12%;rotate:-11deg}
+.wish-mode #g-reveal-book .g-stamp.filled{z-index:1;background:var(--scene) center/cover;border-color:var(--detail-thread)}
+.wish-mode #g-reveal-book .g-stamp.current-look{left:13%;top:3%;z-index:2;rotate:-9deg;border-color:color-mix(in srgb,var(--detail-metal) 70%,white)}
+.wish-mode #g-reveal-book .g-stamp :is(i,b){display:none}
+.wish-mode #g-reveal-book .g-stamp img{width:95%;height:95%}
+.wish-mode #g-reveal-book:is(:hover,:focus-visible) .g-stamp.current-look{rotate:-15deg;translate:-1px -1px}
+.wish-mode #g-reveal-book:active{color:var(--accent)}
+
+/* Both products belong to the same look and retain independent touch targets. */
+.wish-mode #revealModal .recipe-footer-bar{
+  position:relative;grid-column:1/-1;grid-row:3;margin-top:clamp(8px,1.25dvh,17px);
+  border-radius:clamp(12px,4.15cqw,19px);padding:10px 10px 7px;
+  background:linear-gradient(115deg,#ffffffdc 2%,#fffcf8c7 66%,#ffffffbb);
+  box-shadow:0 6px 16px -12px #48152940,inset 0 0 0 1px #fff;
+}
+.wish-mode #revealModal .based{
+  display:flex;align-items:center;gap:10px;line-height:1.15;letter-spacing:.045em;
+  margin:0 3px 6px;font-size:clamp(12px,3.3cqw,15px);color:var(--detail-quiet);
+}
+.wish-mode #revealModal .based:before{
+  content:'';height:1px;order:1;flex:1;
+  background:linear-gradient(90deg,var(--detail-thread),color-mix(in srgb,var(--detail-metal) 18%,transparent));
+}
+.wish-mode .based .look-sum{order:2;display:inline-flex;align-items:baseline;gap:5px;letter-spacing:0;white-space:nowrap}
+.wish-mode #revealPrice{font-size:clamp(13px,3.85cqw,17px);color:var(--detail-ink);letter-spacing:.01em;font-weight:650;font-variant-numeric:tabular-nums}
+.wish-mode #revealSourcePair{
+  display:grid;isolation:isolate;position:relative;align-items:stretch;
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:0;
+}
+.wish-mode #revealSourcePair:after{
+  content:'';position:absolute;inset:12% auto 12% 50%;width:1px;background:var(--detail-thread);opacity:.66;pointer-events:none;
+}
+.wish-mode #revealSourcePair .pick-product{
+  display:flex;align-items:center;gap:clamp(4px,1.75cqw,10px);min-height:45px;
+  padding:1px 9px 1px 0;color:var(--detail-ink);background:transparent;box-shadow:none;border-radius:9px;
+  touch-action:manipulation;transition:scale .18s ease-out,background-color .15s;outline-offset:2px;
+}
+.wish-mode #revealSourcePair .pick-product+.pick-product{padding:1px 0 1px 10px}
+.wish-mode #revealSourcePair .pick-product:active{background:color-mix(in srgb,var(--bg) 45%,transparent);scale:.979}
+.wish-mode #revealSourcePair .product-icon{
+  overflow:visible;aspect-ratio:1;flex:none;width:clamp(35px,12.2cqw,60px);
+  border-radius:0;background:none!important;
+}
+.wish-mode #revealSourcePair .item-art-img{height:94%;filter:drop-shadow(.5px 4px 3px #28151d27)}
+.wish-mode #revealSourcePair .pick-name{
+  flex:1;min-width:0;display:grid;gap:3px;font:500 clamp(12px,3.67cqw,16px)/1.25 var(--sans);
+  color:var(--detail-ink);text-wrap:balance;
+}
+.wish-mode #revealSourcePair .pick-name b{
+  margin:0;color:var(--accent);font:650 clamp(13px,3.95cqw,17px)/1.13 var(--sans);
+  letter-spacing:.005em;font-variant-numeric:tabular-nums;
+}
+.wish-mode #revealSourcePair .pick-arrow{
+  font-size:0;display:block;width:6px;height:6px;flex:none;margin:0 4px 0 0;
+  border-right:1.4px solid var(--detail-quiet);border-top:1.4px solid var(--detail-quiet);
+  rotate:45deg;opacity:.74;transition:translate .24s;
+}
+@media(hover:hover) and (pointer:fine){
+ .wish-mode #revealSourcePair .pick-product:hover .pick-arrow{translate:2px}
+ .wish-mode #revealSourcePair .pick-product:hover .item-art-img{--zoom:1.07}
+}
+@media(prefers-reduced-motion:no-preference){
+ .wish-mode #revealModal:not(.hidden) .metric-score:after{animation:lookSeam .64s .16s cubic-bezier(.16,.8,.25,1) backwards}
+ .wish-mode #revealModal:not(.hidden) .recipe-footer-bar{animation:lookPair .5s .12s cubic-bezier(.16,.8,.25,1) backwards}
+ .wish-mode #g-reveal-book .g-stamp{transition:rotate .3s,translate .3s}
+ @keyframes lookSeam{from{opacity:0;transform:scaleY(.05)}}
+ @keyframes lookPair{from{opacity:.16;transform:translateY(5px)}}
+}
+@container (width < 335px){
+ .wish-mode #revealModal .creation-metrics-row .metric-bonus{font-size:clamp(15px,5.25cqw,17px);letter-spacing:.02em}
+ .wish-mode #g-reveal-book{gap:2.5px}
+ .wish-mode #g-reveal-book .g-papers{width:23px}
+ .wish-mode #g-reveal-book .new-stamp-text{font-size:11px}
+ .wish-mode #revealModal .recipe-footer-bar{padding:8px 7px 5px}
+ .wish-mode #revealSourcePair .pick-product{padding-right:7px;gap:4px}
+ .wish-mode #revealSourcePair .pick-product+.pick-product{padding-left:7px;padding-right:0}
+ .wish-mode #revealSourcePair .pick-name{font-size:12px}
+ .wish-mode #revealSourcePair .product-icon{width:11.6cqw}
+ .wish-mode #revealSourcePair .pick-arrow{width:5px;height:5px;margin-right:2px}
+}
+@media(max-height:740px) and (orientation:portrait),(max-height:590px) and (orientation:landscape){
+ .wish-mode #revealModal .card-editorial-footer{column-gap:10px;row-gap:1px}
+ .wish-mode #revealModal .creation-lore{font-size:clamp(12px,3.5cqw,13.5px);line-height:1.45}
+ .wish-mode #revealModal .creation-metrics-row .metric-score{font-size:min(7.8cqw,30px);gap:3px}
+ .wish-mode #revealModal .creation-metrics-row .metric-score[data-digits="5"]{font-size:min(6.52cqw,27px)}
+ .wish-mode #revealModal .recipe-footer-bar{margin-top:7px;padding-block:7px 5px}
+ .wish-mode #revealModal .based{margin-bottom:4px}
+ .wish-mode #revealSourcePair .pick-product{min-height:42px}
+ .wish-mode #revealSourcePair .product-icon{max-width:39px}
+}
+@media(max-height:620px) and (orientation:portrait),(max-height:415px) and (orientation:landscape){
+ .wish-mode #revealModal .card-editorial-footer{column-gap:9px}
+ .wish-mode #revealModal .creation-metrics-row .metric-bonus{font-size:16px}
+ .wish-mode #revealModal .creation-lore{font-size:12px;line-height:1.4}
+ .wish-mode #revealModal .recipe-footer-bar{margin-top:5px;padding-block:6px 4px}
+ .wish-mode #revealModal .based{margin-bottom:2px}
+ .wish-mode #revealSourcePair .product-icon{max-width:36px}
+}
+
+/* Let the cover give up only the space actually needed for a long caption or screen inset. */
+@media(orientation:portrait){
+ .wish-mode #revealModal .reveal-wrap{
+  max-height:100%;min-height:0;
+  padding-block:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-bottom));
+ }
+ .wish-mode #revealModal .result-panel{flex:0 0 auto}
+ .wish-mode #revealModal .reveal-card-perspective{width:auto;min-height:0;max-width:91%;height:min(53.125dvh,103.5vw,614px);aspect-ratio:4/5;flex:0 1 auto}
+ .wish-mode #revealModal .creation-card{width:auto;height:100%}
+}
+@media(orientation:portrait) and (max-height:763px){
+ .wish-mode #revealModal .reveal-card-perspective{height:min(50.625dvh,103.5vw)}
+}
+@media(orientation:portrait) and (max-height:630px){
+ .wish-mode #revealModal .reveal-card-perspective{height:min(38.8dvh,82vw);aspect-ratio:1}
+}
+</style>
 <style>
 /* Presenter controls live only on the browser preview. */
 #resetSaveBtn{
@@ -2495,17 +2724,15 @@ svg{flex-shrink:0}
             <div class="card-editorial-footer">
                 <div class="creation-metrics-row">
                   <span id="revealNewStamp"><span class="new-stamp-text"></span></span>
-                  <span class="metric-score tabular-num" id="revealScore">14,358</span>
-
-
+                  <span class="metric-score tabular-num" id="revealScore"></span>
                   <span class="metric-bonus hidden" id="revealBonusTag"></span>
                 </div>
 
                 <p class="creation-lore" id="revealCritique"></p>
 
-                <div class="recipe-footer-bar"><div class="based"><span>混搭单品</span><span>合计 <b id="revealPrice"></b></span></div>
+                <div class="recipe-footer-bar"><div class="based"><span>混搭单品</span><span class="look-sum">合计 <b id="revealPrice"></b></span></div>
                   <div class="recipe-thumbs" id="revealSourcePair"></div>
-                  </div>
+                </div>
               </div>
         <div class="prize-strip" id="prizeBanner">
           <div class="prize-strip-main">
@@ -5757,6 +5984,62 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
 })();
 
 ;
+// Keep the exact caption, with a preference for pauses and whole words at a line end.
+// Recalculate only when the print, the available width or the typeface changes.
+(() => {
+  'use strict';
+  const measure=document.createElement('canvas').getContext('2d');
+  const words=typeof Intl.Segmenter==='function'?new Intl.Segmenter('zh-CN',{granularity:'word'}):null;
+  let paragraph,previous='';
+  function compose(){
+    if(!paragraph||!measure||!paragraph.clientWidth)return;
+    const text=paragraph.textContent;
+    const css=getComputedStyle(paragraph);
+    const width=paragraph.clientWidth-1.5;
+    const font=css.fontWeight+' '+css.fontSize+' '+css.fontFamily;
+    const key=[text,font,width].join('|');
+    if(!text||previous===key)return;
+    previous=key;
+    const glyphs=Array.from(text),n=glyphs.length;
+    const ends=new Set();
+    if(words)for(const part of words.segment(text))ends.add(part.index);
+    const offsets=[0],lengths=[0];
+    measure.font=font;
+    for(const ch of glyphs){
+      offsets.push(offsets.at(-1)+ch.length);
+      lengths.push(lengths.at(-1)+measure.measureText(ch).width);
+    }
+    // A spare line costs more than a ragged right edge. Within a line count,
+    // prefer punctuation, then word boundaries, then the most balanced lengths.
+    const cost=Array(n+1).fill(Infinity),before=Array(n+1).fill(0);
+    cost[0]=0;
+    for(let j=1;j<=n;j++){
+      const prev=glyphs[j-1],next=glyphs[j]||'';
+      if(/[，。；：？！、…）】》」』”’％,.!?]/.test(next)||/[（【《「『“‘]/.test(prev))continue;
+      const penalty=j===n||/[，。；？！、：…]/.test(prev)?0:ends.has(offsets[j])?19:42;
+      for(let i=j-1;i>=0;i--){
+        const run=lengths[j]-lengths[i];
+        if(run>width)break;
+        const value=cost[i]+10000+penalty+180*(1-run/width)**2;
+        if(value<cost[j]){before[j]=i;cost[j]=value}
+      }
+    }
+    if(!Number.isFinite(cost[n])){paragraph.textContent=text;return}
+    const lines=[];
+    for(let j=n;j>0;j=before[j])lines.unshift(text.slice(offsets[before[j]],offsets[j]));
+    const frag=document.createDocumentFragment();
+    lines.forEach((line,i)=>{if(i)frag.append(document.createElement('br'));frag.append(line)});
+    paragraph.replaceChildren(frag);
+  }
+  function mount(el){
+    paragraph=el;
+    new ResizeObserver(compose).observe(el);
+    document.fonts.ready.then(()=>{previous='';compose()});
+  }
+  window.LookDetail={mount,compose(){previous='';compose()}};
+})();
+
+;
 // Wish List. The same pricing and entitlement rules power the local server and Pages preview.
 (() => {
   'use strict';
@@ -6231,7 +6514,10 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     $('#prizeOddsLink').hidden=true;
     $('.result-panel').prepend($('#prizeBanner'));
     $('#openPrizeBtn').insertAdjacentHTML('beforeend','<span class="g-backlight"></span><span class="g-cta-orb">'+icon('forward',24)+'</span><svg class="g-fine" width="100%" height="100%" aria-hidden="true"><rect x="1" y="1" width="99.3%" height="98%" rx="16" pathLength="100"/></svg><span class="g-flecks">'+sparkles(7)+'</span>');
-    $('#revealNewStamp').insertAdjacentHTML('beforeend',act('album','','g-reveal-book','id="g-reveal-book" aria-label="查看画报集"'));
+    const collected=$('#revealNewStamp');
+    collected.insertAdjacentHTML('beforeend',act('album','<span class="g-papers" aria-hidden="true"></span>'+icon('right',13),'g-reveal-book','id="g-reveal-book" aria-label="查看画报集"'));
+    $('#g-reveal-book svg').before(collected.querySelector('.new-stamp-text'));
+    LookDetail.mount($('#revealCritique'));
     fusionGuide=FusionGuide.mount(api.bag);
     $('.draw-info').title='礼盒与活动规则';
     $('.draw-info').onclick=()=>pending?resumePending():waitingCard()?selectCard(waitingCard().key):giftKey()?openFree():show('rules');
@@ -6258,7 +6544,7 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
       const id=el.dataset.itemId||el.dataset.promptItem;
       const target=el.querySelector('.item-price,.pick-name b');if(!target||!product[id])continue;
       const l=unit(id);
-      const text=l.total===0?'免单':'US'+fmt(l.total);
+      const text=l.total===0?'免单':(el.dataset.promptItem?'':'US')+fmt(l.total);
       if(target.textContent!==text)target.textContent=text;
       target.classList.toggle('g-sale-price',l.saved>0);
     }
@@ -6359,12 +6645,17 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
       delete btn.dataset.printGrade;delete hintEl.dataset.print;
       hintEl.textContent=hint;
     }
-    const marker=state.prints.join('|')+'#'+state.cards.length;
-    if($('#g-reveal-book').dataset.entries!==marker){
-      $('#g-reveal-book').dataset.entries=marker;
-      $('#g-reveal-book').innerHTML='<span class="g-papers">'+stamps()+'</span>';
+    const book=$('#g-reveal-book'),marker=hot+'#'+state.prints.join('|')+'#'+state.cards.length;
+    if(book.dataset.entries!==marker){
+      book.dataset.entries=marker;
+      const pocket=book.querySelector('.g-papers');
+      pocket.innerHTML=stamps();
+      const current=state.prints.indexOf(hot);
+      if(current>=0)pocket.children[current].classList.add('current-look');
+      else if(hot)pocket.lastElementChild.outerHTML=stamp(hot,-1);
     }
-    $('#revealPrice').textContent=fmt(sum);
+    book.setAttribute('aria-label',book.querySelector('.new-stamp-text').textContent+'，查看画报集，集卡进度 '+state.prints.length+'/'+M.maxDraws);
+    $('#revealPrice').textContent='US'+fmt(sum);
   }
   function reveal(result,old){
     latestArt=result;hot=result.key||M.pair([result.itemA.id,result.itemB.id]);
@@ -6372,6 +6663,7 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     $('#prizeBanner').classList.remove('hidden','miss','open');
     $('#prizeUnopened').classList.remove('hidden');$('#prizeUnopened').inert=false;
     $('#prizeOpened').classList.add('hidden');updatePrize();syncPrices();
+    LookDetail.compose();
     if(old)return;
     const banner=$('#prizeBanner');
     banner.classList.remove('g-roll-in');
@@ -8193,7 +8485,12 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
 
     if (el.revealTitle) el.revealTitle.textContent = result.title || '';
     if (el.revealSubtitle) el.revealSubtitle.textContent = result.subtitle || result.subtitle_en || '';
-    if (el.revealScore) el.revealScore.textContent = (result.finalScore || 0).toLocaleString();
+    if (el.revealScore) {
+      var scoreNumber = Math.max(0, Math.round(result.finalScore || 0));
+      el.revealScore.textContent = scoreNumber.toLocaleString('en-US');
+      el.revealScore.dataset.digits = String(scoreNumber).length;
+      el.revealScore.setAttribute('aria-label','风格分 '+el.revealScore.textContent);
+    }
     if (el.revealPrice) el.revealPrice.textContent = 'US$' + bundlePrice.toFixed(2);
 
     var vibe = result.vibe || result.bonusLabel || '';
@@ -8210,8 +8507,8 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     if (el.revealSourcePair) {
       el.revealSourcePair.innerHTML = [result.itemA,result.itemB].map(it=>
       '<button class="pick-product" data-prompt-item="'+escapeHtml(it.id)+'">'+
-      '<span class="product-icon">'+renderItemArt(it,true)+'</span><span class="pick-name">'+escapeHtml(getItemShortName(it))+
-      '<b>US$'+getItemPrice(it).toFixed(2)+'</b></span><span class="pick-arrow">›</span></button>').join('');
+      '<span class="product-icon" aria-hidden="true">'+renderItemArt(it,true)+'</span><span class="pick-name"><span class="pick-title">'+escapeHtml(getItemShortName(it))+'</span>'+
+      '<b>US$'+getItemPrice(it).toFixed(2)+'</b></span><span class="pick-arrow" aria-hidden="true">›</span></button>').join('');
       bindAutoArtImages(el.revealSourcePair);
     }
 
