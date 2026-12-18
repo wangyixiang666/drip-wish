@@ -636,7 +636,7 @@ svg{flex-shrink:0}
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <style>
-#btn-fullscreen[aria-pressed=false] .fs-leave,#btn-fullscreen[aria-pressed=true] .fs-enter{display:none}
+:is(#btn-fullscreen,#wish-fullscreen)[aria-pressed=false] .fs-leave,:is(#btn-fullscreen,#wish-fullscreen)[aria-pressed=true] .fs-enter{display:none}
 #btn-fullscreen{height:40px;flex-shrink:0}
 .top-bar{padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right))}
 @media (max-width:409px){
@@ -2112,6 +2112,87 @@ svg{flex-shrink:0}
 .wish-mode .l-ticket .l-lustre:after{opacity:.64}
 .wish-mode .l-ticket .l-lustre:before{opacity:.7}
 .s-waivers .s-free-tile:not(.picked) i{color:var(--s-wine);border-color:var(--s-foil)}
+
+/* The picker remains one row, including the right safe area on landscape phones. */
+.wish-mode .w-sky .w-rim{margin-left:max(6%,env(safe-area-inset-left));margin-right:max(2.6%,env(safe-area-inset-right))}
+.w-invite-tools{display:flex;flex:none;align-items:center;gap:5px}
+.w-invite-tools .w-skip{min-height:42px;padding:0 3px 0 5px;white-space:nowrap}
+.w-invite-full{position:relative;display:grid;place-items:center;isolation:isolate;flex:none;width:42px;height:42px;border-radius:50%;color:#fff6e3}
+.w-invite-full:before{
+ content:'';position:absolute;inset:4px;border-radius:inherit;z-index:-1;
+ border:1px solid #ffdfaf63;background:linear-gradient(145deg,#ffe9d834,#43101936 67%);
+ box-shadow:inset 0 1px #fff1c726,0 3px 9px #34051126;
+}
+.w-invite-full .hdr-svg{width:19px;height:19px;stroke-width:1.65;pointer-events:none}
+.w-invite-full[aria-pressed=true]:before{background:#ffedca;color:var(--bordeaux);border-color:#fff3cb}
+.w-invite-full[aria-pressed=true]{color:#640c27}
+.wish-mode .w-sky .w-hero-text .w-kicker{letter-spacing:.15em}
+@media(max-width:390px){
+ .w-invite-tools{gap:1px}
+ .w-invite-tools .w-skip{font-size:13px}
+ .wish-mode .w-sky .w-hero-text .w-kicker{font-size:10px;gap:7px}
+}
+@media(max-width:365px),(max-height:740px) and (orientation:portrait){
+ .wish-mode .w-sky .w-hero-text{margin-top:-11px}
+}
+@media(orientation:landscape) and (max-height:620px){
+ .wish-mode .w-sky .w-rim{margin-inline:3% 0}
+ .w-invite-tools .w-skip{font-size:13px;padding-inline:1px}
+ .w-invite-tools{gap:1px}
+}
+.page-focus.wish-mode{--bar:calc(39px + env(safe-area-inset-top,0px))}
+.page-focus.wish-mode .w-shell{height:100%;max-height:100dvh;border-radius:0}
+.page-focus.wish-mode .nameplate{display:block}
+.page-focus.wish-mode .brand-lockup b{font-size:24px}
+.page-focus.wish-mode .header-controls>:is(#grimoireBtn,.w-bag){display:inline-flex;align-items:center}
+.page-focus.wish-mode .header-controls{gap:8px}
+.page-focus.wish-mode .top-bar{background:var(--hi)}
+.page-focus.wish-mode #btn-fullscreen{position:static;height:35px;width:35px;border-radius:50%;background:var(--button);color:#fff}
+.page-focus.wish-mode #btn-fullscreen svg{width:17px}
+.page-focus.wish-mode .w-pick+#w-toast{top:auto;bottom:calc(70px + var(--safe));font-size:13px}
+
+/* A rate is shown for the exact print being redeemed, even when opening from the album. */
+.wish-mode #openPrizeBtn[data-print-grade] #w-prize-hint{display:flex;align-items:baseline;justify-content:center;gap:.3em;letter-spacing:.01em;white-space:nowrap}
+#openPrizeBtn[data-print-grade] #w-prize-hint strong{font:italic 700 1.26em/1 var(--serif);letter-spacing:-.025em;color:#fff6d8}
+#openPrizeBtn:is([data-print-grade="SSR"],[data-print-grade="UR"]) #w-prize-hint strong{color:#ffe4a3;text-shadow:0 0 8px #ffc45b76}
+#openPrizeBtn[data-print-grade="UR"] .g-cta-orb{box-shadow:0 0 13px #ffd47a78,inset 0 1px 1px #fffbd5}
+.w-grade-table{
+ width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;overflow:hidden;
+ margin:-7px 0 23px;border:1px solid #e9d9d7;border-radius:15px;
+ text-align:center;font-size:14px;font-variant-numeric:tabular-nums;background:#fffdfb;
+}
+.w-grade-table :is(th,td){height:39px;padding:4px 1px}
+.w-grade-table th:first-child{width:34%;text-align:left;padding-left:13px}
+.w-grade-table thead{background:#6b0925;color:#fff5e3}
+.w-grade-table thead th{font-weight:600}
+.w-grade-table tbody th{font-weight:560;color:#402331}
+.w-grade-table tbody tr+tr :is(th,td){border-top:1px solid #f3e9e5}
+.w-grade-table tbody th i{
+ display:inline-block;width:8px;height:8px;rotate:45deg;margin:0 9px 2px 0;
+ border-radius:1px;background:linear-gradient(145deg,#fff9ee 4%,var(--rank, #aa9287) 65%);
+ box-shadow:0 0 0 1px var(--rank,#ae9884);
+}
+.w-grade-table [data-grade="SR"]{--rank:#a77893}
+.w-grade-table [data-grade="SSR"]{--rank:#bc7317}
+.w-grade-table [data-grade="UR"]{--rank:#6a65ba}
+.w-grade-table td:last-child{background:#fff3df;color:#772d1e;font-weight:650}
+.w-grade-table tbody tr:last-child td:last-child{background:#f9e1b1;color:#651527}
+.s-gift-line .w-meta{flex-wrap:wrap;gap:0 4px}
+.s-gift-line .s-print-switch{max-width:100%}
+.wish-mode .s-gift-line .s-free-switch{white-space:nowrap}
+.s-gift-line.diamond .g-actual b{color:#173578}
+.s-gift-line .w-meta{color:#821038}
+.s-gift-line.diamond .w-meta{color:#173578}
+.g-world .d-chances.ice>div{gap:7px}
+.g-world .d-chances.ice span{font-size:clamp(15px,4.38cqw,19px)}
+@media(max-width:359px){
+ .w-grade-table{font-size:13px}
+ .w-grade-table th:first-child{padding-left:10px}
+ .w-grade-table tbody th i{margin-right:6px}
+ .w-cart .s-gift-line .w-grow .g-change-card{font-size:11px;padding-inline:5px;gap:3px}
+ .g-world .d-chances.ice>div{gap:4px}
+ .g-world .d-chances.ice span{font-size:14px}
+}
 .wish-mode .l-ticket-scene{touch-action:none;user-select:none}
 </style>
   <style>
@@ -4891,38 +4972,46 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
 })();
 
 ;
+// The invitation and the game header operate the same full-screen session.
 (() => {
+  'use strict';
   const doc=document, root=doc.documentElement, btn=doc.getElementById('btn-fullscreen');
   const native=()=>doc.fullscreenElement||doc.webkitFullscreenElement;
   let focus=false,pending=false;
   function update() {
-    const on=!!native()||focus, name=focus?'退出沉浸模式':on?'退出全屏':'全屏';
+    if(native())focus=false;
+    const on=!!native()||focus,name=focus?'退出沉浸模式':on?'退出全屏':'全屏';
     root.classList.toggle('page-focus',focus);
-    btn.setAttribute('aria-pressed',String(on));btn.setAttribute('aria-label',name);
-    btn.title=name;
+    for(const control of [btn,doc.getElementById('wish-fullscreen')]){
+      if(!control)continue;
+      control.setAttribute('aria-pressed',String(on));
+      control.setAttribute('aria-label',name);
+      control.title=name;
+    }
   }
-  function compact(){
-    focus=true;
-    Atelier.toast('已收起顶栏。浏览器不支持原生全屏');
-  }
-  btn.addEventListener('click',async()=>{
+  async function toggle(notice=Atelier.toast){
     if(pending)return;
     pending=true;
+    const leaving=!!native();
     try{
-      if(native())await (doc.exitFullscreen||doc.webkitExitFullscreen).call(doc);
+      if(leaving)await (doc.exitFullscreen||doc.webkitExitFullscreen).call(doc);
       else if(focus)focus=false;
-      else if(doc.fullscreenEnabled && root.requestFullscreen)await root.requestFullscreen({navigationUI:'hide'});
-      else if(doc.webkitFullscreenEnabled && root.webkitRequestFullscreen)await root.webkitRequestFullscreen();
-      else compact();
-    }catch(e){
-      if(!native())compact();
-      else Atelier.toast('请用系统返回键或 Esc 退出全屏');
+      else if(doc.fullscreenEnabled!==false&&root.requestFullscreen)await root.requestFullscreen({navigationUI:'hide'});
+      else if(doc.webkitFullscreenEnabled!==false&&root.webkitRequestFullscreen)await root.webkitRequestFullscreen();
+      else throw Error('Native full screen unavailable');
+    }catch{
+      if(!leaving&&!native()){
+        focus=true;
+        notice?.('浏览器不支持全屏，已切换到沉浸模式');
+      }else if(native())notice?.('请用系统返回键或 Esc 退出全屏');
     }finally{pending=false;update()}
-  });
+  }
+  btn.addEventListener('click',()=>toggle());
   for(const ev of ['fullscreenchange','webkitfullscreenchange'])doc.addEventListener(ev,update);
   doc.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&focus&&!Atelier.covered){focus=false;update()}
+    if(e.key==='Escape'&&focus&&!Atelier.covered){e.preventDefault();focus=false;update()}
   });
+  window.DripFullscreen={icon:btn.innerHTML,update,toggle};
   update();
 })();
 
@@ -5028,7 +5117,21 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
 // Monetary values are integer US cents. Rates are percentage points saved, not paid.
 (function(root){
   'use strict';
-  const tiers={print:[[10,50],[20,35],[30,15]],gold:[[40,65],[50,30],[100,5]],diamond:[[60,70],[100,30]]};
+  const tiers={
+    print:{
+      R:  [[10,70],[20,25],[30, 5]],
+      SR: [[10,40],[20,40],[30,20]],
+      SSR:[[10, 0],[20,40],[30,60]],
+      UR: [[10, 0],[20,10],[30,90]]
+    },
+    gold:[[40,65],[50,30],[100,5]],
+    diamond:[[60,70],[100,30]]
+  };
+  const gradeOf=key=>root.DRIP_RECIPES?.FUSIONS_MAP?.[key]?.rarity;
+  function printOdds(grade){
+    if(!Object.hasOwn(tiers.print,grade))fail('无法核对画报等级，请刷新后重试',409);
+    return tiers.print[grade];
+  }
   const maxDraws=3,threshold=2000,diamondThreshold=6000,edition='drip-bf-four';
   const day=ms=>new Date(ms+8*3600000).toISOString().slice(0,10);
   const initial=()=>({edition,prints:[],cards:[],orders:[],gold:null,diamond:null,receipts:[],rev:0});
@@ -5047,7 +5150,7 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     if(kind==='diamond')return qualifyingDiamond(s)||null;
     return null;
   }
-  // Keep both receipts even if one order crossed both thresholds. Never multiply two order awards.
+  // Keep both receipts. A checkout can use only one premium box on one selected item.
   function rewards(s){
     return ['gold','diamond'].filter(kind=>s[kind]&&!s[kind].spent)
       .map(kind=>({...s[kind],kind})).sort((a,b)=>b.rate-a.rate||a.time-b.time);
@@ -5061,49 +5164,48 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     if(ids.length!==2||ids[0]>=ids[1]||ids.some(id=>!Object.hasOwn(prices,id)))fail('请选择两件不同的单品',400);
     return ids;
   }
-  function rateFor(type,random){
+  function rateFor(pool,random){
     let n=random(100);
-    for(const [discount,weight] of tiers[type]){
+    for(const [discount,weight] of pool){
       if(n<weight)return discount;
       n-=weight;
     }
     fail('暂时无法开盒，请稍后再试',503);
   }
-  // Display and checkout share the same per-item calculation. A catalogue tile never
-  // receives the one-item waiver just because it was priced in isolation.
-  function item(s,id,prices,freeId=null,award=current(s)){
-    const price=prices[id],waiver=award?.rate===100;
-    const applies=!!award&&(!waiver||id===freeId),free=waiver&&applies;
+  // Importantly, pricing a tile by itself cannot grant it an unassigned discount.
+  function item(s,id,prices,giftId=null,award=current(s)){
+    const price=prices[id],applies=!!award&&id===giftId,free=applies&&award.rate===100;
     const card=s.cards.find(c=>c.id===id&&!c.spent);
     const rate=free?0:card?.rate||0,wishSaved=cut(price,rate);
     const giftSaved=applies?cut(price-wishSaved,award.rate):0;
     const saved=wishSaved+giftSaved;
-    return {id,price,saved,rate,wishSaved,giftKind:applies?award.kind:null,giftSaved,free,total:price-saved};
+    return {id,price,saved,rate,wishSaved,giftKind:applies?award.kind:null,giftRate:applies?award.rate:0,giftSaved,free,total:price-saved};
   }
   function quote(s,ids,prices,choice=null){
     if(!Array.isArray(ids)||new Set(ids).size!==ids.length||
       ids.some(id=>typeof id!=='string'||!Object.hasOwn(prices,id)))fail('请检查所选商品',400);
     const award=current(s);
     const giftKind=award?.kind||null,giftRate=award?.rate||0;
-    if(choice!==null&&(giftRate!==100||typeof choice!=='string'||!ids.includes(choice)))fail('请重新选择一件免单商品',400);
-    let freeId=choice;
+    if(choice!==null&&(!award||typeof choice!=='string'||!ids.includes(choice)))fail('请选择一件结算商品使用礼盒优惠',400);
+    let giftId=choice;
     // Returning users can check out directly. Default to the largest remaining
     // payable amount, with stable cart order breaking a tie. An explicit choice wins.
-    if(giftRate===100&&!freeId){
+    if(award&&!giftId){
       let best=-1;
       for(const id of ids){
         const amount=item(s,id,prices,null,null).total;
-        if(amount>best){best=amount;freeId=id}
+        if(amount>best){best=amount;giftId=id}
       }
     }
-    const lines=ids.map(id=>item(s,id,prices,freeId,award));
+    const freeId=giftRate===100?giftId:null;
+    const lines=ids.map(id=>item(s,id,prices,giftId,award));
     const base=lines.reduce((a,l)=>a+l.price,0),saved=lines.reduce((a,l)=>a+l.saved,0);
     const giftSaved=lines.reduce((a,l)=>a+l.giftSaved,0);
-    return {base,saved,total:base-saved,lines,wishSaved:saved-giftSaved,giftKind,giftRate,giftSaved,freeId,
+    return {base,saved,total:base-saved,lines,wishSaved:saved-giftSaved,giftKind,giftRate,giftSaved,giftId,freeId,
       goldRate:giftKind==='gold'?giftRate:0,goldSaved:giftKind==='gold'?giftSaved:0,
       diamondRate:giftKind==='diamond'?giftRate:0,diamondSaved:giftKind==='diamond'?giftSaved:0};
   }
-  function transact(original,act,prices,random,now=Date.now()){
+  function transact(original,act,prices,random,now=Date.now(),resolveGrade=gradeOf){
     if(!act||!['collect','print','apply','redeem','gold','diamond'].includes(act.type)||
       typeof act.ticket!=='string'||!/^[a-zA-Z0-9_-]{8,80}$/.test(act.ticket))fail('无效请求编号',400);
     if(act.edition!==edition||original.edition!==edition)fail('活动有更新，请刷新页面');
@@ -5125,7 +5227,8 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
       if(state.cards.length>=maxDraws)fail('三次免费机会已用完',429);
       if(!state.prints.includes(act.key))fail('先收集一张画报');
       if(state.cards.some(c=>c.key===act.key))fail('这张画报已开过礼盒');
-      const card={id:null,key:act.key,rate:rateFor('print',random),spent:false};
+      const grade=resolveGrade(act.key);
+      const card={id:null,key:act.key,grade,rate:rateFor(printOdds(grade),random),spent:false};
       state.cards.push(card);receipt.card={...card};
     }else if(act.type==='apply'){
       const card=state.cards.find(c=>c.key===act.key);
@@ -5138,13 +5241,15 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     }else if(act.type==='redeem'){
       if(!Array.isArray(act.ids)||act.ids.length<1)fail('请选择商品',400);
       if(state.orders.length>=50)fail('订单已满');
-      const q=quote(state,act.ids,prices,act.freeId);
+      const q=quote(state,act.ids,prices,act.giftId??act.freeId);
+      if(act.freeId!=null&&act.freeId!==q.freeId)fail('免单商品与当前礼盒不符',400);
       if(q.total!==act.total)fail('价格有变化，请重新核对');
       for(const c of state.cards)if(act.ids.includes(c.id)&&c.id!==q.freeId)c.spent=true;
       const order={seq:state.orders.length+1,time:now,...q};
       if(q.giftKind){
         const used=state[q.giftKind];
         used.spent=true;used.usedOn=order.seq;
+        used.giftId=q.giftId;
         if(q.freeId)used.freeId=q.freeId;
       }
       state.orders.push(order);receipt.order=order;
@@ -5153,7 +5258,7 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
       if(state[kind])fail(diamond?'钻石礼盒已开启':'金礼盒已开启',429);
       const order=eligible(state,kind);
       if(!order || order.seq!==act.seq)fail(diamond?'累计实付满 $60 才可开钻石礼盒':'单笔实付满 $20 才可开金礼盒');
-      const rate=rateFor(kind,random);
+      const rate=rateFor(tiers[kind],random);
       state[kind]={seq:order.seq,rate,spent:false,usedOn:null,time:now};
       receipt[kind]=state[kind];
     }
@@ -5165,7 +5270,7 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     state.receipts.push(receipt);
     return {state,receipt};
   }
-  const kit={tiers,maxDraws,threshold,diamondThreshold,edition,day,initial,pair,pending,used,qualifying,qualifyingDiamond,eligible,paid,current,rewards,parsePair,item,quote,transact,cut};
+  const kit={tiers,printOdds,gradeOf,maxDraws,threshold,diamondThreshold,edition,day,initial,pair,pending,used,qualifying,qualifyingDiamond,eligible,paid,current,rewards,parsePair,item,quote,transact,cut};
   if(typeof module!=='undefined'&&module.exports)module.exports=kit;else root.WishMath=kit;
 })(globalThis);
 
@@ -5537,7 +5642,7 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
 // One curved invitation between the campaign wordmark and the actual bag mouth.
 (() => {
   'use strict';
-  const phrase='融合物品以抽取折扣卷！';
+  const phrase='融合物品以抽取折扣券！';
   const get=id=>document.getElementById(id);
   function mount(bag){
     const stage=get('cauldronStage'),caption=get('clubIntro'),button=caption.closest('.draw-info');
@@ -5712,17 +5817,18 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
   const once=()=>M.maxDraws-state.cards.length;
   const giftKey=()=>state.prints.includes(hot)&&!getResult(hot)?hot:M.pending(state);
   const firstOrder=()=>M.qualifying(state);
-  const unit=id=>M.item(state,id,prices,activeFree()?deal().freeId:null);
+  const unit=id=>M.item(state,id,prices,inUse()?deal().giftId:null);
   const paid=()=>M.paid(state);
   const canOpen=k=>!!M.eligible(state,k);
   const inUse=()=>M.current(state);
   const activeFree=()=>inUse()?.rate===100;
-  const awardLabel=r=>r===100?'免一件':prizeRate(r);
-  const freeTarget=()=>{
-    const g=inUse(),pick=waiverChoice;
-    return g?.rate===100&&pick?.kind===g.kind&&pick.seq===g.seq&&pick.time===g.time&&included.includes(pick.id)?pick.id:null;
+  const awardLabel=r=>r===100?'免一件':'单件'+prizeRate(r);
+  const giftTarget=()=>{
+    const g=inUse(),pick=giftChoice;
+    return g&&pick?.kind===g.kind&&pick.seq===g.seq&&pick.time===g.time&&included.includes(pick.id)?pick.id:null;
   };
-  let waiverChoice=read('freeChoice',null);
+  // Retain the existing storage key so pre-upgrade free-item choices survive.
+  let giftChoice=read('freeChoice',null);
   const leftToDiamond=()=>Math.max(0,M.diamondThreshold-paid());
   const giftName=k=>k==='diamond'?'钻石礼盒':'金礼盒';
   const giftStyle=k=>k==='diamond'?'brilliant':'gilt';
@@ -5741,10 +5847,10 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
   const waitingCard=()=>state.cards.find(c=>!c.spent&&!c.id);
   let cardKey=null,choosingAfterDraw=false;
   const activeCard=()=>getResult(cardKey);
-  const deal=()=>M.quote(state,included,prices,freeTarget());
+  const deal=()=>M.quote(state,included,prices,giftTarget());
   function save(){
     write('wishes',wishes);write('basket',basket);write('included',included);
-    if(waiverChoice&&!basket.includes(waiverChoice.id)){waiverChoice=null;write('freeChoice',null)}
+    if(giftChoice&&!basket.includes(giftChoice.id)){giftChoice=null;write('freeChoice',null)}
   }
   function add(ids0){
     basket=unique([...basket,...ids0]);included=unique([...included,...ids0]);save();
@@ -5829,7 +5935,7 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     const sc=root.querySelector('.w-scroll');
     if(sc)sc.scrollTop=transition?(scrolls[which]||0):prevScroll;
     bind();refine();
-    if(which==='pick')decoratePicker();
+    if(which==='pick'){DripFullscreen.update();decoratePicker()}
     if(which==='vault'){lightScene(false);if(vaultKind==='diamond'&&!motion.matches)sound('playCrystal','hover')}
     if(which==='win'&&!transition&&$('.g-reprise'))$('.g-reprise').classList.add('rise');
     if(which==='select')showTicket();
@@ -5869,7 +5975,10 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
   function picker(){
     const primary='先逛逛';
     return `<div class="w-invite">
-     <div class="w-sky">${sparkles(13)}<div class="w-rim"><b>Drip</b>${act('skip',wishes.length?'取消':primary+icon('right',14),'w-skip')}</div>
+     <div class="w-sky">${sparkles(13)}<div class="w-rim"><b>Drip</b>
+       <div class="w-invite-tools">${act('skip',wishes.length?'取消':primary,'w-skip')}
+       ${act('fullscreen',DripFullscreen.icon,'w-invite-full','id="wish-fullscreen" aria-label="全屏" aria-pressed="false"')}</div>
+     </div>
        <div class="w-hero-text">${miniTitle('BLACK FRIDAY')}<h1>挑 <span>3</span> 件心愿好物</h1>
        <p class="s-invited">${inviteLine()}</p></div>
        <div class="w-fixture"><div class="w-halo"></div><div class="w-showpiece">
@@ -5943,7 +6052,7 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
   }
   function start(){
     if(draft.length!==3||locked)return;
-    const keep=unique([...read('extra',[]),...state.cards.filter(c=>!c.spent&&c.id).map(c=>c.id),freeTarget()]);
+    const keep=unique([...read('extra',[]),...state.cards.filter(c=>!c.spent&&c.id).map(c=>c.id),giftTarget()]);
     basket=unique([...draft,...basket.filter(x=>!wishes.includes(x)||keep.includes(x))]);
     wishes=draft.slice();
     included=unique([...draft.filter(x=>!alreadyOrdered(x)),...included.filter(x=>basket.includes(x))]);
@@ -6043,6 +6152,14 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     return `<svg width="${size}" height="${size}" viewBox="0 0 28 24" fill="none" aria-hidden="true"><path d="M1.7 8.2 8.3 1h11.4l6.6 7.2L14 22.8z" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="1.45"/><path d="M1.8 8.2h24.4M8.3 1 9 8.2l5 14.6L19 8.2l.7-7.2M9 8.2 14 1l5 7.2" stroke="currentColor" stroke-width="1.1"/></svg>`;
   }
   const oddsOf=(kind,r)=>M.tiers[kind].find(v=>v[0]===r)[1];
+  function printChance(key){
+    const grade=M.gradeOf(key),pool=M.printOdds(grade);
+    return {grade,name:Atelier.rank[grade],seven:pool.find(([rate])=>rate===30)[1],guaranteed:pool[0][1]===0};
+  }
+  function drawCaption(key,opening=false){
+    const odds=printChance(key);
+    return (opening&&odds.guaranteed?'八折保底':odds.name)+' · 七折概率 '+odds.seven+'%';
+  }
   function compactGift(kind){
     const jewel=kind==='diamond',opened=state[kind], ready=canOpen(kind);
     const title=opened?(opened.spent?'已使用':opened.rate===100?'免单卡已到手':prizeRate(opened.rate)+'已到手'):ready?'去开盒':(jewel?'累计满 $60':'单笔满 $20');
@@ -6058,14 +6175,14 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     const q=deal(),basis=diamond?paid():0,goal=diamond?M.diamondThreshold:M.threshold;
     if(state.gold?.spent && state.diamond?.spent)return act('history',icon('check',19)+'<b>两份礼遇已使用</b><span>查看订单</span>'+icon('right',15),'g-spent');
     const rest=Math.max(0,goal-basis-q.total);
-    const title=opened?(opened.spent?giftName(kind)+'已使用':'下一单'+awardLabel(opened.rate)):available?giftName(kind)+'已解锁':diamond?'钻石礼盒':'神秘金礼盒';
-    const sub=opened?(opened.spent?'查看订单':opened.rate===100?'可任选一件单品':'结算自动生效'):diamond?(wide?'30% 免单'+(available?' · 70% 四折':' · 金盒的 6 倍'):'累计满 $60 · 30% 免单'):
+    const title=opened?(opened.spent?giftName(kind)+'已使用':'单件'+prizeRate(opened.rate)):available?giftName(kind)+'已解锁':diamond?'钻石礼盒':'神秘金礼盒';
+    const sub=opened?(opened.spent?'查看订单':'下一单任选一件'):diamond?(wide?'30% 免单'+(available?' · 70% 单件四折':' · 金盒的 6 倍'):'累计满 $60 · 30% 免单'):
       wide?'免一件、半价或 6 折':available?'下一单 · 免一件、半价或 6 折':'单笔满 $20，抽单件免单';
     const description=diamond?rest>0?(q.total?'本单后还差 '+fmt(rest)+' 满 $60':'已付 '+fmt(basis)+' · 还差 '+fmt(rest)):'下单后累计满 $60，可开盒':
       rest>0?'还差 '+fmt(rest)+' 满 $20':'已满 $20，下单即解锁';
     const line=wide&&!available&&!opened?`<div class="l-gauge" role="progressbar" aria-label="${diamond?'累计实付含本单':'本单实付'}" aria-valuenow="${Math.min(goal,basis+q.total)/100}" aria-valuemin="0" aria-valuemax="${goal/100}"><i style="--fill:${Math.min(100,(basis+q.total)/goal*100)}%"></i><u style="width:${Math.min(100,basis/goal*100)}%"></u></div><em>${description}</em>`:'';
-    const action=available?kind:opened?(opened.spent?'history':opened.rate===100?'waiver':'store'):'preview';
-    const hint=available?'开礼盒':opened&&!opened.spent?(opened.rate===100&&q.freeId?'换一件':'去挑选'):'';
+    const action=available?kind:opened?(opened.spent?'history':'waiver'):'preview';
+    const hint=available?'开礼盒':opened&&!opened.spent?(q.giftId?'换一件':'去挑选'):'';
     const crest=`<span class="l-caustic"></span><span class="g-mini">${chest(giftStyle(kind))}<i>${icon('spark',22)}</i></span>`;
     const bar=act(action,crest+`<span class="g-copy"><b>${title}</b><span>${sub}</span>${line}</span>${hint?'<strong>'+hint+'</strong>':''}${icon('right',15)}`,
       'g-ribbon g-'+place+' d-'+kind+(available?' g-ready':'')+(opened?' g-attained':''),`data-kind="${kind}"`);
@@ -6073,9 +6190,9 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     const other=otherKind(kind);
     let extra='';
     if(!state[other]?.spent){
-      const text=canOpen(other)?giftName(other)+'已解锁 · 去开盒':state[other]?giftName(other)+' · '+awardLabel(state[other].rate)+(active?.kind===other?' 已生效':' 已保留'):
+      const text=canOpen(other)?giftName(other)+'已解锁 · 去开盒':state[other]?giftName(other)+' · '+awardLabel(state[other].rate)+(active?.kind===other?(q.giftId?' · 换一件':' · 选一件'):' 已保留'):
         other==='diamond'?'钻石礼盒 · 累计满 $60，30% 免单':'金礼盒 · 单笔满 $20 解锁';
-      extra=act(state[other]?.rate===100&&active?.kind===other?'waiver':'preview',(other==='diamond'?jewelIcon(17):icon('gift',18))+'<span>'+text+'</span>'+icon('right',14),'d-secondary d-'+other,`data-kind="${other}"`);
+      extra=act(state[other]&&active?.kind===other?'waiver':'preview',(other==='diamond'?jewelIcon(17):icon('gift',18))+'<span>'+text+'</span>'+icon('right',14),'d-secondary d-'+other,`data-kind="${other}"`);
     }
     return bar+extra;
   }
@@ -6091,7 +6208,7 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
   function paintAlbum(){
     const bar=$('#w-album');if(!bar)return;
     bar.innerHTML=`<div class="g-album-head"><div class="g-papers">${stamps()}</div>
-      <div><b>集卡礼盒 · ${state.prints.length}/${M.maxDraws}</b><p>${giftKey()?'已解锁，等你开盒':once()?'每张不同的画报解锁一盒':'三次免费机会已用完'}</p></div>
+      <div><b>集卡礼盒 · ${state.prints.length}/${M.maxDraws}</b><p>${giftKey()?drawCaption(giftKey()):once()?'每张不同的画报解锁一盒':'三次免费机会已用完'}</p></div>
       ${act(giftKey()?'open':once()?'next':'cart',giftKey()?'开礼盒':once()?'去混搭':'心愿袋','g-small-act')}</div>`;
     for(const entry of $$('.grimoire-entry')){
       const key=entry.dataset.key, index=state.prints.indexOf(key);
@@ -6151,7 +6268,7 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     $('#w-home').classList.toggle('goldSpotlight',state.cards.length===M.maxDraws&&(!state.gold||!state.diamond));
     const rem=once(),grant=giftKey(),loose=waitingCard();
     const status=pending?'取回上次结果':loose?discount(loose.rate)+'卡待使用'+(rem?' · 剩余 '+rem+' 次':''):grant?'画报已收集，去开盒 · 剩余 '+rem+' 次':
-      rem?'':inUse()?(activeFree()?'下一单，任选一件免单':'下一单'+prizeRate(inUse().rate)+' · 已生效'):M.maxDraws+' 次抽奖已完成 · 继续混搭';
+      rem?'':inUse()?('下一单任选一件'+prizeRate(inUse().rate)):M.maxDraws+' 次抽奖已完成 · 继续混搭';
     fusionGuide.update(rem,status);
     $('#w-bag-count').textContent=basket.length||'';$('#w-bag-count').hidden=!basket.length;
     const s=bookRail();
@@ -6214,13 +6331,13 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     if(pending){mode='retry';label='取回上次结果';hint='不会重复扣次'}
     else if(waitingCard()&&!key){mode='select';label='使用'+discount(waitingCard().rate)+'卡';hint='选一件喜欢的商品'}
     else if(key){
-      mode='open';label='免费开盒';hint='抽折扣，任挑一件用';
+      mode='open';label=key===hot?'免费开盒':'开启待领盒';hint=drawCaption(key);
     }else if(!ready||collecting){
       mode='collect';label=collecting?'正在收卡…':'重试收卡';hint='画报已经保留';
     }else if(once()){
       mode='next';label='再集一张';hint=state.prints.includes(hot)?'换个组合，再开一盒':'新画报解锁免费礼盒';
-    }else if(nextBox()){mode=nextBox();label='开'+giftName(mode);hint=mode==='diamond'?'下一单 · 免一件或四折':'下一单 · 免一件 / 半价 / 6 折'}
-    else if(inUse()){mode=activeFree()?'waiver':'store';label='下一单'+awardLabel(inUse().rate);hint=activeFree()?'去选免单商品':'按新价格挑选'}
+    }else if(nextBox()){mode=nextBox();label='开'+giftName(mode);hint=mode==='diamond'?'任选一件 · 免单或四折':'任选一件 · 免单 / 半价 / 6 折'}
+    else if(inUse()){mode='waiver';label='单件'+prizeRate(inUse().rate);hint='下一单选一件使用'}
     else if(!state.gold||!state.diamond){mode='cart';label=giftName(focusTier());hint=focusTier()==='diamond'?'累计满 $60 · 30% 免单':'满 $20 抽单件免单'}
     else{mode='cart';label='查看心愿袋';hint='画报已收藏'}
     btn.dataset.route=mode;
@@ -6229,7 +6346,19 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     $('#prizeBanner').classList.toggle('g-final',promotion);
     $('#prizeBanner').classList.toggle('d-final',promotion&&(mode==='diamond'||(['store','waiver'].includes(mode)?inUse()?.kind:focusTier())==='diamond'));
     $('.prize-claim-text').textContent=label;
-    $('#w-prize-hint').textContent=hint;
+    const hintEl=$('#w-prize-hint');
+    if(mode==='open'){
+      const {grade,name:gradeName,seven}=printChance(key);
+      btn.dataset.printGrade=grade;
+      const stamp=key+'-'+seven;
+      if(hintEl.dataset.print!==stamp){
+        hintEl.dataset.print=stamp;
+        hintEl.innerHTML=`<span>${gradeName} · 七折概率 </span><strong>${seven}%</strong>`;
+      }
+    }else{
+      delete btn.dataset.printGrade;delete hintEl.dataset.print;
+      hintEl.textContent=hint;
+    }
     const marker=state.prints.join('|')+'#'+state.cards.length;
     if($('#g-reveal-book').dataset.entries!==marker){
       $('#g-reveal-book').dataset.entries=marker;
@@ -6363,12 +6492,12 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
   }
   function vaultScreen(){
     const kind=vaultKind,diamond=kind==='diamond',eligible=canOpen(kind),used=state[kind],q=deal();
-    const go=eligible?kind:used?(used.spent?'history':used.rate===100?'waiver':'store'):!q.lines.length?(wishes.length?'store':'pickback'):'cart';
-    const copy=eligible?'开启'+giftName(kind):used?(used.spent?'查看订单':used.rate===100?'挑选免单商品':'使用优惠'):(q.lines.length?'去心愿袋 · '+fmt(q.total):'去挑选好物');
+    const go=eligible?kind:used?(used.spent?'history':inUse()?.kind===kind?'waiver':'cart'):!q.lines.length?(wishes.length?'store':'pickback'):'cart';
+    const copy=eligible?'开启'+giftName(kind):used?(used.spent?'查看订单':inUse()?.kind===kind?'挑选一件使用':'已保留 · 查看心愿袋'):(q.lines.length?'去心愿袋 · '+fmt(q.total):'去挑选好物');
     return `<div class="g-world ${kind} vault d-stage">
       <div class="w-rim">${act('previous',icon('back',20),'w-icon','aria-label="返回"')}${editionTabs(kind)}${act('rules','规则','w-skip')}</div>
       <div class="g-scene ${kind}">${burstNodes()}
-        ${diamond?diamondIntro(eligible):stageHeader('MYSTERY GIFT',eligible?'金礼盒已解锁':'神秘金礼盒','下一单，有机会任选一件免单')}
+        ${diamond?diamondIntro(eligible):stageHeader('MYSTERY GIFT',eligible?'金礼盒已解锁':'神秘金礼盒','下一单任选一件，免单、半价或六折')}
         ${largeBox(kind,eligible)}
       </div>
       <div class="g-vault-foot">
@@ -6382,7 +6511,7 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     return `<div class="g-world ${kind} d-opening">
       <div class="w-rim"><b>Drip</b></div>
       <div class="g-scene ${kind}">${burstNodes()}
-        ${diamond?diamondIntro():stageHeader(special?'THE GOLDEN BOX':'WISH EDITION',special?'神秘金礼盒':'心愿礼盒',special?'下一单 · 免一件 / 半价 / 6 折':'揭晓你的专属折扣')}
+        ${diamond?diamondIntro():stageHeader(special?'THE GOLDEN BOX':'WISH EDITION',special?'神秘金礼盒':'心愿礼盒',special?'任选一件 · 免单 / 半价 / 6 折':drawCaption(p.key,true))}
         <button id="w-open" aria-label="揭晓礼盒" type="button">
           ${special?'<div class="g-halo-core">'+icon('spark',26)+'</div>':pearl(p.key)}
           <div class="g-box-anchor">${chest(special?giftStyle(kind):'',diamond)}<em class="g-flash">${icon('spark',39)}</em></div>
@@ -6418,7 +6547,7 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
       if(t?.ticket!==act0.ticket||t.type!==act0.type)throw Error('核对中');
       state=res.state;ready=true;receipt=t;
       if(buy){
-        if(t.order.freeId){waiverChoice=null;write('freeChoice',null)}
+        if(t.order.giftId||t.order.freeId){giftChoice=null;write('freeChoice',null)}
         const done=new Set(t.order.lines.map(x=>x.id));
         basket=basket.filter(id=>!done.has(id));included=included.filter(id=>!done.has(id));save();
         sound('playPrizePop','high',22);buzz([18,26,30]);
@@ -6471,7 +6600,7 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
   }
   function assignTile(id,c){
     let cost=prices[id]-M.cut(prices[id],c.rate);
-    if(inUse()&&!activeFree())cost-=M.cut(cost,inUse().rate);
+    if(!activeFree()&&deal().giftId===id)cost-=M.cut(cost,inUse().rate);
     const chosen=c.id===id;
     const prev=state.cards.find(x=>x.id===id&&x.key!==c.key&&!x.spent);
     const marker=activeFree()&&deal().freeId===id?'免单中':prev?'换卡':chosen?'在用':'';
@@ -6539,9 +6668,9 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     wrap.onpointerdown=aim;wrap.onpointermove=aim;wrap.onpointerup=rest;wrap.onpointerleave=rest;wrap.onpointercancel=rest;
   }
   function medallion(g){
-    return `<div class="g-medal" role="img" aria-label="下一单${awardLabel(g.rate)}">
+    return `<div class="g-medal" role="img" aria-label="下一单任选一件${prizeRate(g.rate)}">
       <div class="g-ornament"></div><div class="g-etch"></div><div class="g-coin">
-       <i>Drip</i><b>${prizeRate(g.rate)}</b><span>${g.rate===100?'ONE ITEM':'NEXT ORDER'}</span>
+       <i>Drip</i><b>${prizeRate(g.rate)}</b><span>ONE ITEM</span>
       </div><div class="g-foil"></div>
       <em>${icon('spark',40)}</em><em>${icon('spark',22)}</em>
     </div>`;
@@ -6556,9 +6685,9 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
 
     const finale=!gold&&state.cards.length===M.maxDraws&&!state.gold&&!firstOrder()&&!state.diamond&&!nextKind;
     const finaleTier=focusTier();
-    const title=gold?(excess&&usable.kind!==kind?(g.rate===100?'又得一张免单卡':'获得'+prizeRate(g.rate)+'卡'):'下一单'+awardLabel(g.rate)):name(c.id);
+    const title=gold?(excess&&usable.kind!==kind?(g.rate===100?'又得一张免单卡':'获得'+prizeRate(g.rate)+'卡'):g.rate===100?'下一单免一件':'单件'+prizeRate(g.rate)):name(c.id);
     const held=M.rewards(state)[1];
-    const unlock=gold?(excess?(usable.rate===100?(held.rate===100?'两张免单卡，分两单使用':'先免一件，'+prizeRate(held.rate)+'留给再下一单'):'先用'+prizeRate(usable.rate)+'，另一份保留'):g.rate===100?'任选一件，下单前可换':'全单自动生效'):'第 '+state.cards.length+' 张画报';
+    const unlock=gold?(excess?(usable.rate===100?(held.rate===100?'两张免单卡，分两单使用':'先免一件，'+prizeRate(held.rate)+'留给再下一单'):'先用'+prizeRate(usable.rate)+'，另一份保留'):'下一单任选一件，结算前可换'):'第 '+state.cards.length+' 张画报';
     const art=gold?medallion(g):photo(c.id,'g-product');
     return `<div class="g-world g-result ${kind} ${finale?'g-encore':''} ${diamond&&g.rate===100?'d-grand-winner':''}">
      <div class="w-rim"><b>Drip</b>${act('dismiss',icon('close'),'w-icon','aria-label="关闭"')}</div>
@@ -6573,9 +6702,9 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
        </div>`:''}
      </div>
      <div class="g-endcard">
-      ${gold?`<div class="g-more-title"><b>${nextRate===100?(wishes.length?'心愿好物 · 选一件':'选一件免单'):'下一单到手价'}</b>${nextKind?act(nextKind,'另有'+giftName(nextKind)+'待开 '+icon('right',14),'d-additional'):act(nextRate===100?'waiver':'store','看全部 '+icon('right',14))}</div>
-        <div class="g-upsell">${nextRate===100?wishPicks().slice(0,3).map(id=>freeTile(id,true)).join(''):bestPicks().slice(0,3).map(id=>offerTile(id,'instant')).join('')}</div>
-        ${launch(nextRate===100?'waiver':'store',(nextRate===100?'从全部 36 件里选一件 ':'按'+prizeRate(nextRate)+'挑下一单 ')+icon('forward',17),'g-primary')}`:
+      ${gold?`<div class="g-more-title"><b>${wishes.length?'心愿好物 · 选一件':'选一件享'+prizeRate(nextRate)}</b>${nextKind?act(nextKind,'另有'+giftName(nextKind)+'待开 '+icon('right',14),'d-additional'):act('waiver','看全部 '+icon('right',14))}</div>
+        <div class="g-upsell">${wishPicks().slice(0,3).map(id=>giftTile(id,true)).join('')}</div>
+        ${launch('waiver','从全部 36 件里选一件 '+icon('forward',17),'g-primary')}`:
        `<div class="g-recap">${finale?`<div class="l-souvenir">${photo(c.id)}<b>${name(c.id)}</b><s>${fmt(line.price)}</s><strong>${fmt(line.total)}</strong></div>`:
          `<span>${icon('check',14)} ${line.free?'已免单，折扣卡保留':'已省 '+fmt(line.saved)}</span>${act('cart','心愿袋 '+fmt(total.total)+icon('right',15))}`}</div>
         ${launch(next,next==='open'?'开启下一盒':next==='next'?'再集一张，免费开第'+(state.cards.length===1?'二':'三')+'盒':nextKind?'开启'+giftName(nextKind):'去心愿袋 · '+fmt(total.total),'g-primary')}
@@ -6619,38 +6748,42 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     requestAnimationFrame(frame);
   }
   function wishPicks(){return unique([...wishes,...included,...basket,...order])}
-  function freeTile(id,quick=false){
-    const selected=deal().freeId===id,liked=wishes.includes(id),price=prices[id];
-    return act('free-pick',`<div>${photo(id)}${liked?'<span class="s-heart">'+icon('heart',14)+'</span>':''}<i>${icon(selected?'check':'plus',14)}</i></div>
-      <span>${name(id)}</span><strong>${selected?'已免单':quick?'选这件':fmt(price)}</strong>${selected||quick?'<s>'+fmt(price)+'</s>':''}`,
-      'w-store-tile s-free-tile'+(selected?' picked':''),`data-id="${id}" aria-pressed="${selected}" aria-label="${name(id)}，${fmt(price)}，${selected?'已免单':'选这件免单'}"`);
+  function giftTile(id,quick=false){
+    const selected=deal().giftId===id,liked=wishes.includes(id);
+    const preview=M.item(state,id,prices,id);
+    const text=preview.free?(selected?'已免单':quick?'选这件':fmt(preview.price)):fmt(preview.total);
+    const was=!preview.free||quick||selected?'<s>'+fmt(preview.price)+'</s>':'';
+    const label=selected?'已选，':'选这件，';
+    return act(preview.free?'free-pick':'instant',`<div>${photo(id)}${liked?'<span class="s-heart">'+icon('heart',14)+'</span>':''}<i>${icon(selected?'check':'plus',14)}</i></div>
+      <span>${name(id)}</span><strong>${text}</strong>${was}`,
+      'w-store-tile s-free-tile'+(selected?' picked':''),`data-id="${id}" aria-pressed="${selected}" aria-label="${name(id)}，${label}${preview.free?'免单':'到手价 '+fmt(preview.total)}"`);
   }
   function waiverScreen(){
     const award=inUse();
-    if(!activeFree())return storeScreen();
+    if(!award)return storeScreen();
     const lead=wishes.length?wishes:included.slice(0,3),rest=wishPicks().filter(x=>!lead.includes(x));
-    const shelf=items=>'<div class="g-shelf">'+items.map(id=>freeTile(id)).join('')+'</div>';
-    return head('选一件免单','',true)+`<div class="w-scroll w-lounge g-store s-waivers ${award.kind}">
+    const shelf=items=>'<div class="g-shelf">'+items.map(id=>giftTile(id)).join('')+'</div>';
+    return head('选一件'+prizeRate(award.rate),'',true)+`<div class="w-scroll w-lounge g-store s-waivers ${award.kind}">
       <div class="s-waiver-hero"><span class="s-waiver-box">${chest(giftStyle(award.kind))}</span>
-         <div><b>${giftName(award.kind)} · 免单卡</b><span>下一单任选一件，结算前可换</span></div></div>
+         <div><b>${giftName(award.kind)} · ${prizeRate(award.rate)}卡</b><span>下一单任选一件，结算前可换</span></div></div>
       ${lead.length?'<h3>'+(wishes.length?'我的心愿':'心愿袋')+'</h3>'+shelf(lead):''}
       <h3>${lead.length?'更多好物':'全部好物'}</h3>${shelf(rest)}</div>`;
   }
-  function pickFree(id){
+  function pickGift(id){
     const award=inUse();
-    if(award?.rate!==100||!ids.includes(id)){show('cart');return}
-    const prior=freeTarget(),added=prior===id?waiverChoice.added:!included.includes(id);
+    if(!award||!ids.includes(id)){show('cart');return}
+    const prior=giftTarget(),added=prior===id?giftChoice.added:!included.includes(id);
     // If a new gift replaces an auto-added gift, never silently bill the old one.
-    if(prior&&prior!==id&&waiverChoice.added&&!included.includes(id)){
+    if(prior&&prior!==id&&giftChoice.added&&!included.includes(id)){
       included=included.filter(x=>x!==prior);
-      if(!waiverChoice.inBag)basket=basket.filter(x=>x!==prior);
+      if(!giftChoice.inBag)basket=basket.filter(x=>x!==prior);
     }
-    waiverChoice={kind:award.kind,seq:award.seq,time:award.time,id,added,inBag:prior===id?waiverChoice.inBag:basket.includes(id)};
-    write('freeChoice',waiverChoice);add([id]);
+    giftChoice={kind:award.kind,seq:award.seq,time:award.time,id,added,inBag:prior===id?giftChoice.inBag:basket.includes(id)};
+    write('freeChoice',giftChoice);add([id]);
     sound('playDrop',1);buzz(12);
     if(view==='waiver'&&pile.at(-1)==='cart')back();
     else show('cart',view==='win');
-    const chosen=root.querySelector('.s-waived');
+    const chosen=root.querySelector('.s-gift-line');
     if(chosen){
       chosen.scrollIntoView({block:'nearest',behavior:motion.matches?'instant':'smooth'});
       animate(chosen,[{backgroundColor:'#ffd7976b'},{backgroundColor:'transparent'}],690);
@@ -6666,16 +6799,19 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
   }
   function storeScreen(){
     const q=deal(),list=bestPicks();
-    return head(activeFree()?'挑选单品':inUse()?'下一单'+prizeRate(inUse().rate):'挑选单品',act('cart',icon('bag',21)+' '+included.length),!!pile.length)+
-      `<div class="w-scroll w-lounge g-store">${activeFree()?act('waiver',icon('gift',18)+'<span>'+(q.freeId?name(q.freeId)+'免单 · 换一件':'任选一件免单')+'</span>'+icon('right',15),'s-free-strip '+inUse().kind):inUse()?'<div class="g-strip '+(inUse().kind==='diamond'?' d-strip':'')+'">'+icon('gift',20)+' 已显示下一单到手价</div>':''}<div class="g-shelf">${list.map(id=>offerTile(id,'store-pick')).join('')}</div></div>
+    const badge=inUse()?act('waiver',icon('gift',18)+'<span>'+(q.giftId?name(q.giftId)+' · '+prizeRate(q.giftRate)+' · 换一件':'任选一件'+prizeRate(q.giftRate))+'</span>'+icon('right',15),'s-free-strip '+inUse().kind):'';
+    return head('挑选单品',act('cart',icon('bag',21)+' '+included.length),!!pile.length)+
+      `<div class="w-scroll w-lounge g-store">${badge}<div class="g-shelf">${list.map(id=>offerTile(id,'store-pick')).join('')}</div></div>
       <div class="w-bottom"><div class="w-total">已选 ${included.length} 件<strong>${fmt(q.total)}</strong></div>${launch('cart','查看心愿袋 '+icon('forward',17))}</div>`;
   }
   function lineHtml(id,line,canEdit=false){
     const current=line||unit(id);
-    const label=current.free?giftName(current.giftKind)+' · 单件免单':current.giftKind?giftName(current.giftKind)+'价':current.goldSaved?'金礼盒价':current.rate?discount(current.rate)+' · 已生效':'黑五价';
+    const label=current.giftKind?giftName(current.giftKind)+(current.giftRate?' · 单件'+prizeRate(current.giftRate):'价'):current.goldSaved?'金礼盒价':current.rate?discount(current.rate)+' · 已生效':'黑五价';
     const card=canEdit&&state.cards.find(c=>c.id===id&&!c.spent);
-    const edit=canEdit&&line?.free?act('waiver','已免单 · 换一件 '+icon('swap',13),'g-change-card s-free-switch '+line.giftKind):card?act('select',discount(card.rate)+' · 换商品 '+icon('swap',13),'g-change-card','data-key="'+card.key+'"'):null;
-    return `<div class="w-itemline${line?.free?' s-waived '+line.giftKind:''}" data-sku="${id}">${canEdit?act('toggle',icon('check',14),'w-toggle',`data-id="${id}" aria-pressed="${!!line}" aria-label="选择${name(id)}"`):''}
+    const gift=canEdit&&line?.giftKind?act('waiver',(line.free?'已免单':prizeRate(line.giftRate))+' · 换一件 '+icon('swap',13),'g-change-card s-free-switch '+line.giftKind):'';
+    const standard=card&&!line?.free?act('select',discount(card.rate)+'卡 · 换商品 '+icon('swap',13),'g-change-card s-print-switch','data-key="'+card.key+'"'):'';
+    const edit=gift+standard;
+    return `<div class="w-itemline${line?.giftKind?' s-gift-line '+line.giftKind+(line.free?' s-waived':''):''}" data-sku="${id}">${canEdit?act('toggle',icon('check',14),'w-toggle',`data-id="${id}" aria-pressed="${!!line}" aria-label="选择${name(id)}"`):''}
        <div class="w-bag-pic">${photo(id)}</div>
        <div class="w-grow"><b>${name(id)}</b><div class="w-meta">${edit||(line?label:'暂不结算')}</div></div>
        <div class="g-actual"><b>${current.free?'免单':fmt(current.total)}</b>${current.saved?'<s>'+fmt(current.price)+'</s>':''}</div>
@@ -6686,12 +6822,16 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     const chosen=new Map(q.lines.map(l=>[l.id,l]));
     const rows=basket.map(id=>lineHtml(id,chosen.get(id),true)).join('');
     const topup=!state[kind]&&!eligible&&gap>0&&q.lines.length>0;
-    const extra=bestPicks().filter(id=>!included.includes(id)&&(!topup||unit(id).total>=gap)).slice(0,9);
+    const extra=bestPicks().filter(id=>{
+      if(included.includes(id))return false;
+      if(!topup)return true;
+      return M.quote(state,[...included,id],prices,giftTarget()).total-q.total>=gap;
+    }).slice(0,9);
     if(topup)extra.sort((a,b)=>unit(a).total-unit(b).total);
     const more=extra.length?`<div class="w-divider">${topup?(kind==='diamond'?'加一件，解锁钻石礼盒':'任选一件，即满 $20'):'再逛逛'}${act('store','全部单品 '+icon('right',14))}</div>
       <div class="g-scroll-items">${extra.map(id=>offerTile(id,'plus')).join('')}</div>`:'';
-    const route=pending?'retry':eligible&&!inUse()?eligible:included.length?'review':activeFree()?'waiver':'store';
-    const cta=pending?'核对上次结果':eligible&&!inUse()?'开启'+giftName(eligible):included.length?'去结算 '+icon('forward',17):activeFree()?'挑选免单商品':'去选商品';
+    const route=pending?'retry':eligible&&!inUse()?eligible:included.length?'review':inUse()?'waiver':'store';
+    const cta=pending?'核对上次结果':eligible&&!inUse()?'开启'+giftName(eligible):included.length?'去结算 '+icon('forward',17):inUse()?'挑选一件使用':'去选商品';
     return head('心愿袋',act('history','订单记录'),!!pile.length)+
       `<div class="w-scroll w-lounge g-cart-body">
        ${giftBar('cart')}
@@ -6708,12 +6848,12 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     return `<div class="w-lines">${q.lines.map(l=>lineHtml(l.id,l)).join('')}</div>
       <div class="w-subtotal"><span>商品小计</span><b>${fmt(q.base)}</b></div>
       ${q.wishSaved?'<div class="w-subtotal"><span>心愿礼盒</span><b>− '+fmt(q.wishSaved)+'</b></div>':''}
-      ${q.goldRate?'<div class="w-subtotal g-gold-saved"><span>金礼盒 · '+(q.freeId?'单件免单':prizeRate(q.goldRate))+'</span><b>− '+fmt(q.goldSaved)+'</b></div>':''}
-      ${q.diamondRate?'<div class="w-subtotal d-saved"><span>钻石礼盒 · '+(q.freeId?'单件免单':prizeRate(q.diamondRate))+'</span><b>− '+fmt(q.diamondSaved)+'</b></div>':''}
+      ${q.goldRate?'<div class="w-subtotal g-gold-saved"><span>金礼盒 · '+((q.giftId||q.freeId?'单件':'')+prizeRate(q.goldRate))+'</span><b>− '+fmt(q.goldSaved)+'</b></div>':''}
+      ${q.diamondRate?'<div class="w-subtotal d-saved"><span>钻石礼盒 · '+((q.giftId||q.freeId?'单件':'')+prizeRate(q.diamondRate))+'</span><b>− '+fmt(q.diamondSaved)+'</b></div>':''}
       <div class="w-subtotal final"><span>实付</span><strong>${fmt(q.total)}</strong></div>`;
   }
   function reviewScreen(){
-    const q=deal();review={type:'redeem',ids:included.slice(),total:q.total,freeId:q.freeId,rev:state.rev,edition:M.edition};
+    const q=deal();review={type:'redeem',ids:included.slice(),total:q.total,giftId:q.giftId,freeId:q.freeId,rev:state.rev,edition:M.edition};
     return head('核对订单','',true)+`<div class="w-scroll w-lounge">${(!state.gold||!state.diamond)?giftBar('review'):''}${orderBlock(q)}</div>
       <div class="w-bottom">${launch('confirm','确认下单 · '+fmt(q.total))}</div>`;
   }
@@ -6729,7 +6869,7 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
           ${largeBox(kind,true)}
         </div>
         <div class="g-vault-foot">${ratesPanel(kind)}
-          ${launch(kind,diamond?'开钻石礼盒，抽下一单优惠':'开金礼盒，抽下一单优惠',diamond?'d-ice-cta':'w-champagne')}
+          ${launch(kind,diamond?'开钻石礼盒，抽单件优惠':'开金礼盒，抽单件优惠',diamond?'d-ice-cta':'w-champagne')}
           <div class="d-order-links">${alt}${act('history','本单明细 '+icon('right',13),'g-link')}</div>
         </div></div>`;
     }
@@ -6745,14 +6885,20 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     return head('订单','',true)+`<div class="w-scroll w-lounge"><div class="d-total-spend"><span>累计实付</span><b>${fmt(paid())}</b></div>
       ${nextBox()?giftBar('cart'):''}${state.orders.slice().reverse().map(o=>'<div class="w-history-block"><div class="w-divider">订单 № '+o.seq+'<span>'+M.day(o.time)+'</span></div>'+orderBlock(o)+'</div>').join('')||'<div class="w-empty">还没有订单</div>'}</div>`;
   }
+  function gradeTable(){
+    const row=rank=>`<tr data-grade="${rank}"><th scope="row"><i></i>${Atelier.rank[rank]}</th>${M.printOdds(rank).map(([r,p])=>`<td>${p}%</td>`).join('')}</tr>`;
+    return `<table class="w-grade-table" aria-label="按画报等级划分的普通礼盒中奖概率">
+      <thead><tr><th scope="col">画报等级</th><th scope="col">九折</th><th scope="col">八折</th><th scope="col">七折</th></tr></thead>
+      <tbody>${Object.keys(M.tiers.print).map(row).join('')}</tbody></table>`;
+  }
   function rulesScreen(){
     const rates=type=>'<div class="w-rates">'+M.tiers[type].map(([r,p])=>'<div><b>'+(r===100?'单件免单':prizeRate(r))+'</b><span>'+p+'%</span></div>').join('')+'</div>';
     return head('活动规则','',true)+`<div class="w-scroll w-lounge w-rules-copy">
-      <h3>集 3 张画报，免费开 3 盒</h3><p>用三件心愿好物两两混搭，或自由换款。前 3 张不同画报各解锁一次抽奖，每张折扣卡任选一件商品使用，下单前可换。之后还可以继续收集画报。</p>${rates('print')}
-      <h3>单笔实付满 $20，开金礼盒</h3><p>下一单有 5% 机会任选一件免单，也有机会享整单半价或六折。</p>${rates('gold')}
-      <h3>累计实付满 $60，开钻石礼盒</h3><p>所有订单的折后实付都算。下一单的单件免单概率升到 30%，其余 70% 享整单四折。</p>${rates('diamond')}
-      <h3>免单卡怎么用？</h3><p>在心愿清单或全场 36 件里任选一件。没选时，默认免去结算中折后价最高的一件，确认下单前可换。免单商品不消耗普通折扣卡。</p>
-      <h3>两份大奖，分两单用</h3><p>金礼盒、钻石礼盒各限一次，可同一笔解锁。优惠从开盒后的下一单起生效，先用免单卡，再用折扣力度更大的礼盒。普通折扣卡可以叠加整单折扣，每件按美分四舍五入。</p>
+      <h3>集 3 张画报，免费开 3 盒</h3><p>每张不同的画报解锁一个心愿礼盒，最多 3 盒。画报等级越高，越容易抽到七折。珍藏款和隐藏款保底八折。</p>${gradeTable()}
+      <h3>单笔实付满 $20，开金礼盒</h3><p>下一单任选一件，抽免单、半价或六折。</p>${rates('gold')}
+      <h3>累计实付满 $60，开钻石礼盒</h3><p>所有订单的折后实付都计入累计。下一单任选一件，免单概率提升至 30%，其余 70% 享四折。</p>${rates('diamond')}
+      <h3>每张优惠卡只用在一件商品上</h3><p>在心愿清单或全部 36 件里任选一件，确认下单前可换。金盒、钻石盒未指定商品时，默认选中折后价最高的一件。其余商品按各自的价格结算。</p>
+      <h3>两份大奖，分两单用</h3><p>金礼盒、钻石礼盒各限一次，可同一笔解锁。从开盒后的下一单开始，优先使用力度更大的礼盒优惠。选中的商品先用普通折扣卡，再享礼盒折扣。免单会保留普通卡。按美分四舍五入。</p>
       <p>体验版不收款、不发货，优惠不可兑换。</p>
       <a class="w-credit" href="assets/music/CREDITS.txt" target="_blank" rel="noopener">音乐署名 ↗</a>
       ${!offline?'<a class="w-credit" href="?classic=1">经典活动 ↗</a>':''}
@@ -6764,6 +6910,9 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     const a=el.dataset.w,id=el.dataset.id;
     if(!['pickit','section','start','confirm','gold','diamond','open'].includes(a))sound('playSelect');
     switch(a){
+      case 'fullscreen':
+        clearTimeout(toastTimer);$('#w-toast').classList.remove('on');
+        DripFullscreen.toggle(toast);break;
       case 'skip':write('started',M.edition);started=true;back();break;
       case 'dismiss':hide();break;
       case 'previous':back();break;
@@ -6786,17 +6935,17 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
       case 'vault':preview(focusTier());break;
       case 'preview':preview(el.dataset.kind);break;
       case 'cart':show('cart',!!view&&!['vault','store','history'].includes(view));break;
-      case 'waiver':scrolls.waiver=0;show(activeFree()?'waiver':'store',!!view);break;
-      case 'free-pick':pickFree(id);break;
+      case 'waiver':scrolls.waiver=0;show(inUse()?'waiver':'store',!!view);break;
+      case 'free-pick':case 'instant':pickGift(id);break;
       case 'store':show('store',!!view&&view!=='cart');break;
       case 'store-pick':{
         if(included.includes(id))included=included.filter(k=>k!==id);
         else{add([id]);write('extra',unique([...read('extra',[]),id]));buzz(9)}
         save();draw('store',false);break;
       }
-      case 'instant':case 'plus':{
+      case 'plus':{
         add([id]);write('extra',unique([...read('extra',[]),id]));buzz(9);
-        if(a==='instant')show('cart',true);else{draw('cart',false);toast('已加入'+name(id))}
+        draw('cart',false);toast('已加入'+name(id));
         break;
       }
       case 'toggle':included=included.includes(id)?included.filter(k=>k!==id):[...included,id];save();draw('cart',false);break;
@@ -6838,7 +6987,7 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
       state=M.initial();ready=true;
       wishes=[];basket=[];included=[];draft=[];pile=[];scrolls={};
       hot=railKey=view='';vaultKind='gold';
-      waiverChoice=pending=receipt=currentOffer=latestArt=enterKey=review=cardKey=null;
+      giftChoice=pending=receipt=currentOffer=latestArt=enterKey=review=cardKey=null;
       hinted=started=busy=locked=choosingAfterDraw=false;firstPick=true;
       stopHint();clearTimeout(toastTimer);$('#w-toast').classList.remove('on');
       root.removeAttribute('aria-busy');
