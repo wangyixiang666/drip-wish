@@ -1488,12 +1488,14 @@ svg{flex-shrink:0}
 @keyframes gFill{from{width:0}}
 .g-copy em{font-size:13px;font-weight:600;font-style:normal;color:#fff1df}
 .g-cart>.g-copy+svg,.g-review>.g-copy+svg{width:14px}
-.g-world.gold .g-box-anchor.g-large{width:min(83cqw,68cqh);bottom:22%;animation:gTease 4.55s ease-in-out infinite}
+.g-world.gold .g-box-anchor.g-large{width:min(83cqw,68cqh);bottom:22%;animation:none}
+.g-world.gold .g-box-anchor.g-large .w-case{animation:gTease 4.55s ease-in-out infinite}
 .g-box-anchor.g-large .w-lid{animation:gGoldLift 4.55s linear infinite}
 .g-box-anchor.g-large .w-case{filter:drop-shadow(0 13px 9px #3400046a)}
 .g-reprise{position:absolute;inset:0;z-index:6;visibility:hidden;opacity:0;overflow:hidden;transition:visibility .01s,opacity .58s ease-out}
 .g-reprise.rise{visibility:visible;opacity:1}
-.g-reprise.rise .g-box-anchor{animation:gCrownUp .93s cubic-bezier(.18,.74,.21,1) both,gTease 4.55s .96s ease-in-out infinite}
+.g-reprise.rise .g-box-anchor{animation:none}
+.g-reprise.rise .g-box-anchor .w-case{animation:gCrownUp .93s cubic-bezier(.18,.74,.21,1) both,gTease 4.55s .96s ease-in-out infinite}
 .g-reprise .g-title{top:max(calc(46px + var(--top)),11cqh)}
 .g-reprise .g-title h2{font-size:clamp(28px,min(10cqw,7cqh),52px)}
 .g-scene.g-reprise .g-box-anchor{width:min(82cqw,63cqh);bottom:22%}
@@ -4259,7 +4261,7 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     }else if(act.type==='apply'){
       const card=state.cards.find(c=>c.key===act.key);
       if(!card||card.spent)fail('这张卡已经用过或不存在');
-      if(!Object.hasOwn(prices,act.id)||typeof act.id!=='string')fail('请选择一件商品',400);
+      if(typeof act.id!=='string'||!Object.hasOwn(prices,act.id))fail('请选择一件商品',400);
       const occupied=state.cards.find(c=>c.id===act.id&&!c.spent&&c.key!==act.key);
       if(occupied)occupied.id=card.id;
       card.id=act.id;receipt.card={...card};
