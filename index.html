@@ -2799,6 +2799,100 @@ THE FONT SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS
 }
 @media(max-width:336px){.w-cart .g-change-card svg{display:none}}
 </style>
+  <style>
+/* Gilded paper and blue velvet. Share and invite are part of the existing reveal. */
+.wish-mode #revealActions:has(#shareLook){
+ display:grid;grid-template-columns:clamp(38px,11.6vw,50px) 1.22fr 1fr .88fr;gap:clamp(4px,1.35vw,9px);align-items:center
+}
+.wish-mode #revealActions:has(#shareLook) button{min-width:0;white-space:nowrap;font-size:clamp(12px,3.45vw,15px);padding:0 2px;overflow:hidden;letter-spacing:.01em}
+.wish-mode #revealActions:has(#shareLook) #savePoster span{display:none}
+.wish-mode #revealActions:has(#shareLook) #savePoster svg{display:block;width:19px;height:19px}
+.wish-mode #revealActions #shareLook{
+ position:relative;display:flex;align-items:center;justify-content:center;gap:4px;
+ background:linear-gradient(112deg,#41071a,#941b40 48%,#57132c);border:1px solid #b66b5f;
+ color:#fff3d6;box-shadow:0 4px 9px #59142b21,inset 0 1px 2px #ffdb8b91;
+ transition:transform .26s,box-shadow .31s
+}
+.wish-mode #revealActions #shareLook:active{transform:scale(.95)}
+.wish-mode #shareLook svg{display:block;width:17px;height:17px;flex:none}
+.wish-mode #shareLook:before,.drip-invitation .iv-cta:before{
+ content:'';position:absolute;inset:-60% -120%;pointer-events:none;
+ background:linear-gradient(105deg,transparent 38%,#fff2d84d 49%,transparent 60%);
+ transform:translateX(-58%);animation:ivFlash 5s 1.2s cubic-bezier(.24,.62,.17,1) infinite
+}
+.wish-mode #revealActions #shareLook.iv-ok{background:linear-gradient(119deg,#10473b,#207866);border-color:#5a9582}
+.iv-note{
+ position:fixed;left:50%;top:max(env(safe-area-inset-top),18px);z-index:18001;display:flex;align-items:center;gap:9px;
+ color:#fff1d7;background:linear-gradient(110deg,#31071df5,#691c39f7);padding:9px 17px 9px 10px;border:1px solid #ffe7bd7d;white-space:nowrap;pointer-events:none;
+ border-radius:27px;box-shadow:0 8px 30px #3e101f35;opacity:0;transform:translate(-50%,-75%) scale(.91);visibility:hidden;
+ transition:opacity .24s,transform .38s cubic-bezier(.22,.81,.27,1);font:600 14px/1.3 system-ui,sans-serif
+}
+.iv-note>img{width:32px;height:32px;object-fit:contain;border-radius:50%;background:linear-gradient(#fff0df,#ffd1c4)}
+.iv-note button{font:inherit;background:none;color:#ffe5af;border-left:1px solid #fff3;padding:3px 0 3px 10px}
+.iv-note.iv-on{visibility:visible;transform:translate(-50%,0) scale(1);opacity:1;pointer-events:auto}
+.drip-invitation{
+ box-sizing:border-box;position:fixed;z-index:18500;max-width:calc(100vw - 30px);width:min(372px,94vw);
+ max-height:calc(100dvh - max(28px,env(safe-area-inset-top)) - max(16px,env(safe-area-inset-bottom)));
+ inset:0;margin:auto;padding:0;overscroll-behavior:contain;scrollbar-width:none;overflow:auto;
+ border:1px solid #f1c28a8a;border-radius:30px;box-shadow:0 21px 78px #23041076,0 0 0 4px #fff4e41a;
+ background:#39091a;color:#fff5dc;outline:none;font-family:var(--serif,Georgia,"Songti SC",serif);
+ text-align:center;container-type:inline-size;color-scheme:dark;
+}
+.drip-invitation::backdrop{background:#14051099;backdrop-filter:blur(9px) saturate(80%);-webkit-backdrop-filter:blur(9px) saturate(80%)}
+.drip-invitation[open]{animation:ivEnter .52s cubic-bezier(.18,.79,.25,1) both}
+.drip-invitation[open]::backdrop{animation:ivDim .33s ease both}
+.drip-invitation .iv-stage{position:relative;isolation:isolate;overflow:hidden;padding:clamp(20px,4vh,36px) 5.5cqw 6.4cqw;
+ background:radial-gradient(ellipse 77% 46% at 50% 46%,#d175476b,transparent),linear-gradient(#38031259,#33021338 55%,#26030ef0 95%),url(assets/atelier/velours.webp) center/cover
+}
+.drip-invitation .iv-x,.drip-invitation .iv-later{background:transparent;border:none;color:inherit;touch-action:manipulation}
+.drip-invitation .iv-x{display:grid;place-items:center;position:absolute;top:11px;right:11px;z-index:2;width:38px;height:38px;border-radius:50%;background:#ffffff13}
+.drip-invitation .iv-caption{font:italic bold 32px/.98 Georgia,serif;letter-spacing:-.08em;color:#ffddab;margin:0 0 3.8cqw;text-shadow:0 1px 8px #ffe7b82e}
+.drip-invitation h2{font:700 clamp(20px,7.5cqw,29px)/1.32 var(--serif,Georgia,serif);margin:0;letter-spacing:.035em;color:inherit}
+.drip-invitation .iv-look{position:relative;display:grid;place-items:center;isolation:isolate;height:min(72cqw,32dvh);margin:5.6cqw 0;perspective:720px}
+.iv-look:before,.iv-look:after{content:"";position:absolute;inset:33% -7%;border:1px solid #ffe4a668;border-radius:50%;transform:rotate(-18deg);box-shadow:0 0 8px #ffe7ba35}
+.iv-look:after{inset:25% -1%;transform:rotate(14deg);opacity:.52}
+.iv-look i,.iv-look b{position:absolute;width:min(57cqw,25dvh);height:min(71cqw,31.25dvh);border-radius:5cqw;transform:rotateY(-7deg) rotate(-6deg);background:linear-gradient(131deg,#ffebcd,#bb8455 52%,#fdeec9);box-shadow:0 12px 29px #14000c66}
+.iv-look b{background:radial-gradient(ellipse at top,#fffbf4,#ffdedb 48%,#ddb4aa);border:3px double #fbe2b7;transform:rotateY(-10deg) rotate(4deg)}
+.iv-look .iv-print{position:relative;width:min(59cqw,26dvh);filter:drop-shadow(0 12px 12px #39132068);animation:ivFloat 5s ease-in-out infinite;z-index:1}
+.iv-look .iv-spark{position:absolute;z-index:2;top:-4%;right:13%;width:14%;filter:drop-shadow(0 1px 8px #ffddbca8);animation:ivStar 7s linear infinite}
+.drip-invitation p{margin:0;color:#fbebe4;font:500 clamp(13px,4.1cqw,16px)/1.46 system-ui,"PingFang SC",sans-serif}
+.drip-invitation .iv-odds{font:600 5cqw/1.52 var(--serif,Georgia,serif);margin:2cqw auto 4.7cqw;color:#ffe5ac}
+.iv-odds strong{font:italic 700 8.3cqw/1.1 Georgia,serif;margin-left:3px}
+.drip-invitation .iv-cta{position:relative;display:flex;gap:6px;align-items:center;justify-content:center;overflow:hidden;isolation:isolate;width:100%;min-height:clamp(47px,14cqw,56px);background:linear-gradient(105deg,#e6b46c,#fff5c9 44%,#ffc67e);color:#4c0b1c;border-radius:42px;border:1px solid #fff2c48c;box-shadow:0 0 23px #ffbe7624,inset 0 1.5px 1px #fffa;letter-spacing:.04em;font:700 clamp(17px,5.15cqw,21px)/1.3 system-ui,sans-serif}
+.iv-cta img{width:26px;height:26px}
+.drip-invitation .iv-cta:active{transform:scale(.977)}
+.iv-copyart img{height:min(51cqw,25vh);object-fit:contain;margin:2cqw auto 0}
+.drip-invitation.iv-copy input{display:block;font:400 16px/1.6 system-ui;color:white;background:#ffffff12;box-sizing:border-box;width:100%;margin:4cqw auto 2cqw;padding:10px;border:1px solid #ffeaba77;border-radius:16px}
+.iv-copy .iv-cta{margin-top:4cqw}
+.drip-invitation.iv-next{border-color:#e0ecff8c;background:#061331;color:#fff}
+.drip-invitation.iv-next::backdrop{background:#0909208c}
+.drip-invitation.iv-next .iv-stage{padding-bottom:9px;background:linear-gradient(#03102ccc,#03092733 46%,#060e31ee 76%,#050e2d),var(--ice-stage,url(assets/atelier/prisme.webp)) center 39%/cover}
+.drip-invitation.iv-next .iv-caption{color:#dce9ff}
+.drip-invitation.iv-next h2{font-size:clamp(17px,6.07cqw,23px);letter-spacing:0}
+.iv-next .iv-jewel{position:relative;display:grid;place-items:center;height:min(51cqw,26dvh);margin:2.3cqw auto 1cqw;isolation:isolate}
+.iv-next .iv-lit{position:absolute;inset:12% -9% -7%;background:radial-gradient(ellipse,#cfebffbd,#5363ce2d 55%,transparent 72%);z-index:-1}
+.iv-next .iv-jewel:before,.iv-next .iv-jewel:after{content:"";position:absolute;inset:33% -8%;border:1px solid #e1f1ffa6;border-radius:51%;transform:rotate(-14deg);box-shadow:0 0 12px #68acff6b}
+.iv-next .iv-jewel:after{inset:30% 0;transform:rotate(15deg);opacity:.67}
+.iv-next .w-case.brilliant{position:absolute;top:50%;left:50%;width:min(72cqw,37dvh);transform:translate(-50%,-65%);--gift:var(--diamond-case,url(assets/atelier/diamant.webp));z-index:1;animation:ivBreathe 4s ease-in-out infinite}
+.iv-next .iv-rate{display:flex;gap:3cqw;justify-content:center;align-items:baseline;font:700 6.2cqw/1.2 var(--serif,Georgia,serif);color:#e4f2ff}
+.iv-rate strong{font:italic 700 13.5cqw/1.14 Georgia,serif;color:#c1e0ff;text-shadow:0 0 15px #3d94fa59}
+.iv-rate small{font-size:.62em}
+.iv-next .iv-meter{margin:3.7cqw auto 2cqw;border-radius:9px;height:5px;background:#a1b9ff42;width:88%}
+.iv-meter i{display:block;position:relative;height:100%;border-radius:inherit;width:var(--iv-progress);background:linear-gradient(90deg,#5d80ed,#aabdf9,#c6fffd);box-shadow:0 0 9px #85ccff9c;animation:ivFill .95s .1s cubic-bezier(.25,.64,.19,1) backwards}
+.iv-meter i:after{position:absolute;content:'';width:8px;height:8px;top:-1.5px;right:-2px;background:white;box-shadow:0 0 12px 3px #9feaef;border-radius:50%}
+.iv-next .iv-cta{background:linear-gradient(117deg,#90bdfe,#fcfcff 47%,#b7caff 94%);color:#15225a;border-color:#dceafa;margin-top:4.3cqw}
+.iv-next p{color:#e2ebff}
+.iv-next .iv-later{min-height:38px;min-width:88px;font:500 14px/1.2 system-ui;color:#c4d0f0}
+@keyframes ivFill{from{width:0}}
+@keyframes ivBreathe{50%{transform:translate(-50%,-67.5%) rotate(-1deg)}}
+@keyframes ivStar{to{transform:rotate(360deg)}}
+@keyframes ivFloat{0%,100%{transform:translateY(1%) rotateY(12deg) rotate(3deg)}50%{transform:translateY(-1%) rotateY(-9deg) rotate(-1deg)}}
+@keyframes ivDim{from{opacity:0}}
+@keyframes ivFlash{0%,17%{transform:translateX(-58%)}50%,100%{transform:translateX(65%)}}
+@keyframes ivEnter{from{opacity:0;transform:translateY(15px) scale(.956)}to{opacity:1;transform:none}}
+@media (max-width:356px){.wish-mode #shareLook svg{width:14px;height:14px}.wish-mode #revealActions:has(#shareLook) button{font-size:11.5px}}
+@media(prefers-reduced-motion:reduce){.drip-invitation[open],.drip-invitation[open]::backdrop,.drip-invitation *,.drip-invitation *::before,.wish-mode #shareLook::before{animation:none!important}.iv-note{transition:none}}
+</style>
 <style>
 /* Presenter controls live only on the browser preview. */
 #resetSaveBtn{
@@ -6170,7 +6264,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.DripSty
     if(place==='end')return act('stylist',mark+'<span><b>AI 搭配</b><i>'+E(saving?'同样预算，多搭一件':aim&&one?.fits?'用好折扣，解锁'+aim.name:'为这件挑个搭档')+'</i></span>'+icon('right',16),'ai-whisper')
     return act('stylist',mark+heading('<small>DRIP AI</small>',E(title))+'<span class="ai-pitch">'+E(sub)+'</span>'+icon('right',16),'ai-invite','aria-label="AI 搭配与优惠规划"')
   }
-  function begin(from,id){
+  function begin(from,id,requestedMode){
     const s=read()
     const resume=from==='cart'&&s.selection
     anchor=resume?.anchor||(id&&ids.includes(id)?id:startAnchor())
@@ -6189,6 +6283,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.DripSty
       const intent=new URLSearchParams(location.search).get('intent')
       if(Object.hasOwn(labels,intent))mode=intent
     }
+    if(requestedMode==='gift'){mode='gift';index=0}
     show('style',!!from)
   }
   function calc(preserve=false){
@@ -7033,6 +7128,144 @@ if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.DripSty
 })();
 
 ;
+// A look is identified solely by two positions from the common 36-item catalogue.
+// No visitor identity, ledger, payment information or award enters a shared URL.
+(() => {
+ 'use strict';
+ const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 12.4 11.8-8.1-7.7 12M2.6 10.7l18.7-8.1-6.4 18.6-4.1-6.7-8.2-3.8Z"/></svg>';
+ const exit='<button class="iv-x" type="button" data-iv="close" aria-label="关闭"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.7"><path d="m6 6 12 12M18 6 6 18"/></svg></button>';
+ const keyParam='mix', edition='m26';
+ const params=new URLSearchParams(location.search);
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let dialog,notice,btn,timer,art,active,runId=0;
+ function pairOf(text,ids,M){
+   if(typeof text!=='string'||!/^[0-9]{2}-[0-9]{2}$/.test(text))return null;
+   const [x,y]=text.split('-').map(Number);
+   if(x<1||x>=y||y>ids.length)return null;
+   const pair=[ids[x-1],ids[y-1]],key=M.pair(pair);
+   return Object.hasOwn(DRIP_RECIPES.FUSIONS_MAP,key)&&M.gradeOf(key)?{key,pair}:null;
+ }
+ function makeUrl(key,ids){
+   const nums=key.split('+').map(id=>1+ids.indexOf(id)).sort((a,b)=>a-b);
+   if(nums.length!==2||nums[0]===nums[1]||!nums[0])return '';
+   const url=new URL('https://wangyixiang666.github.io/drip-wish/');
+   url.searchParams.set('v',edition);
+   url.searchParams.set(keyParam,nums.map(n=>String(n).padStart(2,'0')).join('-'));
+   return url.href;
+ }
+ function close(){
+   ++runId;
+   if(dialog?.open)dialog.close();
+   dialog?.remove();dialog=active=null;
+ }
+ function popup(kind,html,click,onDismiss){
+   close();
+   const el=document.createElement('dialog');
+   el.className='drip-invitation iv-'+kind;
+   el.setAttribute('aria-labelledby','iv-title');
+   el.innerHTML='<div class="iv-stage">'+exit+html+'</div>';
+   const choose=(action)=>{
+     if(dialog!==el)return;
+     if(action==='close'){close();onDismiss?.();return}
+     click(action,el);
+   };
+   el.addEventListener('click',e=>{
+     if(e.target===el){choose('close');return}
+     const target=e.target.closest('[data-iv]');
+     if(!target)return;
+     e.stopPropagation();choose(target.dataset.iv);
+   });
+   el.addEventListener('cancel',e=>{e.preventDefault();choose('close')});
+   document.body.append(el);dialog=el;active=kind;el.showModal();el.focus({preventScroll:true});
+   return el;
+ }
+ function copyLegacy(text,inside){
+   const el=document.createElement('textarea');
+   el.value=text;el.readOnly=true;el.style.cssText='position:fixed;top:0;left:0;opacity:.001;width:1px;height:1px;pointer-events:none;font-size:16px';
+   const old=document.activeElement;
+   inside.append(el);
+   try{el.focus({preventScroll:true});el.select();el.setSelectionRange(0,text.length);return !!document.execCommand('copy')}
+   catch{return false}
+   finally{el.remove();if(old?.isConnected)old.focus({preventScroll:true})}
+ }
+ async function copy(text){
+   if(navigator.clipboard?.writeText&&window.isSecureContext){
+     try{await navigator.clipboard.writeText(text);return true}catch{}
+   }
+   return copyLegacy(text,dialog?.open?dialog:document.body);
+ }
+ function resetNotice(){
+   clearTimeout(timer);notice?.classList.remove('iv-on');if(notice)notice.inert=true;btn?.classList.remove('iv-ok');
+   if(btn)btn.querySelector('span').textContent='分享搭配';
+ }
+ async function send(){
+   if(!art)return;
+   const {url,title,thumb}=art,seq=++runId;
+   if(!url)return;
+   const ok=await copy(url);
+   if(art?.url!==url||seq!==runId)return;
+   resetNotice();
+   if(ok){
+     notice.querySelector('img').src=thumb;
+     notice.inert=false;notice.classList.add('iv-on');
+     btn.classList.add('iv-ok');btn.querySelector('span').textContent='已复制';
+     if(navigator.vibrate&&!reduced.matches)try{navigator.vibrate(9)}catch{}
+     timer=setTimeout(resetNotice,2700);
+     return;
+   }
+   const native=typeof navigator.share==='function';
+   const el=popup('copy','<div class="iv-caption">Drip</div><h2 id="iv-title">分享这组搭配</h2><div class="iv-copyart"><img alt=""></div><input aria-label="搭配链接" readonly type="text"><p>长按链接，复制给好友</p>'+(native?'<button type="button" class="iv-cta" data-iv="send">分享给好友</button>':'<button class="iv-cta" type="button" data-iv="close">完成</button>'),async a=>{
+     if(a!=='send')return;
+     try{await navigator.share({title:'Drip · '+title,text:'试试我的混搭画报「'+title+'」',url});close()}catch{}
+   });
+   el.querySelector('.iv-copyart img').src=thumb;
+   const field=el.querySelector('input');field.value=url;field.onfocus=()=>field.select();field.onclick=()=>field.select();
+ }
+ function setup(ids,M){
+   btn=document.createElement('button');btn.type='button';btn.id='shareLook';
+   btn.title='复制这组搭配的分享链接';btn.setAttribute('aria-label',btn.title);
+   btn.innerHTML=icon+'<span>分享搭配</span>';btn.addEventListener('click',send);
+   document.getElementById('savePoster').after(btn);
+   notice=document.createElement('div');notice.className='iv-note';notice.setAttribute('role','status');notice.inert=true;
+   notice.innerHTML='<img alt=""><span>搭配链接已复制</span>'+(typeof navigator.share==='function'?'<button type="button">发送</button>':'');
+   notice.querySelector('button')?.addEventListener('click',async()=>{
+    if(!art)return;
+    try{await navigator.share({title:'Drip · '+art.title,text:'试试这组混搭',url:art.url});resetNotice()}catch{}
+   });
+   document.body.append(notice);
+   const entries=params.getAll(keyParam);
+   return entries.length===1?pairOf(entries[0],ids,M):null;
+ }
+ function stamp(key,title,ids){
+   resetNotice();++runId;
+   art={url:makeUrl(key,ids),title,thumb:Atelier.thumb(key)};
+   btn.disabled=!art.url;
+ }
+ function openShare({key,pair},info,labels,available,play,leave){
+   const txt=available?'抽中七折券的概率 <strong>'+info.seven+'%</strong>':'这组搭配仍可收藏';
+   const html='<div class="iv-caption">Drip</div><h2 id="iv-title">好友分享的'+info.name+'</h2>'+
+    '<div class="iv-look"><i></i><b></b><img class="iv-print" alt=""><img class="iv-spark" src="assets/atelier/ai-thread.webp" alt=""></div>'+
+    '<p class="iv-piece"></p><div class="iv-odds">'+txt+'</div>'+
+    '<button class="iv-cta" type="button" data-iv="wear">试试这组搭配</button>';
+   const el=popup('receive',html,a=>{if(a==='wear'){close();play(pair)}},leave);
+   el.querySelector('.iv-piece').textContent=labels.join(' × ');
+   el.querySelector('.iv-print').src=Atelier.thumb(key);
+   el.querySelector('.iv-print').alt=DRIP_RECIPES.FUSIONS_MAP[key].title;
+ }
+ function diamond({min,gap,progress,chance,box,go}){
+   if(dialog?.open)return false;
+   const el=popup('next','<div class="iv-caption">Drip</div><h2 id="iv-title">再添 '+gap+'，解锁钻石礼盒</h2>'+
+      '<div class="iv-jewel"><div class="iv-lit"></div>'+box+'</div>'+
+      '<div class="iv-rate"><strong>'+chance+'<small>%</small></strong><b>机会免一件</b></div>'+
+      '<div class="iv-meter"><i></i></div><p>含本单累计 '+progress+' <span>/</span> '+min+'</p>'+
+      '<button class="iv-cta" type="button" data-iv="pair"><img alt="" src="assets/atelier/ai-thread.webp">AI 帮我凑单</button>'+
+      '<button class="iv-later" type="button" data-iv="close">先看看</button>',a=>{if(a==='pair'){close();go()}});
+   return el;
+ }
+ window.DripInvite={setup,stamp,openShare,diamond,makeUrl,pairOf,clear(){art=null;resetNotice();close()},cancelDiamond(){if(active==='next')close()}};
+})();
+
+;
 // Wish List. The same pricing and entitlement rules power the local server and Pages preview.
 (() => {
   'use strict';
@@ -7211,6 +7444,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.DripSty
   }
   function draw(which,transition=true){
     if(!root)return;
+    if(which!=='cart')DripInvite.cancelDiamond();
     stylist?.dispose();io?.disconnect();Radiance.clear(root);view=which;
     const prevScroll=root.querySelector('.w-scroll')?.scrollTop||0;
     const html=({pick:picker,select:selectScreen,options:optionsScreen,cart:cartScreen,ready:boxScreen,win:awardScreen,receipt:orderScreen,history:historyScreen,rules:rulesScreen,review:reviewScreen,vault:vaultScreen,store:storeScreen,waiver:waiverScreen,style:()=>stylist.frame()})[which]();
@@ -7249,6 +7483,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.DripSty
     draw(which);
   }
   function hide(){
+    DripInvite.cancelDiamond();
     stylist?.dispose();view='';pile=[];io?.disconnect();flight++;Radiance.clear(root);
     layer.close();
     document.documentElement.classList.remove('wish-layer');
@@ -7680,6 +7915,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.DripSty
   }
   function reveal(result,old){
     latestArt=result;hot=result.key||M.pair([result.itemA.id,result.itemB.id]);
+    if(!lab)DripInvite.stamp(hot,result.title,ids);
     const token=++activeReveal,uid=hot;
     $('#prizeBanner').classList.remove('hidden','miss','open');
     $('#prizeUnopened').classList.remove('hidden');$('#prizeUnopened').inert=false;
@@ -8103,6 +8339,30 @@ if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.DripSty
       chosen.scrollIntoView({block:'nearest',behavior:motion.matches?'instant':'smooth'});
       animate(chosen,[{backgroundColor:'#ffd7976b'},{backgroundColor:'transparent'}],690);
     }
+    if(award.kind==='gold'&&!lab&&!state.diamond&&!canOpen('diamond')){
+      const stamp=[award.seq,award.time,revision].join('.');
+      const source=root.querySelector('.g-cart-body');
+      if(read('gemInvite','')===stamp||!source)return;
+      const pulse=new AbortController();
+      const cancel=()=>pulse.abort();
+      source.addEventListener('pointerdown',cancel,{signal:pulse.signal,once:true});
+      setTimeout(()=>{
+        const interrupted=pulse.signal.aborted;
+        cancel();
+        if(interrupted||busy||locked||pending||!source.isConnected||view!=='cart'||giftTarget()!==id||
+          inUse()?.kind!=='gold'||state.diamond||canOpen('diamond')||read('gemInvite','')===stamp)return;
+        const next=deal(),amount=paid()+next.total,gap=M.diamondThreshold-amount;
+        if(gap<=0||!ids.some(k=>!included.includes(k)&&M.quote(state,[...included,k],prices,id).total>=leftToDiamond()))return;
+        const invite=DripInvite.diamond({min:gemMin,gap:fmt(gap),progress:fmt(amount),chance:gemChance,
+          box:chest('brilliant'),go:()=>{
+            if(view==='cart'&&giftTarget()===id&&!busy)stylist.begin('cart',id,'gift');
+          }});
+        if(invite){
+          invite.style.setProperty('--iv-progress',Math.min(100,100*amount/M.diamondThreshold)+'%');
+          write('gemInvite',stamp);sound('playCrystal','hover');
+        }
+      },motion.matches?80:835);
+    }
   }
   function bestPicks(){
     const rest=unique([...wishes,...basket,...order]);
@@ -8289,6 +8549,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.DripSty
   }
   function init(pair){
     choose=pair;
+    const incoming=lab?null:DripInvite.setup(ids,M);
     layer=document.createElement('dialog');layer.id='wish-layer';layer.setAttribute('aria-label','Drip 心愿礼盒');
     layer.innerHTML='<div id="w-panes"></div><div id="w-toast" role="status"></div>';
     document.body.append(layer);root=$('#w-panes');
@@ -8318,6 +8579,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.DripSty
     });
     renderHome();
     window.DripDemo?.attach(namespace,api.galleryKey,makeId,next=>{
+      DripInvite.clear();
       // Keep the decoded artwork, audio buffers and scene alive between visitors.
       ++version;++flight;++activeReveal;++stageToken;
       user=next;memory={user};collecting=null;
@@ -8367,10 +8629,21 @@ if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.DripSty
       else if(mode==='rules')show('rules');
       else if(mode==='game')goPair(order.slice(0,2));
       else pick();
-    }else if(firstPick&&!pending)pick();
+    }else if(!incoming&&firstPick&&!pending)pick();
     if(read('toCollect',[]).length)collect();
     $('#wish-splash')?.remove();
-    refresh().then(updateDaily);
+    refresh().then(()=>{
+      updateDaily();
+      if(!incoming||pending||view||busy||locked)return;
+      const eligible=!getResult(incoming.key)&&(state.prints.includes(incoming.key)||state.prints.length<M.maxDraws);
+      const retire=()=>{
+        const u=new URL(location.href);u.searchParams.delete('mix');
+        try{history.replaceState(history.state,'',u.href)}catch{}
+      };
+      DripInvite.openShare(incoming,printChance(incoming.key),incoming.pair.map(name),eligible,
+        pair=>{retire();firstPick=false;goPair(pair)},
+        ()=>{retire();if(firstPick)pick()});
+    });
     if(!offline)setInterval(()=>{if(!document.hidden&&!busy&&!locked&&!pending&&!collecting&&!api?.phase().match(/brewing|scoring/))refresh()},5500);
     if(planned)syncHeading();
     window.addEventListener('focus',()=>{if(!busy)refresh().then(updateDaily)});
@@ -8395,7 +8668,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.DripSty
     catalog(items){return wishes.length?[...wishes.map(k=>product[k]),...items.filter(it=>!wishes.includes(it.id))]:items},
     slots(a,b){if(a&&b&&needsGuide())startGuide();else stopHint()},
     stopHint(){stopHint();hinted=true;write('hinted',true)},
-    revealed:reveal,resetRound(){activeReveal++;latestArt=null;hot='';stopHint()},
+    revealed:reveal,resetRound(){activeReveal++;latestArt=null;hot='';stopHint();DripInvite.clear()},
     get onTop(){return !!view}
   };
 })();
