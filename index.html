@@ -1587,6 +1587,13 @@ svg{flex-shrink:0}
 .w-store-tile i.g-word{position:absolute;bottom:5px;right:5px;border-radius:7px;padding:2px 5px;width:auto;font:500 12px/1.4 var(--sans);height:auto;color:white;background:#7e1232}
 .wish-mode .g-change-card{display:inline-flex;align-items:center;gap:6px;font-size:13px;border-radius:8px;min-height:29px;padding:2px 8px;background:#f8e8e5;color:#7e1232;margin-top:4px;position:relative}
 .g-change-card:after{content:'';position:absolute;inset:-5px 0}
+.wish-mode .g-sale-price{color:#a00931;font-weight:700}
+@media(orientation:landscape) and (max-height:620px){
+  #w-pick-gold .g-mini{width:64px;height:47px}
+  #w-pick-gold .g-ribbon{min-height:56px}
+  #w-pick-gold .g-copy b{font-size:18px}
+  #w-pick-gold .g-copy span{font-size:12px}
+}
 @keyframes lTicketBreathe{from{translate:-50% -53%}to{translate:-50% -47%}}
 @media(max-height:731px) and (orientation:portrait){
  .l-select .g-endcard{padding:12px 4.5% max(12px,var(--safe))}
@@ -4916,6 +4923,16 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     $('#mixNote').setAttribute('aria-label','混搭所选的两件单品');
   }
   let railKey='',collecting=null;
+  function syncPrices(){
+    for(const el of $$('#catalogGrid .item-card,#revealSourcePair .pick-product')){
+      const id=el.dataset.itemId||el.dataset.promptItem;
+      const target=el.querySelector('.item-price,.pick-name b');if(!target||!product[id])continue;
+      const l=unit(id);
+      const text=l.total===0?'免单':'US'+fmt(l.total);
+      if(target.textContent!==text)target.textContent=text;
+      target.classList.toggle('g-sale-price',l.saved>0);
+    }
+  }
   function syncView(){
     if(!api||!$('#w-home'))return;
     $('#w-home').classList.toggle('goldSpotlight',state.cards.length===2&&!state.gold);
@@ -4925,7 +4942,7 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     $('#w-bag-count').textContent=basket.length||'';$('#w-bag-count').hidden=!basket.length;
     const s=bookRail();
     if(railKey!==s){$('#w-home').innerHTML=s;railKey=s}
-    paintAlbum();updatePrize();
+    paintAlbum();updatePrize();syncPrices();
   }
   async function refresh(){
     if(busy||collecting)return;
@@ -4998,7 +5015,7 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
     const token=++activeReveal,uid=hot;
     $('#prizeBanner').classList.remove('hidden','miss','open');
     $('#prizeUnopened').classList.remove('hidden');$('#prizeUnopened').inert=false;
-    $('#prizeOpened').classList.add('hidden');updatePrize();
+    $('#prizeOpened').classList.add('hidden');updatePrize();syncPrices();
     if(old)return;
     const banner=$('#prizeBanner');
     banner.classList.remove('g-roll-in');
@@ -5485,6 +5502,7 @@ window.AtelierOptics={"W101":[0.502,0.502,0.894,0.609],"W102":[0.502,0.498,0.847
       if(el){e.preventDefault();run(el)}
     });
     renderHome();
+    new MutationObserver(syncPrices).observe($('#catalogGrid'),{childList:true});
     $('#openPrizeBtn').onclick=openFromCard;
     $('#todayPair').onclick=()=>{
       const keys=Object.keys(DRIP_RECIPES.FUSIONS_MAP).sort();
